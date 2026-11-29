@@ -711,6 +711,27 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses ultrasonic aeroponics & DLI LED recipe: maximizes root oxygenation and berry anthocyanin accumulation.",
             )
 
+        # Aqueous Ozone Nanobubble Sanitation check
+        if any(k in action_type for k in ("ozone_sanitation", "nanobubble_dosing")):
+            res_o3 = context.get("residual_ozone_mg_l", 0.35)
+            if res_o3 > 0.80:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="ozone_safety",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale=f"OZONE PHYTOTOXICITY VETO: Residual O3 ({res_o3:.2f} mg/L > 0.80 mg/L) will oxidize delicate root hairs. Engage UV quench before root delivery.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="ozone_sanitation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses aqueous ozone nanobubbles: achieves 3-log Pythium/Fusarium sterilization and super-saturates root dissolved oxygen without chemical fungicides.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
@@ -719,6 +740,22 @@ class AgronomistAgent(BaseFarmAgent):
             confidence=0.9 if weight >= 2.0 else 0.8,
             rationale=f"{self.role} approves proposal in domain '{domain}' (urgency: {urgency})."
         )
+
+    def audit_ozone_root_sanitation(
+        self,
+        log_reduction: float,
+        residual_ozone_mg_l: float,
+        dissolved_oxygen_mg_l: float,
+    ) -> dict[str, Any]:
+        """Audits aqueous ozone pathogen inactivation and root-zone phytotoxicity safety."""
+        is_safe = residual_ozone_mg_l <= 0.80 and log_reduction >= 3.0
+        return {
+            "log_reduction": log_reduction,
+            "residual_ozone_mg_l": residual_ozone_mg_l,
+            "dissolved_oxygen_mg_l": dissolved_oxygen_mg_l,
+            "is_safe_and_sterile": is_safe,
+            "disposition": "CLEAR_FOR_ROOT_DELIVERY" if is_safe else "ENGAGE_UV_QUENCH_OR_BOOST_CT",
+        }
 
     def audit_aeroponics_photobiology(
         self,

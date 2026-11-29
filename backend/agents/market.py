@@ -781,6 +781,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses vertical aeroponics & off-peak LED DLI shifting: achieves 95% water savings and high vertical yield density.",
             )
 
+        # Aqueous Ozone Nanobubble Sanitation Economic Endorsement
+        if any(k in action_type for k in ("ozone_sanitation", "nanobubble_dosing")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="ozone_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses aqueous ozone sanitation: replaces costly chemical fungicides while boosting root-zone oxygen yield.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -896,6 +906,24 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_ozone_sanitation_roi(
+        self,
+        water_volume_m3_day: float,
+        generator_power_w: float,
+    ) -> dict[str, Any]:
+        """Calculates daily savings of aqueous ozone vs chemical fungicide drenches."""
+        elec_kwh = (generator_power_w / 1000.0) * 6.0
+        elec_cost_vnd = elec_kwh * self.TARIFF_RATES["normal"]
+        avoided_fungicide_vnd = water_volume_m3_day * 32000.0
+        net_savings_vnd = avoided_fungicide_vnd - elec_cost_vnd
+        return {
+            "water_volume_m3_day": water_volume_m3_day,
+            "ozone_electricity_cost_vnd": round(elec_cost_vnd, 0),
+            "avoided_fungicide_cost_vnd": round(avoided_fungicide_vnd, 0),
+            "net_daily_savings_vnd": round(net_savings_vnd, 0),
+            "is_profitable": net_savings_vnd > 0,
         }
 
     def evaluate_aeroponics_led_roi(
