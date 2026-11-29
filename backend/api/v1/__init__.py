@@ -19,6 +19,7 @@ from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
 from backend.api.v1.endpoints.farm import router as farm_router
 from backend.api.v1.endpoints.fertigation import router as fertigation_router
 from backend.api.v1.endpoints.greenhouse import router as greenhouse_router
+from backend.api.v1.endpoints.hyperspectral import router as hyperspectral_router
 from backend.api.v1.endpoints.iot import router as iot_router
 from backend.api.v1.endpoints.microgrid import router as microgrid_router
 from backend.api.v1.endpoints.ozone_sanitation import router as ozone_sanitation_router
@@ -69,6 +70,7 @@ api_v1_router.include_router(solar_dryer_router)
 api_v1_router.include_router(pest_traps_router)
 api_v1_router.include_router(aeroponics_router)
 api_v1_router.include_router(ozone_sanitation_router)
+api_v1_router.include_router(hyperspectral_router)
 
 __all__ = ["api_v1_router"]
 

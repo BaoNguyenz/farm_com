@@ -732,6 +732,27 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses aqueous ozone nanobubbles: achieves 3-log Pythium/Fusarium sterilization and super-saturates root dissolved oxygen without chemical fungicides.",
             )
 
+        # Hyperspectral & Chlorophyll Fluorescence pre-symptomatic stress check
+        if any(k in action_type for k in ("hyperspectral_scan", "fluorescence_audit", "pre_symptomatic_stress")):
+            fv_fm = context.get("fv_fm_max_quantum_yield", 0.80)
+            if fv_fm < 0.70:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="psii_photoinhibition",
+                    vote_choice="APPROVE",
+                    weight=max(weight, 3.8),
+                    confidence=0.97,
+                    rationale=f"PRE-SYMPTOMATIC INTERVENTION: PSII Fv/Fm ({fv_fm:.3f} < 0.70) reveals early photoinhibition before visible leaf scorch. Deploy agrivoltaic shading & foliar biostimulants immediately.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="hyperspectral_monitoring",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses hyperspectral PRI/NDNI & SIF fluorescence scouting: detects foliar stress 5-7 days ahead of visual symptoms.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
@@ -740,6 +761,24 @@ class AgronomistAgent(BaseFarmAgent):
             confidence=0.9 if weight >= 2.0 else 0.8,
             rationale=f"{self.role} approves proposal in domain '{domain}' (urgency: {urgency})."
         )
+
+    def audit_hyperspectral_fluorescence(
+        self,
+        diagnosis: str,
+        fv_fm: float,
+        pri: float,
+        reip_nm: float,
+    ) -> dict[str, Any]:
+        """Audits pre-symptomatic hyperspectral and PSII fluorescence crop stress."""
+        is_stressed = diagnosis != "optimal_vigor" or fv_fm < 0.72
+        return {
+            "diagnosis": diagnosis,
+            "fv_fm": fv_fm,
+            "pri": pri,
+            "reip_nm": reip_nm,
+            "pre_symptomatic_intervention_needed": is_stressed,
+            "prescription": "ACTIVATE_SHADING_OR_FOLIAR_AMINO" if is_stressed else "CANOPY_PHOTOSYNTHESIS_OPTIMAL",
+        }
 
     def audit_ozone_root_sanitation(
         self,

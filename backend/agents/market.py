@@ -791,6 +791,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses aqueous ozone sanitation: replaces costly chemical fungicides while boosting root-zone oxygen yield.",
             )
 
+        # Hyperspectral Early Stress Detection Economic Endorsement
+        if any(k in action_type for k in ("hyperspectral_scan", "fluorescence_audit", "pre_symptomatic_stress")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="hyperspectral_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses hyperspectral pre-symptomatic detection: prevents 8-12% yield loss from late-stage nutrient or photo-stress.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -906,6 +916,24 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_hyperspectral_early_detection_roi(
+        self,
+        farm_area_ha: float,
+        protected_yield_pct: float = 9.0,
+    ) -> dict[str, Any]:
+        """Calculates yield-protection value of pre-symptomatic hyperspectral + SIF scouting."""
+        baseline_crop_value_vnd = farm_area_ha * 45000000.0
+        protected_value_vnd = baseline_crop_value_vnd * (protected_yield_pct / 100.0)
+        sensor_amortization_vnd = farm_area_ha * 120000.0
+        net_benefit = protected_value_vnd - sensor_amortization_vnd
+        return {
+            "farm_area_ha": farm_area_ha,
+            "protected_value_vnd": round(protected_value_vnd, 0),
+            "sensor_amortization_vnd": round(sensor_amortization_vnd, 0),
+            "net_benefit_vnd": round(net_benefit, 0),
+            "is_profitable": net_benefit > 0,
         }
 
     def evaluate_ozone_sanitation_roi(
