@@ -615,3 +615,13 @@ flowchart LR
   - Duy trì ORP tối ưu $650 - 780\text{ mV}$, tự động kích hoạt khử dư lượng UV nếu $>0.6\text{ mg/L}$ để bảo vệ lông hút rễ.
 - [x] **Task 30.3: Tác Tử, API RESTful & HUD Ozone (`backend/agents/`, `backend/api/v1/endpoints/ozone_sanitation.py`, `backend/static/index.html`)**
   - 560/560 Unit & Integration tests vượt qua thành công 100% (`tests/test_ozone_nanobubble.py`, `tests/test_ozone_root_sanitation.py`, `tests/test_ozone_sanitation_api.py`).
+
+---
+
+## 📌 Phase 31: Thị Giác Siêu Phổ Hyperspectral & Huỳnh Quang Diệp Lục (Hyperspectral Canopy Stress & Chlorophyll Fluorescence)
+- [x] **Task 31.1: Chỉ Số Hẹp Siêu Phổ PRI, NDNI, PSRI, WBI & REIP (`backend/core/hyperspectral_indices.py`)**
+  - Trích xuất stress quang hợp chu trình xanthophyll (PRI), thiếu đạm tiền triệu chứng (NDNI 1510/1680 nm), điểm uốn đỏ (REIP) và độ ẩm tán lá (WBI).
+- [x] **Task 31.2: Huỳnh Quang Diệp Lục PSII $F_v/F_m$, ETR, NPQ & SIF760 (`backend/core/chlorophyll_fluorescence.py`)**
+  - Đo hiệu suất lượng tử PSII tối đa ($F_v/F_m$), tốc độ vận chuyển điện tử ETR, tản nhiệt bảo vệ NPQ và phát xạ huỳnh quang SIF 760 nm.
+- [x] **Task 31.3: Tác Tử, API RESTful & HUD Siêu Phổ (`backend/agents/`, `backend/api/v1/endpoints/hyperspectral.py`, `backend/static/index.html`)**
+  - 571/571 Unit & Integration tests vượt qua thành công 100% (`tests/test_hyperspectral_indices.py`, `tests/test_chlorophyll_fluorescence.py`, `tests/test_hyperspectral_api.py`).
