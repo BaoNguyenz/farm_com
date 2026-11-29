@@ -625,3 +625,13 @@ flowchart LR
   - Đo hiệu suất lượng tử PSII tối đa ($F_v/F_m$), tốc độ vận chuyển điện tử ETR, tản nhiệt bảo vệ NPQ và phát xạ huỳnh quang SIF 760 nm.
 - [x] **Task 31.3: Tác Tử, API RESTful & HUD Siêu Phổ (`backend/agents/`, `backend/api/v1/endpoints/hyperspectral.py`, `backend/static/index.html`)**
   - 571/571 Unit & Integration tests vượt qua thành công 100% (`tests/test_hyperspectral_indices.py`, `tests/test_chlorophyll_fluorescence.py`, `tests/test_hyperspectral_api.py`).
+
+---
+
+## 📌 Phase 32: Làm Mát Hydrocooling & Điều Phối Vận Tải Lạnh VRP (Post-Harvest Hydrocooling & Cold-Chain VRP)
+- [x] **Task 32.1: Động Học Làm Lạnh Nhanh Seven-Eighths $t_{7/8}$ (`backend/core/hydrocooling_thermal.py`)**
+  - Triển khai thời gian làm lạnh 7/8 ($t_{7/8} = \ln(8j)/C$) rút nhiệt đồng ruộng xuống $<4^\circ\text{C}$ trong 25 phút và tính tải lạnh kWh.
+- [x] **Task 32.2: Định Tuyến Xe Lạnh VRP & Rò Rỉ Nhiệt Thùng Reefer (`backend/core/cold_chain_vrp.py`)**
+  - Tính tổn thất nhiệt $Q_{\text{leak}} = UA \Delta T$ tuyến Đà Lạt - Sân bay Tân Sơn Nhất, đảm bảo Degree-Hours $\le 30^\circ\text{C}\cdot\text{h}$.
+- [x] **Task 32.3: Tác Tử, API RESTful & HUD Hydrocooling-VRP (`backend/agents/`, `backend/api/v1/endpoints/hydrocooling_vrp.py`, `backend/static/index.html`)**
+  - 579/579 Unit & Integration tests vượt qua thành công 100% (`tests/test_hydrocooling_thermal.py`, `tests/test_cold_chain_vrp.py`, `tests/test_hydrocooling_vrp_api.py`).
