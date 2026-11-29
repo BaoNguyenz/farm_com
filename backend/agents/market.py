@@ -811,6 +811,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses rapid hydrocooling & VRP dispatch: minimizes transit spoilage and secures Grade AAA air-cargo pricing.",
             )
 
+        # Geothermal GSHP Heating Economic Endorsement
+        if any(k in action_type for k in ("geothermal_heating", "gshp_frost_protection")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="geothermal_economics",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses geothermal heat pump: cuts nocturnal frost heating electricity costs by >70% vs resistive heaters.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -926,6 +936,23 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_geothermal_heating_roi(
+        self,
+        compressor_power_w: float,
+        resistive_heater_power_w: float,
+        heating_hours_night: float = 8.0,
+    ) -> dict[str, Any]:
+        """Calculates nocturnal electricity savings of GSHP vs resistive electric heating."""
+        gshp_kwh = (compressor_power_w / 1000.0) * heating_hours_night
+        res_kwh = (resistive_heater_power_w / 1000.0) * heating_hours_night
+        savings_vnd = (res_kwh - gshp_kwh) * self.TARIFF_RATES["off_peak"]
+        return {
+            "gshp_kwh_night": round(gshp_kwh, 2),
+            "resistive_kwh_night": round(res_kwh, 2),
+            "net_nightly_savings_vnd": round(savings_vnd, 0),
+            "is_profitable": savings_vnd > 0,
         }
 
     def evaluate_hydrocooling_vrp_roi(

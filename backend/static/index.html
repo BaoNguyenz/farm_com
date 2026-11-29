@@ -1014,6 +1014,38 @@
                 </div>
             </div>
 
+            <!-- Closed-Loop Geothermal Borehole & Greenhouse Heat Pump HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-temperature-arrow-up text-orange-400"></i> Sưởi Địa Nhiệt Vòng Kín & Bơm Nhiệt Nhà Màng
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-300 border border-orange-500/20 font-bold" id="geo-status-badge">GEOTHERMAL GSHP ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giếng Khoan Địa Nhiệt (200m):</span>
+                        <span class="text-base font-bold text-orange-300 font-mono" id="geo-loop-val">12.6°C / 9.5°C</span>
+                        <span class="text-[9px] text-slate-500 block" id="geo-loop-sub">Nền bazan 18.5°C (An toàn đóng băng)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Hiệu Suất Bơm Nhiệt (COP):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="geo-cop-val">5.5 COP</span>
+                        <span class="text-[9px] text-slate-500 block" id="geo-cop-sub">Chống sương muối đêm (14°C)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Điện Sưởi Đêm:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="geo-save-val">81.8% kWh</span>
+                        <span class="text-[9px] text-slate-500 block" id="geo-save-sub">So với điện trở đốt nóng</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chi Phí Điện Tiết Kiệm/Đêm:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="geo-roi-val">+85k VNĐ/đêm</span>
+                        <span class="text-[9px] text-slate-500 block" id="geo-roi-sub">Bảo vệ hoa dâu tây 0°C</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -1866,6 +1898,22 @@
                     }
                     if (hv.economics) {
                         document.getElementById('vrp-roi-val').innerText = `+${(hv.economics.net_logistics_uplift_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Geothermal & Greenhouse Heat Pump Telemetry
+                const geoRes = await fetch('/api/v1/geothermal/telemetry');
+                if (geoRes.ok) {
+                    const ge = await geoRes.json();
+                    if (ge.borehole) {
+                        document.getElementById('geo-loop-val').innerText = `${ge.borehole.loop_fluid_entering_hp_temp_c}°C / ${ge.borehole.loop_fluid_leaving_hp_temp_c}°C`;
+                    }
+                    if (ge.heat_pump) {
+                        document.getElementById('geo-cop-val').innerText = `${ge.heat_pump.heat_pump_cop} COP`;
+                        document.getElementById('geo-save-val').innerText = `${ge.heat_pump.electricity_savings_pct}% kWh`;
+                    }
+                    if (ge.economics) {
+                        document.getElementById('geo-roi-val').innerText = `+${(ge.economics.net_nightly_savings_vnd / 1000).toFixed(0)}k VNĐ/đêm`;
                     }
                 }
             } catch (err) {

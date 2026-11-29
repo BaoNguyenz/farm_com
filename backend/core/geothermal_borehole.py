@@ -54,7 +54,7 @@ class GeothermalBoreholeEngine:
 
         t_sec = max(600.0, operating_hours * 3600.0)
         fourier_term = math.log((4.0 * soil_diffusivity_m2_s * t_sec) / (borehole_radius_m**2))
-        delta_t_ground = (q_prime / (2.0 * math.pi * soil_k_w_m_k)) * fourier_term + (q_prime * borehole_resistance_rb)
+        delta_t_ground = (q_prime / (4.0 * math.pi * soil_k_w_m_k)) * fourier_term + (q_prime * borehole_resistance_rb)
 
         mean_fluid_t = undisturbed_ground_temp_c - delta_t_ground
         # Fluid Cp ~ 3900 J/kg*K (water-glycol mix)

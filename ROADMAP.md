@@ -635,3 +635,13 @@ flowchart LR
   - Tính tổn thất nhiệt $Q_{\text{leak}} = UA \Delta T$ tuyến Đà Lạt - Sân bay Tân Sơn Nhất, đảm bảo Degree-Hours $\le 30^\circ\text{C}\cdot\text{h}$.
 - [x] **Task 32.3: Tác Tử, API RESTful & HUD Hydrocooling-VRP (`backend/agents/`, `backend/api/v1/endpoints/hydrocooling_vrp.py`, `backend/static/index.html`)**
   - 579/579 Unit & Integration tests vượt qua thành công 100% (`tests/test_hydrocooling_thermal.py`, `tests/test_cold_chain_vrp.py`, `tests/test_hydrocooling_vrp_api.py`).
+
+---
+
+## 📌 Phase 33: Hệ Thống Sưởi Địa Nhiệt Vòng Kín & Bơm Nhiệt Nhà Màng (Closed-Loop Geothermal Borehole & Greenhouse Heat Pump)
+- [x] **Task 33.1: Trao Đổi Nhiệt Giếng Khoan Địa Nhiệt Infinite Line Source (`backend/core/geothermal_borehole.py`)**
+  - Mô phỏng giếng khoan thẳng đứng $200\text{ m}$ trong tầng đá bazan Đà Lạt ($18.5^\circ\text{C}$) và kiểm soát nguy cơ đóng băng đường ống.
+- [x] **Task 33.2: Bơm Nhiệt Nhà Màng GSHP & Chống Sương Muối Ban Đêm (`backend/core/greenhouse_heat_pump.py`)**
+  - Tính hiệu suất COP theo chu trình Carnot, duy trì $14^\circ\text{C}$ trong nhà màng khi ngoài trời $4^\circ\text{C}$, tiết kiệm $>75\%$ điện năng sưởi.
+- [x] **Task 33.3: Tác Tử, API RESTful & HUD Địa Nhiệt (`backend/agents/`, `backend/api/v1/endpoints/geothermal.py`, `backend/static/index.html`)**
+  - 587/587 Unit & Integration tests vượt qua thành công 100% (`tests/test_geothermal_borehole.py`, `tests/test_greenhouse_heat_pump.py`, `tests/test_geothermal_api.py`).

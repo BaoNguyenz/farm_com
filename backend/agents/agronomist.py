@@ -774,6 +774,27 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses rapid hydrocooling (t_7/8) and Grade AAA reefer dispatch: locks in berry firmness and suppresses respiration.",
             )
 
+        # Geothermal Borehole & Greenhouse Heat Pump Frost Protection check
+        if any(k in action_type for k in ("geothermal_heating", "gshp_frost_protection")):
+            freeze_risk = context.get("ground_freeze_risk", False)
+            if freeze_risk:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="geothermal_safety",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.8),
+                    confidence=0.96,
+                    rationale="GEOTHERMAL LOOP FREEZE VETO: Borehole leaving fluid < 2°C risks ground loop freezing. Throttle extraction rate or supplement with biogas CHP.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="frost_protection",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses geothermal GSHP nocturnal heating: prevents chilling/frost injury on strawberry blossoms without combustion emissions.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
