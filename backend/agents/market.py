@@ -801,6 +801,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses hyperspectral pre-symptomatic detection: prevents 8-12% yield loss from late-stage nutrient or photo-stress.",
             )
 
+        # Hydrocooling & Cold-Chain VRP Economic Endorsement
+        if any(k in action_type for k in ("hydrocooling_batch", "cold_chain_dispatch")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="cold_chain_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses rapid hydrocooling & VRP dispatch: minimizes transit spoilage and secures Grade AAA air-cargo pricing.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -916,6 +926,24 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_hydrocooling_vrp_roi(
+        self,
+        cargo_kg: float,
+        chiller_kwh: float,
+        reefer_kwh: float,
+    ) -> dict[str, Any]:
+        """Calculates export margin uplift from rapid hydrocooling and reefer VRP."""
+        energy_cost_vnd = (chiller_kwh + reefer_kwh) * self.TARIFF_RATES["normal"]
+        spoilage_avoided_vnd = cargo_kg * 0.12 * 240000.0
+        net_uplift_vnd = spoilage_avoided_vnd - energy_cost_vnd
+        return {
+            "cargo_kg": cargo_kg,
+            "cooling_energy_cost_vnd": round(energy_cost_vnd, 0),
+            "spoilage_avoided_value_vnd": round(spoilage_avoided_vnd, 0),
+            "net_logistics_uplift_vnd": round(net_uplift_vnd, 0),
+            "is_profitable": net_uplift_vnd > 0,
         }
 
     def evaluate_hyperspectral_early_detection_roi(

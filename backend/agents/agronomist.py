@@ -753,6 +753,27 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses hyperspectral PRI/NDNI & SIF fluorescence scouting: detects foliar stress 5-7 days ahead of visual symptoms.",
             )
 
+        # Post-Harvest Hydrocooling & Cold-Chain VRP check
+        if any(k in action_type for k in ("hydrocooling_batch", "cold_chain_dispatch")):
+            arrives_aaa = context.get("arrives_grade_aaa", True)
+            if not arrives_aaa:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="cold_chain_logistics",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="HYDROCOOLING & VRP VETO: Reefer route thermal drift threatens Grade AAA export quality. Pre-cool to t_7/8 (<4°C) and split route.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="cold_chain_logistics",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses rapid hydrocooling (t_7/8) and Grade AAA reefer dispatch: locks in berry firmness and suppresses respiration.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
