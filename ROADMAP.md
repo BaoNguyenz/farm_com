@@ -605,3 +605,13 @@ flowchart LR
 - [x] **Task 29.3: Tác Tử, Điểm Cuối RESTful & HUD Khí Canh (`backend/agents/`, `backend/api/v1/endpoints/aeroponics.py`, `backend/static/index.html`)**
   - `AgronomistAgent` phủ quyết khi buồng rễ $>26^\circ\text{C}$ (thiếu oxy rễ) hoặc tỷ lệ R:FR quá thấp; `MarketAgent` tối ưu chi phí bù sáng giờ thấp điểm EVN.
   - 548/548 Unit & Integration tests vượt qua thành công 100% (`tests/test_aeroponics_mist.py`, `tests/test_led_photobiology.py`, `tests/test_aeroponics_api.py`).
+
+---
+
+## 📌 Phase 30: Sinh Khí Ozone & Nước Ozon Hóa Khử Khuẩn Vi Bọt Khí (Aqueous Ozone Micro-Nanobubble Disinfection & ORP Control)
+- [x] **Task 30.1: Động Học Hòa Tan Henry, Phân Hủy O3 & Diệt Khuẩn Chick-Watson (`backend/core/ozone_nanobubble.py`)**
+  - Hòa tan Ozone theo định luật Henry phụ thuộc nhiệt độ, phân hủy bậc 1 xúc tác bởi pH/nhiệt độ, tích phân $CT$ diệt 3-log bào tử *Pythium/Fusarium* và siêu bão hòa Oxy ($DO > 15\text{ mg/L}$).
+- [x] **Task 30.2: Điều Khiển Thế Oxy Hóa Khử ORP & Định Cỡ Máy Phóng Điện Corona (`backend/core/ozone_root_sanitation.py`)**
+  - Duy trì ORP tối ưu $650 - 780\text{ mV}$, tự động kích hoạt khử dư lượng UV nếu $>0.6\text{ mg/L}$ để bảo vệ lông hút rễ.
+- [x] **Task 30.3: Tác Tử, API RESTful & HUD Ozone (`backend/agents/`, `backend/api/v1/endpoints/ozone_sanitation.py`, `backend/static/index.html`)**
+  - 560/560 Unit & Integration tests vượt qua thành công 100% (`tests/test_ozone_nanobubble.py`, `tests/test_ozone_root_sanitation.py`, `tests/test_ozone_sanitation_api.py`).

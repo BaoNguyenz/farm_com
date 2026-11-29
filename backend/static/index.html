@@ -918,6 +918,38 @@
                 </div>
             </div>
 
+            <!-- Aqueous Ozone Micro-Nanobubble Disinfection HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-bubbles text-cyan-400"></i> Khử Khuẩn Ozone Vi Bọt Khí & Oxy Hóa Tầng Rễ
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold" id="ozone-status-badge">OZONE NANOBUBBLE ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Diệt Khuẩn Chick-Watson:</span>
+                        <span class="text-base font-bold text-cyan-300 font-mono" id="ozone-log-val">6.0 Log (99.9%)</span>
+                        <span class="text-[9px] text-slate-500 block" id="ozone-log-sub">Pythium / Fusarium</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Thế Oxy Hóa Khử (ORP) & Dư Lượng:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="ozone-orp-val">690 mV | 0.28 mg/L</span>
+                        <span class="text-[9px] text-slate-500 block" id="ozone-orp-sub">An toàn rễ (<= 0.8 mg/L)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Siêu Bão Hòa Oxy (DO):</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="ozone-do-val">16.1 mg/L</span>
+                        <span class="text-[9px] text-slate-500 block" id="ozone-do-sub">Vi bọt khí sục tầng rễ</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Thuốc Nấm Hóa Học:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="ozone-roi-val">+750k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="ozone-roi-sub">Không dư lượng hóa chất</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -1721,6 +1753,22 @@
                     }
                     if (ae.economics) {
                         document.getElementById('aeroponics-roi-val').innerText = `+${(ae.economics.net_daily_profit_vnd / 1000000).toFixed(1)} Triệu VNĐ/ngày`;
+                    }
+                }
+
+                // Aqueous Ozone Micro-Nanobubble Telemetry
+                const ozRes = await fetch('/api/v1/ozone-sanitation/telemetry');
+                if (ozRes.ok) {
+                    const oz = await ozRes.json();
+                    if (oz.disinfection) {
+                        document.getElementById('ozone-log-val').innerText = `${oz.disinfection.log_reduction} Log (${oz.disinfection.inactivation_pct}%)`;
+                        document.getElementById('ozone-do-val').innerText = `${oz.disinfection.dissolved_oxygen_mg_l} mg/L`;
+                    }
+                    if (oz.skid_sizing) {
+                        document.getElementById('ozone-orp-val').innerText = `${oz.skid_sizing.predicted_orp_mv} mV | ${oz.disinfection.residual_ozone_mg_l} mg/L`;
+                    }
+                    if (oz.economics) {
+                        document.getElementById('ozone-roi-val').innerText = `+${(oz.economics.net_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {
