@@ -1142,6 +1142,38 @@
                 </div>
             </div>
 
+            <!-- E-Nose VOC & Ethylene 1-MCP Ripening HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-wind text-rose-400"></i> Mũi Điện Tử E-Nose VOC & Kháng Chín Ethylene 1-MCP
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-bold" id="enose-status-badge">ENOSE 1MCP MONITORING</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nồng Độ Ethylene & Độ Cứng Trái:</span>
+                        <span class="text-base font-bold text-rose-300 font-mono" id="enose-eth-val">0.15 ppm | 17.7 N</span>
+                        <span class="text-[9px] text-slate-500 block" id="enose-eth-sub">Ức chế 1-MCP (Ngủ đông)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chỉ Số Phân Biệt Thối Sớm VOC:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="enose-voc-val">1.26 (Hương Tươi)</span>
+                        <span class="text-[9px] text-slate-500 block" id="enose-voc-sub">Cảnh báo sớm Botrytis < 2.5</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Cảm Biến MOS (Ethanol / Ester):</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="enose-mos-val">0.8 / 0.2 ppm</span>
+                        <span class="text-[9px] text-slate-500 block" id="enose-mos-sub">Không lên men yếm khí</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Bảo Vệ Lô Hàng Kho Lạnh:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="enose-roi-val">+26.5 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block" id="enose-roi-sub">Chống bồi thường hư hỏng</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2055,6 +2087,22 @@
                         document.getElementById('awh-mof-val').innerText = `${aw.mof_harvester.water_produced_liters_per_cycle} L/chu kỳ`;
                     }
                     document.getElementById('awh-total-val').innerText = `${aw.total_ultrapure_water_l_day} L/ngày`;
+                }
+
+                // E-Nose VOC & Ethylene Ripening Telemetry
+                const enRes = await fetch('/api/v1/enose-ripening/telemetry');
+                if (enRes.ok) {
+                    const en = await enRes.json();
+                    if (en.ethylene) {
+                        document.getElementById('enose-eth-val').innerText = `${en.ethylene.chamber_ethylene_ppm} ppm | ${en.ethylene.firmness_newtons} N`;
+                    }
+                    if (en.enose_voc) {
+                        document.getElementById('enose-voc-val').innerText = `${en.enose_voc.spoilage_discriminant_score} (${en.enose_voc.enose_status.split('_')[0]})`;
+                        document.getElementById('enose-mos-val').innerText = `${en.enose_voc.ethanol_ppm} / ${en.enose_voc.ethyl_acetate_ppm} ppm`;
+                    }
+                    if (en.economics) {
+                        document.getElementById('enose-roi-val').innerText = `+${(en.economics.net_storage_protection_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
                 }
             } catch (err) {
                 console.error("Subsystems telemetry sync error:", err);

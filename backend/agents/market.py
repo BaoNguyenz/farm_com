@@ -851,6 +851,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses atmospheric water harvesting: provides zero-salinity ultrapure water for tissue culture and aeroponics without municipal fees.",
             )
 
+        # E-Nose Early Spoilage & 1-MCP Storage Economic Endorsement
+        if any(k in action_type for k in ("enose_ripening", "release_cold_storage")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="storage_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses E-Nose + 1-MCP monitoring: prevents whole-container rejection claims by catching early rot.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -966,6 +976,20 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_enose_storage_roi(
+        self,
+        stored_lot_kg: float,
+    ) -> dict[str, Any]:
+        """Calculates avoided spoilage claim value from E-Nose + 1-MCP monitoring."""
+        protected_value_vnd = stored_lot_kg * 0.08 * 240000.0
+        mcp_cost_vnd = stored_lot_kg * 1500.0
+        net_savings = protected_value_vnd - mcp_cost_vnd
+        return {
+            "stored_lot_kg": stored_lot_kg,
+            "net_storage_protection_vnd": round(net_savings, 0),
+            "is_profitable": net_savings > 0,
         }
 
     def evaluate_atmospheric_water_roi(

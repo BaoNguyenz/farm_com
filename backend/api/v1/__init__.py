@@ -18,6 +18,7 @@ from backend.api.v1.endpoints.cold_chain import router as cold_chain_router
 from backend.api.v1.endpoints.council import router as council_router
 from backend.api.v1.endpoints.drone import router as drone_router
 from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
+from backend.api.v1.endpoints.enose_ripening import router as enose_ripening_router
 from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
 from backend.api.v1.endpoints.farm import router as farm_router
 from backend.api.v1.endpoints.fertigation import router as fertigation_router
@@ -83,6 +84,7 @@ api_v1_router.include_router(geothermal_router)
 api_v1_router.include_router(green_hydrogen_router)
 api_v1_router.include_router(tissue_culture_router)
 api_v1_router.include_router(atmospheric_water_router)
+api_v1_router.include_router(enose_ripening_router)
 
 __all__ = ["api_v1_router"]
 

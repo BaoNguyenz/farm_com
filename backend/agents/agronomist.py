@@ -826,6 +826,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses TIB micropropagation & VPD hardening: produces virus-free elite strawberry plantlets with >95% survival.",
             )
 
+        # E-Nose VOC & Ethylene Ripening Storage check
+        if any(k in action_type for k in ("enose_ripening", "release_cold_storage")):
+            if context.get("early_rot_detected", False):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="storage_biosecurity",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="E-NOSE SPOILAGE VETO: Elevated ethanol/ethyl-acetate VOC signature indicates early Botrytis/anaerobic onset. Quarantine lot before export.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="storage_quality",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses cold-room release: E-Nose VOC profile fresh and 1-MCP suppresses ethylene softening.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

@@ -6,7 +6,7 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.143+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Pydantic v2](https://img.shields.io/badge/Pydantic-2.14+-E92063.svg)](https://docs.pydantic.dev/)
-[![Tests Passing](https://img.shields.io/badge/tests-611%20passed-brightgreen.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/tests-619%20passed-brightgreen.svg)](tests/)
 [![Ruff Linter](https://img.shields.io/badge/linter-ruff%20clean-black.svg)](https://github.com/astral-sh/ruff)
 
 ---
@@ -262,11 +262,11 @@ python main.py
 
 ## 🧪 6. Kiểm Thử & Chẩn Đoán CLI (Testing & Diagnostics)
 
-### Chạy toàn bộ 611 Unit Tests:
+### Chạy toàn bộ 619 Unit Tests:
 ```bash
 python -m pytest -v
 ```
-*(Kết quả mong đợi: `611 passed in ~3.0s`)*
+*(Kết quả mong đợi: `619 passed in ~3.0s`)*
 
 ### Chạy các công cụ dòng lệnh (CLI Tools):
 ```bash

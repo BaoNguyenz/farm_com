@@ -675,3 +675,13 @@ flowchart LR
   - Tách ẩm không khí độ ẩm thấp (RH 40%) và ngưng tụ bằng nhiệt mặt trời $82^\circ\text{C}$.
 - [x] **Task 36.3: Tác Tử, API RESTful & HUD Nước Khí Quyển (`backend/agents/`, `backend/api/v1/endpoints/atmospheric_water.py`, `backend/static/index.html`)**
   - 611/611 Unit & Integration tests vượt qua thành công 100% (`tests/test_fog_harvesting.py`, `tests/test_mof_water_harvester.py`, `tests/test_atmospheric_water_api.py`).
+
+---
+
+## 📌 Phase 37: Mũi Điện Tử E-Nose VOC & Kháng Chín Ethylene 1-MCP (E-Nose VOC Array & Ethylene Ripening Control)
+- [x] **Task 37.1: Động Học Ethylene Tự Xúc Tác & Ức Chế 1-MCP (`backend/core/ethylene_kinetics.py`)**
+  - Mô phỏng phát thải $C_2H_4$ theo $Q_{10}$, ức chế thụ thể bằng 1-MCP và duy trì độ cứng trái $>15\text{ N}$.
+- [x] **Task 37.2: Mảng Cảm Biến MOS Phát Hiện Sớm Thối Mốc Botrytis (`backend/core/enose_voc_array.py`)**
+  - Theo dõi đa kênh Ethanol, Acetaldehyde và Ethyl Acetate cảnh báo sớm hư hỏng kho lạnh.
+- [x] **Task 37.3: Tác Tử, API RESTful & HUD Mũi Điện Tử (`backend/agents/`, `backend/api/v1/endpoints/enose_ripening.py`, `backend/static/index.html`)**
+  - 619/619 Unit & Integration tests vượt qua thành công 100% (`tests/test_ethylene_kinetics.py`, `tests/test_enose_voc_array.py`, `tests/test_enose_ripening_api.py`).
