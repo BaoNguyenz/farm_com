@@ -1110,6 +1110,38 @@
                 </div>
             </div>
 
+            <!-- Atmospheric Fog & MOF-303 Water Harvesting HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-rain text-sky-300"></i> Thu Hoạch Sương Mù & Tách Ẩm Khí Quyển MOF-303
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-bold" id="awh-status-badge">ATMOSPHERIC WATER ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lưới Bắt Sương Raschel (40m²):</span>
+                        <span class="text-base font-bold text-sky-300 font-mono" id="awh-fog-val">92.4 L/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="awh-fog-sub">Sương mù Đà Lạt (LWC 0.45 g/m³)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tách Ẩm Năng Lượng Mặt Trời MOF:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="awh-mof-val">7.8 L/chu kỳ</span>
+                        <span class="text-[9px] text-slate-500 block" id="awh-mof-sub">Giải hấp 82°C (RH 42%)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tổng Nước Siêu Tinh Khiết:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="awh-total-val">100.2 L/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="awh-total-sub">Cấp cho Nuôi cấy mô & Khí canh</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Nước Tinh Khiết RO:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="awh-roi-val">4.5k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="awh-roi-sub">TDS ~ 0 ppm (Không muối khoáng)</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2010,6 +2042,19 @@
                     if (tc.economics) {
                         document.getElementById('tc-roi-val').innerText = `+${(tc.economics.net_margin_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
+                }
+
+                // Atmospheric Fog & MOF Water Harvesting Telemetry
+                const awhRes = await fetch('/api/v1/atmospheric-water/telemetry');
+                if (awhRes.ok) {
+                    const aw = await awhRes.json();
+                    if (aw.fog_harvesting) {
+                        document.getElementById('awh-fog-val').innerText = `${aw.fog_harvesting.water_harvested_liters} L/ngày`;
+                    }
+                    if (aw.mof_harvester) {
+                        document.getElementById('awh-mof-val').innerText = `${aw.mof_harvester.water_produced_liters_per_cycle} L/chu kỳ`;
+                    }
+                    document.getElementById('awh-total-val').innerText = `${aw.total_ultrapure_water_l_day} L/ngày`;
                 }
             } catch (err) {
                 console.error("Subsystems telemetry sync error:", err);

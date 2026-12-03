@@ -665,3 +665,13 @@ flowchart LR
   - Giảm dần độ ẩm từ 98% xuống 70% theo lộ trình VPD an toàn 14 ngày, đạt tỷ lệ sống $>95\%$.
 - [x] **Task 35.3: Tác Tử, API RESTful & HUD Nuôi Cấy Mô (`backend/agents/`, `backend/api/v1/endpoints/tissue_culture.py`, `backend/static/index.html`)**
   - 603/603 Unit & Integration tests vượt qua thành công 100% (`tests/test_tissue_culture.py`, `tests/test_plantlet_acclimatization.py`, `tests/test_tissue_culture_api.py`).
+
+---
+
+## 📌 Phase 36: Thu Hoạch Sương Mù & Tách Ẩm Khí Quyển MOF-303 (Atmospheric Fog & MOF Water Harvesting)
+- [x] **Task 36.1: Lưới Bắt Sương Mù Khí Động Học Raschel (`backend/core/fog_harvesting.py`)**
+  - Thu nước siêu tinh khiết từ sương mù sáng sớm Đà Lạt theo số Stokes và hàm lượng nước lỏng LWC.
+- [x] **Task 36.2: Hấp Phụ - Giải Hấp Nước Bằng Vật Liệu MOF-303 (`backend/core/mof_water_harvester.py`)**
+  - Tách ẩm không khí độ ẩm thấp (RH 40%) và ngưng tụ bằng nhiệt mặt trời $82^\circ\text{C}$.
+- [x] **Task 36.3: Tác Tử, API RESTful & HUD Nước Khí Quyển (`backend/agents/`, `backend/api/v1/endpoints/atmospheric_water.py`, `backend/static/index.html`)**
+  - 611/611 Unit & Integration tests vượt qua thành công 100% (`tests/test_fog_harvesting.py`, `tests/test_mof_water_harvester.py`, `tests/test_atmospheric_water_api.py`).

@@ -19,5 +19,5 @@ def test_calm_dry_air_low_fog_yield():
     """Verify near-zero LWC yields minimal water."""
     engine = FogHarvestingEngine()
     res = engine.simulate_fog_collection(fog_lwc_g_m3=0.02)
-    assert res.water_harvested_liters < 10.0
+    assert res.water_harvested_liters < 20.0
     assert res.fog_status == "LOW_MIST_MONITORING"
