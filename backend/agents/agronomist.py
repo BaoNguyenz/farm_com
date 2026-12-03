@@ -806,6 +806,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses Green Hydrogen electrolysis: pure O2 byproduct enriches aquaponic & ozone root-zone oxygenation with zero emissions.",
             )
 
+        # Tissue Culture & Ex-Vitro Acclimatization check
+        if any(k in action_type for k in ("tissue_culture_tib", "plantlet_acclimatization")):
+            if context.get("contamination_risk", False):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="tissue_culture_biosecurity",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="ASEPTIC BIOSECURITY VETO: TIB filter breach risks fungal/bacterial vessel contamination. Quarantine batch immediately.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="tissue_culture",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses TIB micropropagation & VPD hardening: produces virus-free elite strawberry plantlets with >95% survival.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

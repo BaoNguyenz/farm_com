@@ -37,6 +37,7 @@ from backend.api.v1.endpoints.solar_dryer import router as solar_dryer_router
 from backend.api.v1.endpoints.subsurface_fertigation import (
     router as subsurface_fertigation_router,
 )
+from backend.api.v1.endpoints.tissue_culture import router as tissue_culture_router
 from backend.api.v1.endpoints.traceability import router as traceability_router
 from backend.api.v1.endpoints.water_resilience import router as water_resilience_router
 from backend.api.v1.endpoints.yield_forecast import router as yield_router
@@ -77,6 +78,7 @@ api_v1_router.include_router(hyperspectral_router)
 api_v1_router.include_router(hydrocooling_vrp_router)
 api_v1_router.include_router(geothermal_router)
 api_v1_router.include_router(green_hydrogen_router)
+api_v1_router.include_router(tissue_culture_router)
 
 __all__ = ["api_v1_router"]
 

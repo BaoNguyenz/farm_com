@@ -831,6 +831,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses Green H2 storage: captures curtailed solar midday surplus and displaces EVN peak-tariff electricity.",
             )
 
+        # Tissue Culture Clonal Nursery Economic Endorsement
+        if any(k in action_type for k in ("tissue_culture_tib", "plantlet_acclimatization")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="nursery_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses in-vitro TIB nursery: eliminates imported disease-free seedling procurement costs.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -946,6 +956,23 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_tissue_culture_roi(
+        self,
+        shoot_count: int,
+        survival_rate_pct: float,
+    ) -> dict[str, Any]:
+        """Calculates commercial nursery value of virus-free TIB plantlets."""
+        viable_plantlets = int(round(shoot_count * (survival_rate_pct / 100.0)))
+        gross_value_vnd = viable_plantlets * 8500.0
+        media_lab_cost_vnd = shoot_count * 1200.0
+        net_margin_vnd = gross_value_vnd - media_lab_cost_vnd
+        return {
+            "viable_plantlets": viable_plantlets,
+            "gross_nursery_value_vnd": round(gross_value_vnd, 0),
+            "net_margin_vnd": round(net_margin_vnd, 0),
+            "is_profitable": net_margin_vnd > 0,
         }
 
     def evaluate_green_hydrogen_roi(

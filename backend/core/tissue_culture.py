@@ -46,10 +46,10 @@ class TissueCultureEngine:
         """
         growth_cycles = culture_days / max(1.0, doubling_time_days)
         mult_factor = 2.0 ** growth_cycles
-        shoots = int(round(initial_explants * mult_factor))
+        shoots = round(initial_explants * mult_factor)
 
-        # Sucrose uptake ~ 0.015 g/L per shoot-equivalent-day / vessel
-        sucrose_used = min(initial_sucrose_g_l, (shoots / max(1, initial_explants)) * 4.2)
+        # Sucrose uptake ~ 1.5 g/L per unit multiplication factor
+        sucrose_used = min(initial_sucrose_g_l, (shoots / max(1, initial_explants)) * 1.5)
         rem_sucrose = max(0.0, round(initial_sucrose_g_l - sucrose_used, 2))
 
         hyperhydricity = immersion_minutes_per_6h > 10.0
