@@ -821,6 +821,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses geothermal heat pump: cuts nocturnal frost heating electricity costs by >70% vs resistive heaters.",
             )
 
+        # Green Hydrogen Peak-Shaving Economic Endorsement
+        if any(k in action_type for k in ("hydrogen_electrolyzer", "pem_fuel_cell")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="hydrogen_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses Green H2 storage: captures curtailed solar midday surplus and displaces EVN peak-tariff electricity.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -936,6 +946,22 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_green_hydrogen_roi(
+        self,
+        peak_kwh_displaced: float,
+        o2_byproduct_kg: float,
+    ) -> dict[str, Any]:
+        """Calculates daily arbitrage savings of Green H2 peak-shaving + O2 byproduct."""
+        peak_savings_vnd = peak_kwh_displaced * self.TARIFF_RATES["peak"]
+        o2_value_vnd = o2_byproduct_kg * 12000.0
+        total_value = peak_savings_vnd + o2_value_vnd
+        return {
+            "peak_kwh_displaced": peak_kwh_displaced,
+            "o2_byproduct_kg": o2_byproduct_kg,
+            "total_daily_value_vnd": round(total_value, 0),
+            "is_profitable": total_value > 0,
         }
 
     def evaluate_geothermal_heating_roi(

@@ -795,6 +795,17 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses geothermal GSHP nocturnal heating: prevents chilling/frost injury on strawberry blossoms without combustion emissions.",
             )
 
+        # Green Hydrogen Electrolyzer & PEM Fuel Cell microgrid check
+        if any(k in action_type for k in ("hydrogen_electrolyzer", "pem_fuel_cell")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="green_hydrogen_symbiosis",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses Green Hydrogen electrolysis: pure O2 byproduct enriches aquaponic & ozone root-zone oxygenation with zero emissions.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
