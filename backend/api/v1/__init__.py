@@ -6,6 +6,9 @@ from fastapi import APIRouter
 from backend.api.v1.endpoints.aeroponics import router as aeroponics_router
 from backend.api.v1.endpoints.agrivoltaics import router as agrivoltaics_router
 from backend.api.v1.endpoints.aquaponics import router as aquaponics_router
+from backend.api.v1.endpoints.atmospheric_water import (
+    router as atmospheric_water_router,
+)
 from backend.api.v1.endpoints.audit import router as audit_router
 from backend.api.v1.endpoints.biocontrol import router as biocontrol_router
 from backend.api.v1.endpoints.biogas_cogen import router as biogas_cogen_router
@@ -79,6 +82,7 @@ api_v1_router.include_router(hydrocooling_vrp_router)
 api_v1_router.include_router(geothermal_router)
 api_v1_router.include_router(green_hydrogen_router)
 api_v1_router.include_router(tissue_culture_router)
+api_v1_router.include_router(atmospheric_water_router)
 
 __all__ = ["api_v1_router"]
 

@@ -841,6 +841,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses in-vitro TIB nursery: eliminates imported disease-free seedling procurement costs.",
             )
 
+        # Atmospheric Fog & MOF Water Harvesting Economic Endorsement
+        if any(k in action_type for k in ("fog_harvesting", "mof_water_harvest")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="water_autonomy_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses atmospheric water harvesting: provides zero-salinity ultrapure water for tissue culture and aeroponics without municipal fees.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -958,13 +968,27 @@ class MarketAgent(BaseFarmAgent):
             "is_lucrative": net_revenue_vnd > 0,
         }
 
+    def evaluate_atmospheric_water_roi(
+        self,
+        total_liters_harvested: float,
+    ) -> dict[str, Any]:
+        """Calculates economic value of zero-TDS atmospheric water for tissue culture & aeroponics."""
+        m3 = total_liters_harvested / 1000.0
+        # Distilled/RO-grade equivalent value: 45,000 VND / m3
+        water_value_vnd = m3 * 45000.0
+        return {
+            "total_liters_harvested": round(total_liters_harvested, 1),
+            "ultrapure_water_value_vnd": round(water_value_vnd, 0),
+            "is_cost_effective": water_value_vnd > 0,
+        }
+
     def evaluate_tissue_culture_roi(
         self,
         shoot_count: int,
         survival_rate_pct: float,
     ) -> dict[str, Any]:
         """Calculates commercial nursery value of virus-free TIB plantlets."""
-        viable_plantlets = int(round(shoot_count * (survival_rate_pct / 100.0)))
+        viable_plantlets = round(shoot_count * (survival_rate_pct / 100.0))
         gross_value_vnd = viable_plantlets * 8500.0
         media_lab_cost_vnd = shoot_count * 1200.0
         net_margin_vnd = gross_value_vnd - media_lab_cost_vnd
