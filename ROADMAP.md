@@ -655,3 +655,13 @@ flowchart LR
   - Phát điện dự phòng giờ cao điểm EVN hoặc mất lưới với hiệu suất điện $54\%$ và thu hồi nhiệt $30\%$.
 - [x] **Task 34.3: Tác Tử, API RESTful & HUD Hydrogen Xanh (`backend/agents/`, `backend/api/v1/endpoints/green_hydrogen.py`, `backend/static/index.html`)**
   - 595/595 Unit & Integration tests vượt qua thành công 100% (`tests/test_hydrogen_electrolyzer.py`, `tests/test_pem_fuel_cell.py`, `tests/test_green_hydrogen_api.py`).
+
+---
+
+## 📌 Phase 35: Nuôi Cấy Mô Bioreactor TIB & Huấn Luyện Cây Giống Ex-Vitro (Plant Tissue Culture & Acclimatization)
+- [x] **Task 35.1: Nhân Chồi Trong Bình Ngập Tạm Thời TIB (`backend/core/tissue_culture.py`)**
+  - Mô phỏng tốc độ nhân chồi theo hàm mũ trong môi trường lỏng MS, kiểm soát ngập tạm thời chống thủy tinh thể (hyperhydricity).
+- [x] **Task 35.2: Huấn Luyện Cây Giống Ex-Vitro & Hồi Phục Khí Khổng (`backend/core/plantlet_acclimatization.py`)**
+  - Giảm dần độ ẩm từ 98% xuống 70% theo lộ trình VPD an toàn 14 ngày, đạt tỷ lệ sống $>95\%$.
+- [x] **Task 35.3: Tác Tử, API RESTful & HUD Nuôi Cấy Mô (`backend/agents/`, `backend/api/v1/endpoints/tissue_culture.py`, `backend/static/index.html`)**
+  - 603/603 Unit & Integration tests vượt qua thành công 100% (`tests/test_tissue_culture.py`, `tests/test_plantlet_acclimatization.py`, `tests/test_tissue_culture_api.py`).
