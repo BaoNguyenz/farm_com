@@ -1046,6 +1046,38 @@
                 </div>
             </div>
 
+            <!-- Green Hydrogen Electrolyzer & PEM Fuel Cell Microgrid HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-atom text-emerald-400"></i> Lưu Trữ Hydrogen Xanh & Pin Nhiên Liệu PEM
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold" id="h2-status-badge">GREEN H2 MICROGRID</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Điện Phân Nắng Dư / Áp Suất Bình:</span>
+                        <span class="text-base font-bold text-emerald-300 font-mono" id="h2-prod-val">0.98 kg H2 | 126 bar</span>
+                        <span class="text-[9px] text-slate-500 block" id="h2-prod-sub">Khí O2 phụ phẩm: 7.8 kg</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Pin Nhiên Liệu PEM & Tự Chủ:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="h2-fc-val">6.0 kW | 36.0 giờ</span>
+                        <span class="text-[9px] text-slate-500 block" id="h2-fc-sub">Thu hồi 3.3 kWth nhiệt sưởi</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Hiệu Suất Điện Phân / PEM:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="h2-eff-val">68% / 54% LHV</span>
+                        <span class="text-[9px] text-slate-500 block" id="h2-eff-sub">Không phát thải Carbon</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chênh Lệch Giờ Cao Điểm EVN:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="h2-roi-val">+168k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="h2-roi-sub">Cộng hưởng sục O2 thủy canh</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -1914,6 +1946,21 @@
                     }
                     if (ge.economics) {
                         document.getElementById('geo-roi-val').innerText = `+${(ge.economics.net_nightly_savings_vnd / 1000).toFixed(0)}k VNĐ/đêm`;
+                    }
+                }
+
+                // Green Hydrogen & PEM Fuel Cell Telemetry
+                const h2Res = await fetch('/api/v1/green-hydrogen/telemetry');
+                if (h2Res.ok) {
+                    const h2 = await h2Res.json();
+                    if (h2.electrolyzer) {
+                        document.getElementById('h2-prod-val').innerText = `${h2.electrolyzer.h2_produced_kg} kg H2 | ${h2.electrolyzer.tank_pressure_bar} bar`;
+                    }
+                    if (h2.fuel_cell) {
+                        document.getElementById('h2-fc-val').innerText = `${h2.fuel_cell.electrical_output_kw} kW | ${h2.fuel_cell.remaining_autonomy_hours} giờ`;
+                    }
+                    if (h2.economics) {
+                        document.getElementById('h2-roi-val').innerText = `+${(h2.economics.total_daily_value_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {

@@ -645,3 +645,13 @@ flowchart LR
   - Tính hiệu suất COP theo chu trình Carnot, duy trì $14^\circ\text{C}$ trong nhà màng khi ngoài trời $4^\circ\text{C}$, tiết kiệm $>75\%$ điện năng sưởi.
 - [x] **Task 33.3: Tác Tử, API RESTful & HUD Địa Nhiệt (`backend/agents/`, `backend/api/v1/endpoints/geothermal.py`, `backend/static/index.html`)**
   - 587/587 Unit & Integration tests vượt qua thành công 100% (`tests/test_geothermal_borehole.py`, `tests/test_greenhouse_heat_pump.py`, `tests/test_geothermal_api.py`).
+
+---
+
+## 📌 Phase 34: Điện Phân Hydrogen Xanh & Pin Nhiên Liệu PEM Microgrid (Green Hydrogen Electrolyzer & PEM Fuel Cell)
+- [x] **Task 34.1: Điện Phân Nước PEM & Lưu Trữ 350 Bar (`backend/core/hydrogen_electrolyzer.py`)**
+  - Chuyển đổi điện mặt trời dư thừa thành khí Hydrogen xanh ($H_2$) và khí Oxy tinh khiết phụ phẩm phục vụ nuôi trồng thủy canh/ozone.
+- [x] **Task 34.2: Pin Nhiên Liệu PEM Phát Điện & Thu Hồi Nhiệt (`backend/core/pem_fuel_cell.py`)**
+  - Phát điện dự phòng giờ cao điểm EVN hoặc mất lưới với hiệu suất điện $54\%$ và thu hồi nhiệt $30\%$.
+- [x] **Task 34.3: Tác Tử, API RESTful & HUD Hydrogen Xanh (`backend/agents/`, `backend/api/v1/endpoints/green_hydrogen.py`, `backend/static/index.html`)**
+  - 595/595 Unit & Integration tests vượt qua thành công 100% (`tests/test_hydrogen_electrolyzer.py`, `tests/test_pem_fuel_cell.py`, `tests/test_green_hydrogen_api.py`).
