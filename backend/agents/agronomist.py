@@ -908,6 +908,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses scCO2 extraction: preserves heat-labile strawberry ellagic acid and anthocyanins with zero solvent residue.",
             )
 
+        # Biomass Pyrolysis & Biochar Soil Amendment check
+        if any(k in action_type for k in ("pyrolysis_biochar", "biochar_amendment")):
+            if not context.get("ebc_certified_permanent", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="biochar_permanence",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.8),
+                    confidence=0.96,
+                    rationale="BIOCHAR PERMANENCE VETO: H/C_org >= 0.70 indicates incomplete pyrolysis. Raise reactor temp >= 480°C before soil incorporation.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="biochar_amendment",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses EBC-certified biochar: boosts acidic basalt CEC, buffers pH, and locks in centennial soil carbon.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

@@ -901,6 +901,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses scCO2 botanical extraction: turns Grade B/cull berries into high-value nutraceutical Grade A extracts.",
             )
 
+        # Biomass Pyrolysis & Biochar Valorization Endorsement
+        if any(k in action_type for k in ("pyrolysis_biochar", "biochar_amendment")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="biochar_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses slow pyrolysis biochar: monetizes crop stalks into biochar fertilizer, syngas heat, and Verra carbon credits.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1016,6 +1026,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_pyrolysis_biochar_roi(
+        self,
+        biochar_kg: float,
+        syngas_kwh: float,
+    ) -> dict[str, Any]:
+        """Calculates multi-stream value of EBC biochar + syngas thermal energy."""
+        biochar_val_vnd = biochar_kg * 14000.0
+        syngas_val_vnd = syngas_kwh * 1200.0
+        total_vnd = biochar_val_vnd + syngas_val_vnd
+        return {
+            "biochar_kg": biochar_kg,
+            "total_batch_value_vnd": round(total_vnd, 0),
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_supercritical_extraction_roi(

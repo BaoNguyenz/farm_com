@@ -38,6 +38,9 @@ from backend.api.v1.endpoints.pest_traps import router as pest_traps_router
 from backend.api.v1.endpoints.plant_mfc import router as plant_mfc_router
 from backend.api.v1.endpoints.pollination import router as pollination_router
 from backend.api.v1.endpoints.postharvest import router as postharvest_router
+from backend.api.v1.endpoints.pyrolysis_biochar import (
+    router as pyrolysis_biochar_router,
+)
 from backend.api.v1.endpoints.rovers import router as rovers_router
 from backend.api.v1.endpoints.scenarios import router as scenarios_router
 from backend.api.v1.endpoints.simulation import router as simulation_router
@@ -97,6 +100,7 @@ api_v1_router.include_router(constructed_wetland_router)
 api_v1_router.include_router(plant_mfc_router)
 api_v1_router.include_router(microalgae_pbr_router)
 api_v1_router.include_router(supercritical_extraction_router)
+api_v1_router.include_router(pyrolysis_biochar_router)
 
 __all__ = ["api_v1_router"]
 
