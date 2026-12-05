@@ -861,6 +861,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses E-Nose + 1-MCP monitoring: prevents whole-container rejection claims by catching early rot.",
             )
 
+        # Constructed Wetland Water Recycling Economic Endorsement
+        if any(k in action_type for k in ("wetland_discharge", "constructed_wetland")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="wetland_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses constructed wetland bio-remediation: recycles 6 m3/day irrigation water with zero chemical coagulant costs.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -976,6 +986,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_constructed_wetland_roi(
+        self,
+        flow_m3_day: float,
+        biomass_kg_day: float,
+    ) -> dict[str, Any]:
+        """Calculates daily savings from wetland water recycling + reed biomass feedstock."""
+        water_savings_vnd = flow_m3_day * 15000.0
+        biomass_value_vnd = biomass_kg_day * 2500.0
+        total_vnd = water_savings_vnd + biomass_value_vnd
+        return {
+            "flow_m3_day": flow_m3_day,
+            "total_daily_savings_vnd": round(total_vnd, 0),
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_enose_storage_roi(

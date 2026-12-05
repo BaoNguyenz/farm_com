@@ -846,6 +846,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses cold-room release: E-Nose VOC profile fresh and 1-MCP suppresses ethylene softening.",
             )
 
+        # Constructed Wetland Bio-Remediation check
+        if any(k in action_type for k in ("wetland_discharge", "constructed_wetland")):
+            if not context.get("effluent_reuse_compliant", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="water_biosecurity",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.97,
+                    rationale="WETLAND EFFLUENT VETO: Nitrate/phosphate levels exceed reuse threshold. Extend HRT before irrigation recirculation.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="water_remediation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses constructed wetland reuse: effluent meets BOD5 and nutrient standards while harvested reeds feed biogas digester.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
