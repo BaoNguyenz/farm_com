@@ -685,3 +685,13 @@ flowchart LR
   - Theo dõi đa kênh Ethanol, Acetaldehyde và Ethyl Acetate cảnh báo sớm hư hỏng kho lạnh.
 - [x] **Task 37.3: Tác Tử, API RESTful & HUD Mũi Điện Tử (`backend/agents/`, `backend/api/v1/endpoints/enose_ripening.py`, `backend/static/index.html`)**
   - 619/619 Unit & Integration tests vượt qua thành công 100% (`tests/test_ethylene_kinetics.py`, `tests/test_enose_voc_array.py`, `tests/test_enose_ripening_api.py`).
+
+---
+
+## 📌 Phase 38: Đất Ngập Nước Nhân Tạo & Xử Lý Nước Thải Sinh Học (Constructed Wetland Bio-Remediation)
+- [x] **Task 38.1: Thủy Lực Lớp Sỏi Ngầm & Phân Hủy BOD5 Kadlec-Knight (`backend/core/wetland_hydraulics.py`)**
+  - Tính thời gian lưu nước HRT và khử >80% BOD5 nước thải nông nghiệp.
+- [x] **Task 38.2: Khử Đạm Khử Lân Thực Vật Thủy Sinh (`backend/core/phytoremediation_nutrients.py`)**
+  - Khử Nitrat/Phosphate và thu hồi sinh khối sậy cho hầm Biogas.
+- [x] **Task 38.3: Tác Tử, API RESTful & HUD Đất Ngập Nước (`backend/agents/`, `backend/api/v1/endpoints/constructed_wetland.py`, `backend/static/index.html`)**
+  - 627/627 Unit & Integration tests vượt qua thành công 100% (`tests/test_wetland_hydraulics.py`, `tests/test_phytoremediation_nutrients.py`, `tests/test_constructed_wetland_api.py`).

@@ -1174,6 +1174,38 @@
                 </div>
             </div>
 
+            <!-- Constructed Wetland Bio-Remediation HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-water text-emerald-400"></i> Đất Ngập Nước Nhân Tạo & Xử Lý Nước Thải Sinh Học
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold" id="wetland-status-badge">CONSTRUCTED WETLAND ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Khử BOD5 (Kadlec-Knight):</span>
+                        <span class="text-base font-bold text-emerald-300 font-mono" id="wetland-bod-val">86.4% (24.5 mg/L)</span>
+                        <span class="text-[9px] text-slate-500 block" id="wetland-bod-sub">Lưu nước HRT 3.29 ngày</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lọc Đạm NO3- & Lân PO4:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="wetland-np-val">9.9 / 2.9 mg/L</span>
+                        <span class="text-[9px] text-slate-500 block" id="wetland-np-sub">Đạt chuẩn tái sử dụng tưới tiêu</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Sinh Khối Sậy Thu Hoạch:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="wetland-bio-val">1.14 kg/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="wetland-bio-sub">Cấp nguyên liệu cho hầm Biogas</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Tái Tuần Hoàn Nước:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="wetland-roi-val">+93k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="wetland-roi-sub">6.0 m³/ngày nước sạch</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2102,6 +2134,22 @@
                     }
                     if (en.economics) {
                         document.getElementById('enose-roi-val').innerText = `+${(en.economics.net_storage_protection_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Constructed Wetland Telemetry
+                const wetRes = await fetch('/api/v1/constructed-wetland/telemetry');
+                if (wetRes.ok) {
+                    const wt = await wetRes.json();
+                    if (wt.hydraulics) {
+                        document.getElementById('wetland-bod-val').innerText = `${wt.hydraulics.bod_removal_pct}% (${wt.hydraulics.effluent_bod5_mg_l} mg/L)`;
+                    }
+                    if (wt.phytoremediation) {
+                        document.getElementById('wetland-np-val').innerText = `${wt.phytoremediation.effluent_nitrate_mg_l} / ${wt.phytoremediation.effluent_phosphate_mg_l} mg/L`;
+                        document.getElementById('wetland-bio-val').innerText = `${wt.phytoremediation.harvestable_macrophyte_biomass_kg} kg/ngày`;
+                    }
+                    if (wt.economics) {
+                        document.getElementById('wetland-roi-val').innerText = `+${(wt.economics.total_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {
