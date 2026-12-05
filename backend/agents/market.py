@@ -881,6 +881,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses Plant-MFC IoT harvesting: eliminates manual battery replacement labor across remote field sensors.",
             )
 
+        # Microalgae CO2 Capture & Bio-Stimulant Economic Endorsement
+        if any(k in action_type for k in ("microalgae_pbr", "algal_biostimulant")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="algal_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses microalgae PBR: converts biogas CO2 into high-margin organic amino-acid bio-stimulant.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -996,6 +1006,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_microalgae_pbr_roi(
+        self,
+        concentrate_liters: float,
+        co2_captured_kg_day: float,
+    ) -> dict[str, Any]:
+        """Calculates daily commercial value of algal bio-stimulant + carbon fixation."""
+        biostim_value_vnd = concentrate_liters * 95000.0
+        co2_value_vnd = co2_captured_kg_day * 650.0
+        total_vnd = biostim_value_vnd + co2_value_vnd
+        return {
+            "concentrate_liters": concentrate_liters,
+            "total_daily_value_vnd": round(total_vnd, 0),
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_plant_mfc_roi(

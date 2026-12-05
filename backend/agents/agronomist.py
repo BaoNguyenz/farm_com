@@ -877,6 +877,17 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses Plant-MFC rhizosphere harvesting: non-invasive Geobacter biofilm powers LoRaWAN soil nodes without lithium battery waste.",
             )
 
+        # Microalgae PBR & Bio-Stimulant Foliar Spray check
+        if any(k in action_type for k in ("microalgae_pbr", "algal_biostimulant")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="algal_biostimulant",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses algal bio-stimulant foliar spray: free L-amino acids & cytokinins accelerate recovery from heat/transplant shock.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
