@@ -725,3 +725,13 @@ flowchart LR
   - Đạt độ tinh khiết HPLC $96.5\%$ với $0.0\text{ ppm}$ dung môi hữu cơ tồn dư.
 - [x] **Task 41.3: Tác Tử, API RESTful & HUD Chiết Xuất scCO2 (`backend/agents/`, `backend/api/v1/endpoints/supercritical_extraction.py`, `backend/static/index.html`)**
   - 651/651 Unit & Integration tests vượt qua thành công 100% (`tests/test_supercritical_co2.py`, `tests/test_phytochemical_purity.py`, `tests/test_supercritical_extraction_api.py`).
+
+---
+
+## 📌 Phase 42: Lò Nhiệt Phân Biochar & Khí Hóa Sinh Khối (Biomass Pyrolysis & Soil CEC Upgrade)
+- [x] **Task 42.1: Nhiệt Phân Chậm Biochar & Tỷ Lệ Bền Vững H/C (`backend/core/pyrolysis_biochar.py`)**
+  - Nhiệt phân $500^\circ\text{C}$ tạo than sinh học chuẩn EBC ($H/C_{\text{org}} < 0.70$) và khí tổng hợp Syngas.
+- [x] **Task 42.2: Nâng Cấp Dung Tích Trao Đổi Cation CEC & Đệm pH Đất (`backend/core/biochar_soil_cec.py`)**
+  - Tăng $>30\%$ CEC, nâng pH đất bazan chua từ 5.3 lên 6.05 và tăng giữ ẩm đất.
+- [x] **Task 42.3: Tác Tử, API RESTful & HUD Biochar (`backend/agents/`, `backend/api/v1/endpoints/pyrolysis_biochar.py`, `backend/static/index.html`)**
+  - 658/658 Unit & Integration tests vượt qua thành công 100% (`tests/test_pyrolysis_biochar.py`, `tests/test_biochar_soil_cec.py`, `tests/test_pyrolysis_biochar_api.py`).

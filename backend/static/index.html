@@ -1302,6 +1302,38 @@
                 </div>
             </div>
 
+            <!-- Biomass Pyrolysis Biochar Reactor HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-fire-flame-curved text-amber-400"></i> Lò Nhiệt Phân Biochar & Khí Tổng Hợp Syngas
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold" id="pyr-status-badge">EBC BIOCHAR ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Sản Lượng Biochar (500°C):</span>
+                        <span class="text-base font-bold text-amber-300 font-mono" id="pyr-yield-val">68.0 kg (H/C 0.65)</span>
+                        <span class="text-[9px] text-slate-500 block" id="pyr-yield-sub">Chuẩn EBC bền vững >100 năm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nâng Cấp Đất Bazan (CEC & pH):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="pyr-cec-val">+34.3% CEC | pH 6.05</span>
+                        <span class="text-[9px] text-slate-500 block" id="pyr-cec-sub">Tăng giữ ẩm đất +14.0%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nhiệt Khí Tổng Hợp Syngas:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="pyr-syn-val">310.0 kWhth/mẻ</span>
+                        <span class="text-[9px] text-slate-500 block" id="pyr-syn-sub">Tự cấp nhiệt lò & sấy nông sản</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Biochar & Nhiệt Syngas:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="pyr-roi-val">+1.3 Triệu VNĐ/mẻ</span>
+                        <span class="text-[9px] text-slate-500 block" id="pyr-roi-sub">Từ phế phẩm cành lá khô</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2291,6 +2323,22 @@
                     }
                     if (sc.economics) {
                         document.getElementById('sc-roi-val').innerText = `+${(sc.economics.net_nutraceutical_margin_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
+                    }
+                }
+
+                // Pyrolysis Biochar Telemetry
+                const pyrRes = await fetch('/api/v1/pyrolysis-biochar/telemetry');
+                if (pyrRes.ok) {
+                    const py = await pyrRes.json();
+                    if (py.pyrolysis) {
+                        document.getElementById('pyr-yield-val').innerText = `${py.pyrolysis.biochar_yield_kg} kg (H/C ${py.pyrolysis.h_c_org_molar_ratio})`;
+                        document.getElementById('pyr-syn-val').innerText = `${py.pyrolysis.syngas_thermal_kwh} kWhth/mẻ`;
+                    }
+                    if (py.soil_upgrade) {
+                        document.getElementById('pyr-cec-val').innerText = `+${py.soil_upgrade.cec_gain_pct}% CEC | pH ${py.soil_upgrade.new_soil_ph}`;
+                    }
+                    if (py.economics) {
+                        document.getElementById('pyr-roi-val').innerText = `+${(py.economics.total_batch_value_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
                     }
                 }
             } catch (err) {
