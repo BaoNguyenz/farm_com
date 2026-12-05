@@ -46,6 +46,9 @@ from backend.api.v1.endpoints.solar_dryer import router as solar_dryer_router
 from backend.api.v1.endpoints.subsurface_fertigation import (
     router as subsurface_fertigation_router,
 )
+from backend.api.v1.endpoints.supercritical_extraction import (
+    router as supercritical_extraction_router,
+)
 from backend.api.v1.endpoints.tissue_culture import router as tissue_culture_router
 from backend.api.v1.endpoints.traceability import router as traceability_router
 from backend.api.v1.endpoints.water_resilience import router as water_resilience_router
@@ -93,6 +96,7 @@ api_v1_router.include_router(enose_ripening_router)
 api_v1_router.include_router(constructed_wetland_router)
 api_v1_router.include_router(plant_mfc_router)
 api_v1_router.include_router(microalgae_pbr_router)
+api_v1_router.include_router(supercritical_extraction_router)
 
 __all__ = ["api_v1_router"]
 

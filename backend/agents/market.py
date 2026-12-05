@@ -891,6 +891,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses microalgae PBR: converts biogas CO2 into high-margin organic amino-acid bio-stimulant.",
             )
 
+        # Supercritical CO2 Nutraceutical Valorization Endorsement
+        if any(k in action_type for k in ("supercritical_co2", "phytochemical_extraction")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="nutraceutical_economics",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses scCO2 botanical extraction: turns Grade B/cull berries into high-value nutraceutical Grade A extracts.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1006,6 +1016,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_supercritical_extraction_roi(
+        self,
+        purified_active_g: float,
+    ) -> dict[str, Any]:
+        """Calculates nutraceutical revenue from solvent-free scCO2 botanical extracts."""
+        # Nutraceutical-grade polyphenol/essential oil: 18,000 VND / gram
+        gross_vnd = purified_active_g * 18000.0
+        co2_energy_cost_vnd = 180000.0
+        net_margin = gross_vnd - co2_energy_cost_vnd
+        return {
+            "purified_active_g": purified_active_g,
+            "net_nutraceutical_margin_vnd": round(net_margin, 0),
+            "is_profitable": net_margin > 0,
         }
 
     def evaluate_microalgae_pbr_roi(

@@ -888,6 +888,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses algal bio-stimulant foliar spray: free L-amino acids & cytokinins accelerate recovery from heat/transplant shock.",
             )
 
+        # Supercritical CO2 Botanical Extraction check
+        if any(k in action_type for k in ("supercritical_co2", "phytochemical_extraction")):
+            if context.get("residual_solvent_ppm", 0.0) > 0.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="extract_purity",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="SOLVENT RESIDUE VETO: Detected residual organic solvent > 0 ppm. Only pure scCO2 solvent-free extraction is permitted.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="phytochemical_extraction",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses scCO2 extraction: preserves heat-labile strawberry ellagic acid and anthocyanins with zero solvent residue.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

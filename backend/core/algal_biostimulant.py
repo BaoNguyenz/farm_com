@@ -34,7 +34,7 @@ class AlgalBiostimulantEngine:
         self,
         dry_biomass_input_kg: float = 2.2,
         ultrasonic_power_w: float = 600.0,
-        sonication_minutes: float = 20.0,
+        sonication_minutes: float = 25.0,
     ) -> BiostimulantExtractResult:
         """
         Calculates cell lysis efficiency, amino-acid concentrate, and foliar coverage.
