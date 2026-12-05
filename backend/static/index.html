@@ -1238,6 +1238,38 @@
                 </div>
             </div>
 
+            <!-- Microalgae PBR CO2 Capture & Bio-Stimulant HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-bacteria text-teal-400"></i> Nuôi Vi Tảo Thu Hồi CO2 & Phân Bón Sinh Học Amino
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20 font-bold" id="pbr-status-badge">MICROALGAE PBR ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Thu Hồi CO2 Biogas / Sinh Khối:</span>
+                        <span class="text-base font-bold text-teal-300 font-mono" id="pbr-co2-val">4.3 kg CO2 | 2.4 kg</span>
+                        <span class="text-[9px] text-slate-500 block" id="pbr-co2-sub">Spirulina / Chlorella 2,000L</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chiết Xuất Siêu Âm Amino Acid:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="pbr-bio-val">9.1 L (123 g/L)</span>
+                        <span class="text-[9px] text-slate-500 block" id="pbr-bio-sub">Hiệu suất phá vách tế bào 87%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Diện Tích Phun Lá Kích Kháng:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="pbr-cov-val">3.64 ha/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="pbr-cov-sub">Pha loãng 1:200 (Cytokinin)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Chế Phẩm Sinh Học:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="pbr-roi-val">+867k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="pbr-roi-sub">Kinh tế tuần hoàn khép kín</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2195,6 +2227,22 @@
                     }
                     if (mf.harvester_budget) {
                         document.getElementById('mfc-iot-val').innerText = `${mf.harvester_budget.lorawan_packets_per_day} gói/ngày`;
+                    }
+                }
+
+                // Microalgae PBR Telemetry
+                const pbrRes = await fetch('/api/v1/microalgae-pbr/telemetry');
+                if (pbrRes.ok) {
+                    const pb = await pbrRes.json();
+                    if (pb.photobioreactor) {
+                        document.getElementById('pbr-co2-val').innerText = `${pb.photobioreactor.co2_captured_kg_day} kg CO2 | ${pb.photobioreactor.daily_biomass_yield_kg} kg`;
+                    }
+                    if (pb.biostimulant) {
+                        document.getElementById('pbr-bio-val').innerText = `${pb.biostimulant.concentrate_liters} L (${pb.biostimulant.amino_acid_g_l} g/L)`;
+                        document.getElementById('pbr-cov-val').innerText = `${pb.biostimulant.foliar_coverage_ha} ha/ngày`;
+                    }
+                    if (pb.economics) {
+                        document.getElementById('pbr-roi-val').innerText = `+${(pb.economics.total_daily_value_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {

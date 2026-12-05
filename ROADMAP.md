@@ -705,3 +705,13 @@ flowchart LR
   - Nuôi 24 nút cảm biến LoRaWAN hoàn toàn không cần pin lithium.
 - [x] **Task 39.3: Tác Tử, API RESTful & HUD Plant-MFC (`backend/agents/`, `backend/api/v1/endpoints/plant_mfc.py`, `backend/static/index.html`)**
   - 635/635 Unit & Integration tests vượt qua thành công 100% (`tests/test_plant_mfc_electrochem.py`, `tests/test_rhizosphere_harvester.py`, `tests/test_plant_mfc_api.py`).
+
+---
+
+## 📌 Phase 40: Nuôi Trồng Vi Tảo Thu Hồi Carbon & Phân Bón Sinh Học (Microalgae PBR & Bio-Stimulant)
+- [x] **Task 40.1: Quang Sinh Học Ống PBR & Cố Định CO2 (`backend/core/microalgae_pbr.py`)**
+  - Mô phỏng suy giảm ánh sáng Beer-Lambert và cố định $1.83\text{ kg } CO_2/\text{kg}$ sinh khối khô.
+- [x] **Task 40.2: Chiết Xuất Siêu Âm Amino Acid & Phytohormone (`backend/core/algal_biostimulant.py`)**
+  - Phá vách tế bào bằng sóng siêu âm tạo dịch kích kháng phun lá.
+- [x] **Task 40.3: Tác Tử, API RESTful & HUD Vi Tảo (`backend/agents/`, `backend/api/v1/endpoints/microalgae_pbr.py`, `backend/static/index.html`)**
+  - 643/643 Unit & Integration tests vượt qua thành công 100% (`tests/test_microalgae_pbr.py`, `tests/test_algal_biostimulant.py`, `tests/test_microalgae_pbr_api.py`).
