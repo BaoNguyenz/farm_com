@@ -1334,6 +1334,38 @@
                 </div>
             </div>
 
+            <!-- Soft-Gripper Harvesting Robot & 3D Vision HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-robot text-rose-400"></i> Robot Thu Hoạch Tay Mềm & Thị Giác Chín 3D
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-bold" id="rob-status-badge">HARVEST ROBOT ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Áp Suất Tay Mềm & Tốc Độ:</span>
+                        <span class="text-base font-bold text-rose-300 font-mono" id="rob-grip-val">10.6 kPa | 857 trái/h</span>
+                        <span class="text-[9px] text-slate-500 block" id="rob-grip-sub">An toàn không dập (< 15 kPa)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Thị Giác 3D (Độ Chín / Brix):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="rob-vis-val">92% Đỏ | 10.6° Brix</span>
+                        <span class="text-[9px] text-slate-500 block" id="rob-vis-sub">Sai số cắt cuống 2.16 mm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Đóng Hộp Tại Vườn Grade AAA:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="rob-pack-val">229 hộp (95.5%)</span>
+                        <span class="text-[9px] text-slate-500 block" id="rob-pack-sub">Loại bỏ tức thời trái biến dạng</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Nhân Công Hái:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="rob-roi-val">+1.3 Triệu VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="rob-roi-sub">Giảm 70% chi phí thu hoạch</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2339,6 +2371,24 @@
                     }
                     if (py.economics) {
                         document.getElementById('pyr-roi-val').innerText = `+${(py.economics.total_batch_value_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
+                    }
+                }
+
+                // Soft-Gripper Harvesting Robot Telemetry
+                const robRes = await fetch('/api/v1/harvest-robot/telemetry');
+                if (robRes.ok) {
+                    const rb = await robRes.json();
+                    if (rb.soft_gripper) {
+                        document.getElementById('rob-grip-val').innerText = `${rb.soft_gripper.hertzian_contact_stress_kpa} kPa | ${rb.soft_gripper.picks_per_hour} trái/h`;
+                    }
+                    if (rb.ripeness_vision) {
+                        document.getElementById('rob-vis-val').innerText = `${rb.ripeness_vision.red_surface_coverage_pct}% Đỏ | ${rb.ripeness_vision.estimated_brix_pct}° Brix`;
+                    }
+                    if (rb.field_packing) {
+                        document.getElementById('rob-pack-val').innerText = `${rb.field_packing.punnets_filled_500g} hộp (${rb.field_packing.pack_efficiency_pct}%)`;
+                    }
+                    if (rb.economics) {
+                        document.getElementById('rob-roi-val').innerText = `+${(rb.economics.net_harvest_savings_vnd / 1000000).toFixed(1)} Triệu VNĐ/ngày`;
                     }
                 }
             } catch (err) {

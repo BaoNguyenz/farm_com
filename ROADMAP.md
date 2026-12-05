@@ -735,3 +735,13 @@ flowchart LR
   - Tăng $>30\%$ CEC, nâng pH đất bazan chua từ 5.3 lên 6.05 và tăng giữ ẩm đất.
 - [x] **Task 42.3: Tác Tử, API RESTful & HUD Biochar (`backend/agents/`, `backend/api/v1/endpoints/pyrolysis_biochar.py`, `backend/static/index.html`)**
   - 658/658 Unit & Integration tests vượt qua thành công 100% (`tests/test_pyrolysis_biochar.py`, `tests/test_biochar_soil_cec.py`, `tests/test_pyrolysis_biochar_api.py`).
+
+---
+
+## 📌 Phase 43: Robot Thu Hoạch Tay Mềm Thị Giác 3D & Đóng Gói Tại Vườn (Soft-Gripper Harvesting Robot & 3D Ripeness Vision)
+- [x] **Task 43.1: Động Học Tay Gắp Khí Nén Mềm & Áp Suất Tiếp Xúc Hertz (`backend/core/soft_gripper_kinematics.py`)**
+  - Giữ áp suất tiếp xúc $<15\text{ kPa}$ chống dập trái dâu tây, đạt $>850\text{ trái/giờ}$.
+- [x] **Task 43.2: Thị Giác 3D Độ Chín CIE Lab & Định Vị Cắt Cuống (`backend/core/ripeness_vision_3d.py`)**
+  - Đánh giá độ chín theo không gian màu $a^*$ và độ ngọt Brix trước khi cắt cuống.
+- [x] **Task 43.3: Đóng Hộp Tại Vườn & Tác Tử, API RESTful, HUD (`backend/core/field_pack_logistics.py`, `backend/api/v1/endpoints/harvest_robot.py`, `backend/static/index.html`)**
+  - 667/667 Unit & Integration tests vượt qua thành công 100% (`tests/test_soft_gripper_kinematics.py`, `tests/test_ripeness_vision_3d.py`, `tests/test_field_pack_logistics.py`, `tests/test_harvest_robot_api.py`).
