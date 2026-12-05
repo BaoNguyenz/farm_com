@@ -871,6 +871,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses constructed wetland bio-remediation: recycles 6 m3/day irrigation water with zero chemical coagulant costs.",
             )
 
+        # Plant-MFC Battery-Free IoT Economic Endorsement
+        if any(k in action_type for k in ("plant_mfc", "rhizosphere_harvester")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="iot_energy_economics",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses Plant-MFC IoT harvesting: eliminates manual battery replacement labor across remote field sensors.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -986,6 +996,18 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_plant_mfc_roi(
+        self,
+        num_autonomous_nodes: int = 24,
+    ) -> dict[str, Any]:
+        """Calculates annual maintenance & battery savings from Plant-MFC powered sensors."""
+        annual_savings_vnd = num_autonomous_nodes * 180000.0
+        return {
+            "num_autonomous_nodes": num_autonomous_nodes,
+            "annual_battery_labor_savings_vnd": round(annual_savings_vnd, 0),
+            "is_profitable": annual_savings_vnd > 0,
         }
 
     def evaluate_constructed_wetland_roi(

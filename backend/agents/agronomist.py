@@ -866,6 +866,17 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses constructed wetland reuse: effluent meets BOD5 and nutrient standards while harvested reeds feed biogas digester.",
             )
 
+        # Plant-MFC Rhizosphere Bio-Electricity check
+        if any(k in action_type for k in ("plant_mfc", "rhizosphere_harvester")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="plant_mfc",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses Plant-MFC rhizosphere harvesting: non-invasive Geobacter biofilm powers LoRaWAN soil nodes without lithium battery waste.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
