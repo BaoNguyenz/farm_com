@@ -1270,6 +1270,38 @@
                 </div>
             </div>
 
+            <!-- Supercritical CO2 Botanical Extraction HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-flask-vial text-violet-400"></i> Chiết Xuất Siêu Tới Hạn scCO2 & Tinh Chất Thực Vật
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20 font-bold" id="sc-status-badge">SUPERCRITICAL CO2 ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Trạng Thái Siêu Tới Hạn scCO2:</span>
+                        <span class="text-base font-bold text-violet-300 font-mono" id="sc-state-val">240 bar | 45°C</span>
+                        <span class="text-[9px] text-slate-500 block" id="sc-state-sub">Tỷ trọng CO2: 681.0 kg/m³</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Sản Lượng Tinh Chất Chrastil:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="sc-yield-val">169.3 g tinh khiết</span>
+                        <span class="text-[9px] text-slate-500 block" id="sc-yield-sub">Anthocyanin & Ellagic Acid</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Độ Tinh Khiết HPLC & Dung Môi:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="sc-hplc-val">96.5% (0 ppm DM)</span>
+                        <span class="text-[9px] text-slate-500 block" id="sc-hplc-sub">Chuẩn Dược Phẩm Grade A</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Biên Lợi Nhuận Thực Phẩm Chức Năng:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="sc-roi-val">+2.7 Triệu VNĐ/mẻ</span>
+                        <span class="text-[9px] text-slate-500 block" id="sc-roi-sub">Nâng giá trị trái loại B</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2243,6 +2275,22 @@
                     }
                     if (pb.economics) {
                         document.getElementById('pbr-roi-val').innerText = `+${(pb.economics.total_daily_value_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
+                    }
+                }
+
+                // Supercritical CO2 Extraction Telemetry
+                const scRes = await fetch('/api/v1/supercritical-extraction/telemetry');
+                if (scRes.ok) {
+                    const sc = await scRes.json();
+                    if (sc.extraction) {
+                        document.getElementById('sc-state-val').innerText = `${sc.extraction.pressure_bar} bar | ${sc.extraction.temperature_c}°C`;
+                    }
+                    if (sc.purity_grade) {
+                        document.getElementById('sc-yield-val').innerText = `${sc.purity_grade.purified_active_g} g tinh khiết`;
+                        document.getElementById('sc-hplc-val').innerText = `${sc.purity_grade.hplc_purity_pct}% (0 ppm DM)`;
+                    }
+                    if (sc.economics) {
+                        document.getElementById('sc-roi-val').innerText = `+${(sc.economics.net_nutraceutical_margin_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
                     }
                 }
             } catch (err) {

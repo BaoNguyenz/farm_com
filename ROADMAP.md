@@ -715,3 +715,13 @@ flowchart LR
   - Phá vách tế bào bằng sóng siêu âm tạo dịch kích kháng phun lá.
 - [x] **Task 40.3: Tác Tử, API RESTful & HUD Vi Tảo (`backend/agents/`, `backend/api/v1/endpoints/microalgae_pbr.py`, `backend/static/index.html`)**
   - 643/643 Unit & Integration tests vượt qua thành công 100% (`tests/test_microalgae_pbr.py`, `tests/test_algal_biostimulant.py`, `tests/test_microalgae_pbr_api.py`).
+
+---
+
+## 📌 Phase 41: Chiết Xuất Tinh Dầu & Hợp Chất Sinh Học Siêu Tới Hạn CO2 (Supercritical CO2 Botanical Extraction)
+- [x] **Task 41.1: Độ Hòa Tan Chrastil Trong CO2 Siêu Tới Hạn (`backend/core/supercritical_co2.py`)**
+  - Vận hành ở trạng thái $scCO_2$ ($240\text{ bar}, 45^\circ\text{C}$) chiết xuất tinh chất thực vật không dung môi.
+- [x] **Task 41.2: Phân Tách Xyclon & Phân Hạng Tinh Khiết HPLC (`backend/core/phytochemical_purity.py`)**
+  - Đạt độ tinh khiết HPLC $96.5\%$ với $0.0\text{ ppm}$ dung môi hữu cơ tồn dư.
+- [x] **Task 41.3: Tác Tử, API RESTful & HUD Chiết Xuất scCO2 (`backend/agents/`, `backend/api/v1/endpoints/supercritical_extraction.py`, `backend/static/index.html`)**
+  - 651/651 Unit & Integration tests vượt qua thành công 100% (`tests/test_supercritical_co2.py`, `tests/test_phytochemical_purity.py`, `tests/test_supercritical_extraction_api.py`).
