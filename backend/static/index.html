@@ -1206,6 +1206,38 @@
                 </div>
             </div>
 
+            <!-- Plant-MFC Rhizosphere Bio-Electricity HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt-lightning text-lime-400"></i> Pin Nhiên Liệu Vi Sinh Vật Rễ Cây (Plant-MFC)
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-lime-500/10 text-lime-300 border border-lime-500/20 font-bold" id="mfc-status-badge">PLANT MFC ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Mật Độ Công Suất Vùng Rễ:</span>
+                        <span class="text-base font-bold text-lime-300 font-mono" id="mfc-power-val">105.4 mW/m²</span>
+                        <span class="text-[9px] text-slate-500 block" id="mfc-power-sub">Geobacter oxy hóa dịch tiết rễ</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Điện Áp Hở Mạch (OCV):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="mfc-ocv-val">0.665 V</span>
+                        <span class="text-[9px] text-slate-500 block" id="mfc-ocv-sub">Tổng công suất 2,635 mW</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nuôi Cảm Biến LoRaWAN Không Pin:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="mfc-iot-val">96 gói/ngày (100% Tự Chủ)</span>
+                        <span class="text-[9px] text-slate-500 block" id="mfc-iot-sub">Siêu tụ MPPT 78% hiệu suất</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Thay Pin IoT/Năm:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="mfc-roi-val">+4.3 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block" id="mfc-roi-sub">24 nút cảm biến đồng ruộng</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2150,6 +2182,19 @@
                     }
                     if (wt.economics) {
                         document.getElementById('wetland-roi-val').innerText = `+${(wt.economics.total_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
+                    }
+                }
+
+                // Plant-MFC Telemetry
+                const mfcRes = await fetch('/api/v1/plant-mfc/telemetry');
+                if (mfcRes.ok) {
+                    const mf = await mfcRes.json();
+                    if (mf.mfc_electrochem) {
+                        document.getElementById('mfc-power-val').innerText = `${mf.mfc_electrochem.power_density_mw_m2} mW/m²`;
+                        document.getElementById('mfc-ocv-val').innerText = `${mf.mfc_electrochem.open_circuit_voltage_v} V`;
+                    }
+                    if (mf.harvester_budget) {
+                        document.getElementById('mfc-iot-val').innerText = `${mf.harvester_budget.lorawan_packets_per_day} gói/ngày`;
                     }
                 }
             } catch (err) {

@@ -695,3 +695,13 @@ flowchart LR
   - Khử Nitrat/Phosphate và thu hồi sinh khối sậy cho hầm Biogas.
 - [x] **Task 38.3: Tác Tử, API RESTful & HUD Đất Ngập Nước (`backend/agents/`, `backend/api/v1/endpoints/constructed_wetland.py`, `backend/static/index.html`)**
   - 627/627 Unit & Integration tests vượt qua thành công 100% (`tests/test_wetland_hydraulics.py`, `tests/test_phytoremediation_nutrients.py`, `tests/test_constructed_wetland_api.py`).
+
+---
+
+## 📌 Phase 39: Pin Nhiên Liệu Vi Sinh Vật Thực Vật Plant-MFC (Plant Microbial Fuel Cell)
+- [x] **Task 39.1: Điện Hóa Vi Khuẩn Vùng Rễ Geobacter (`backend/core/plant_mfc_electrochem.py`)**
+  - Thu điện sinh học từ dịch tiết rễ cây quang hợp với mật độ công suất $>100\text{ mW/m}^2$.
+- [x] **Task 39.2: Thu Hoạch Năng Lượng MPPT Cho Cảm Biến LoRaWAN (`backend/core/rhizosphere_harvester.py`)**
+  - Nuôi 24 nút cảm biến LoRaWAN hoàn toàn không cần pin lithium.
+- [x] **Task 39.3: Tác Tử, API RESTful & HUD Plant-MFC (`backend/agents/`, `backend/api/v1/endpoints/plant_mfc.py`, `backend/static/index.html`)**
+  - 635/635 Unit & Integration tests vượt qua thành công 100% (`tests/test_plant_mfc_electrochem.py`, `tests/test_rhizosphere_harvester.py`, `tests/test_plant_mfc_api.py`).
