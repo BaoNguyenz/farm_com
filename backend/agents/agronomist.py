@@ -928,6 +928,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses EBC-certified biochar: boosts acidic basalt CEC, buffers pH, and locks in centennial soil carbon.",
             )
 
+        # Soft-Gripper Harvesting Robot & 3D Ripeness check
+        if any(k in action_type for k in ("harvest_robot", "soft_gripper_pick")):
+            if context.get("bruising_risk", False):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="harvest_quality",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="FRUIT BRUISING VETO: Soft-gripper contact stress >= 15 kPa will bruise strawberries and provoke Botrytis rot. Lower pneumatic pressure.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="autonomous_harvest",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses soft-gripper 3D harvesting: picks only >=85% ripe berries with zero mechanical bruising.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

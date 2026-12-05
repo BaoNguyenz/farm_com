@@ -911,6 +911,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses slow pyrolysis biochar: monetizes crop stalks into biochar fertilizer, syngas heat, and Verra carbon credits.",
             )
 
+        # Autonomous Harvesting Robot Labor Savings Endorsement
+        if any(k in action_type for k in ("harvest_robot", "soft_gripper_pick")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="harvest_economics",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses soft-gripper harvest fleet: cuts manual picking labor by 70% and maximizes Grade AAA field-pack yield.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1026,6 +1036,20 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_harvest_robot_roi(
+        self,
+        grade_aaa_kg: float,
+    ) -> dict[str, Any]:
+        """Calculates daily picking labor savings + Grade AAA pack uplift."""
+        manual_labor_saved_vnd = grade_aaa_kg * 12000.0
+        robot_charging_vnd = 45000.0
+        net_savings = manual_labor_saved_vnd - robot_charging_vnd
+        return {
+            "grade_aaa_kg": grade_aaa_kg,
+            "net_harvest_savings_vnd": round(net_savings, 0),
+            "is_profitable": net_savings > 0,
         }
 
     def evaluate_pyrolysis_biochar_roi(
