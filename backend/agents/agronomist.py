@@ -959,6 +959,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses electrochromic NIR-blocking glazing: prevents midday berry sunscald while transmitting full morning PAR.",
             )
 
+        # Vermicomposting & Vermiwash Bio-Fertilizer check
+        if any(k in action_type for k in ("vermicompost", "vermiwash_spray")):
+            if not context.get("safe_for_foliar_spray", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="foliar_ec_safety",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.8),
+                    confidence=0.97,
+                    rationale="VERMIWASH EC VETO: Undiluted vermiwash EC > 1.2 mS/cm risks osmotic leaf burn. Dilute 1:10 before foliar spray.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="organic_soil_biology",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses mature humic vermicast & diluted vermiwash: enriches rhizosphere microbes and natural IAA auxins.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

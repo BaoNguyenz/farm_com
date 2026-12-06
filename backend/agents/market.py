@@ -931,6 +931,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses electrochromic glazing: slashes daytime greenhouse chiller electricity and evaporative water costs.",
             )
 
+        # Vermicomposting & Vermiwash Bio-Fertilizer Endorsement
+        if any(k in action_type for k in ("vermicompost", "vermiwash_spray")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="organic_fertilizer_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses vermicompost & vermiwash: converts farm waste into premium organic humic fertilizer and worm protein.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1046,6 +1056,20 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_vermicompost_roi(
+        self,
+        vermicast_kg: float,
+        worm_biomass_kg: float,
+        vermiwash_l: float,
+    ) -> dict[str, Any]:
+        """Calculates multi-stream value of vermicast, earthworm protein, and vermiwash."""
+        total_vnd = (vermicast_kg * 5500.0) + (worm_biomass_kg * 65000.0) + (vermiwash_l * 15000.0)
+        return {
+            "vermicast_kg": vermicast_kg,
+            "total_batch_value_vnd": round(total_vnd, 0),
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_smart_glazing_roi(
