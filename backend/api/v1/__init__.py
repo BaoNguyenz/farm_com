@@ -3,6 +3,9 @@ API v1 Router Definition
 """
 from fastapi import APIRouter
 
+from backend.api.v1.endpoints.acoustic_sensing import (
+    router as acoustic_sensing_router,
+)
 from backend.api.v1.endpoints.aeroponics import router as aeroponics_router
 from backend.api.v1.endpoints.agrivoltaics import router as agrivoltaics_router
 from backend.api.v1.endpoints.aquaponics import router as aquaponics_router
@@ -111,6 +114,7 @@ api_v1_router.include_router(smart_glazing_router)
 api_v1_router.include_router(vermicompost_router)
 api_v1_router.include_router(wireless_dock_router)
 api_v1_router.include_router(sap_flow_router)
+api_v1_router.include_router(acoustic_sensing_router)
 
 __all__ = ["api_v1_router"]
 

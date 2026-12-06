@@ -1010,6 +1010,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses Granier sap flow & leaf turgor telemetry: avoids over-irrigation when plant turgor is optimal.",
             )
 
+        # Acoustic Xylem Cavitation & Vibro-Pest Detection check
+        if any(k in action_type for k in ("acoustic_sensing", "vibro_pest_check")):
+            if context.get("borer_infestation_detected", False):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="concealed_pest_alert",
+                    vote_choice="APPROVE",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="VIBRO-ACOUSTIC BORER ALERT: Detected stem-boring larvae chewing signature. Dispatch targeted entomopathogenic nematodes immediately.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="acoustic_plant_health",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses acoustic xylem & vibro-pest monitoring: detects embolism and concealed borers before visible dieback.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

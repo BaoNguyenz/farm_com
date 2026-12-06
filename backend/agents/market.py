@@ -961,6 +961,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses plant-based sap flow irrigation: cuts excess pumping electricity and fertilizer leaching.",
             )
 
+        # Acoustic Plant & Vibro-Pest Early Intervention Endorsement
+        if any(k in action_type for k in ("acoustic_sensing", "vibro_pest_check")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="orchard_protection_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses vibro-acoustic borer detection: saves high-value perennial vines from silent stem-borer mortality.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1076,6 +1086,18 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_acoustic_sensing_roi(
+        self,
+        protected_plants_count: int = 120,
+    ) -> dict[str, Any]:
+        """Calculates avoided vine replacement & yield loss from early vibro-acoustic detection."""
+        saved_vnd = protected_plants_count * 45000.0
+        return {
+            "protected_plants_count": protected_plants_count,
+            "avoided_mortality_value_vnd": round(saved_vnd, 0),
+            "is_profitable": saved_vnd > 0,
         }
 
     def evaluate_sap_flow_irrigation_roi(
