@@ -979,6 +979,17 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses mature humic vermicast & diluted vermiwash: enriches rhizosphere microbes and natural IAA auxins.",
             )
 
+        # Wireless Inductive Dock for Autonomous Fleet check
+        if any(k in action_type for k in ("wireless_dock", "inductive_charge")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="autonomous_fleet_hygiene",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses sealed IP67 inductive charging pads: eliminates exposed copper contacts in humid/muddy greenhouses.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

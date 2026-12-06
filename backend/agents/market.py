@@ -941,6 +941,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses vermicompost & vermiwash: converts farm waste into premium organic humic fertilizer and worm protein.",
             )
 
+        # Wireless Inductive Fleet Dock Economic Endorsement
+        if any(k in action_type for k in ("wireless_dock", "inductive_charge")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="fleet_automation_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses autonomous inductive dock: enables 24/7 lights-out rover/drone charging without manual battery swaps.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1056,6 +1066,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_wireless_dock_roi(
+        self,
+        queued_units: int,
+        delivered_power_w: float,
+    ) -> dict[str, Any]:
+        """Calculates labor savings from hands-free inductive fleet charging."""
+        manual_swap_saved_vnd = queued_units * 45000.0
+        elec_cost_vnd = (delivered_power_w / 1000.0) * 2.0 * self.TARIFF_RATES["off_peak"]
+        net_savings = manual_swap_saved_vnd - elec_cost_vnd
+        return {
+            "queued_units": queued_units,
+            "net_daily_dock_savings_vnd": round(net_savings, 0),
+            "is_profitable": net_savings > 0,
         }
 
     def evaluate_vermicompost_roi(

@@ -58,6 +58,7 @@ from backend.api.v1.endpoints.tissue_culture import router as tissue_culture_rou
 from backend.api.v1.endpoints.traceability import router as traceability_router
 from backend.api.v1.endpoints.vermicompost import router as vermicompost_router
 from backend.api.v1.endpoints.water_resilience import router as water_resilience_router
+from backend.api.v1.endpoints.wireless_dock import router as wireless_dock_router
 from backend.api.v1.endpoints.yield_forecast import router as yield_router
 
 api_v1_router = APIRouter(prefix="/api/v1")
@@ -107,6 +108,7 @@ api_v1_router.include_router(pyrolysis_biochar_router)
 api_v1_router.include_router(harvest_robot_router)
 api_v1_router.include_router(smart_glazing_router)
 api_v1_router.include_router(vermicompost_router)
+api_v1_router.include_router(wireless_dock_router)
 
 __all__ = ["api_v1_router"]
 
