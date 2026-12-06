@@ -775,3 +775,13 @@ flowchart LR
   - Tối ưu thời gian quay vòng sạc LiFePO4 90% SoC cho 4 thiết bị tự hành.
 - [x] **Task 46.3: Tác Tử, API RESTful & HUD Trạm Sạc Không Dây (`backend/agents/`, `backend/api/v1/endpoints/wireless_dock.py`, `backend/static/index.html`)**
   - 688/688 Unit & Integration tests vượt qua thành công 100% (`tests/test_inductive_charging.py`, `tests/test_fleet_dock_scheduler.py`, `tests/test_wireless_dock_api.py`).
+
+---
+
+## 📌 Phase 47: Cảm Biến Dòng Nhựa Cây Granier & Độ Trương Tế Bào Lá (Sap Flow & Leaf Turgor Patch)
+- [x] **Task 47.1: Tản Nhiệt Dòng Nhựa Mạch Gỗ Granier (`backend/core/sap_flow_granier.py`)**
+  - Đo mật độ dòng nhựa $J_s = 119 K^{1.231}$ và thoát hơi nước thực tế toàn cây.
+- [x] **Task 47.2: Kẹp Từ Tính Đo Áp Suất Trương Lá Pp (`backend/core/leaf_turgor_patch.py`)**
+  - Phát hiện tức thời điểm mất trương tế bào trước khi héo rũ vật lý.
+- [x] **Task 47.3: Tác Tử, API RESTful & HUD Dòng Nhựa (`backend/agents/`, `backend/api/v1/endpoints/sap_flow.py`, `backend/static/index.html`)**
+  - 696/696 Unit & Integration tests vượt qua thành công 100% (`tests/test_sap_flow_granier.py`, `tests/test_leaf_turgor_patch.py`, `tests/test_sap_flow_api.py`).

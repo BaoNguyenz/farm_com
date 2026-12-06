@@ -1462,6 +1462,38 @@
                 </div>
             </div>
 
+            <!-- Granier Sap Flow & Leaf Turgor Patch HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-droplet text-emerald-400"></i> Cảm Biến Dòng Nhựa Cây Granier & Áp Suất Trương Lá
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold" id="sap-status-badge">SAP FLOW TURGOR ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Mật Độ Dòng Nhựa Mạch Gỗ:</span>
+                        <span class="text-base font-bold text-emerald-300 font-mono" id="sap-flux-val">81.9 g/m²·s</span>
+                        <span class="text-[9px] text-slate-500 block" id="sap-flux-sub">Thoát hơi 5.84 L/ngày/cụm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Độ Trương Tế Bào Lá (Zim-Probe):</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="sap-turgor-val">0.559 MPa (Pp 32 kPa)</span>
+                        <span class="text-[9px] text-slate-500 block" id="sap-turgor-sub">Tế bào lá căng mọng tối ưu</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Trạng Thái Khí Khổng:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="sap-stomata-val">Mở Quang Hợp Tối Đa</span>
+                        <span class="text-[9px] text-slate-500 block" id="sap-stomata-sub">Chỉ số Granier K = 0.736</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Tưới Theo Sinh Lý Cây:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="sap-roi-val">+78k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="sap-roi-sub">Giảm 4.2 m³ nước bơm dư</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2533,6 +2565,21 @@
                     }
                     if (dk.economics) {
                         document.getElementById('dock-roi-val').innerText = `+${(dk.economics.net_daily_dock_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
+                    }
+                }
+
+                // Sap Flow & Leaf Turgor Telemetry
+                const sapRes = await fetch('/api/v1/sap-flow/telemetry');
+                if (sapRes.ok) {
+                    const sp = await sapRes.json();
+                    if (sp.sap_flow) {
+                        document.getElementById('sap-flux-val').innerText = `${sp.sap_flow.sap_flux_density_g_m2_s} g/m²·s`;
+                    }
+                    if (sp.leaf_turgor) {
+                        document.getElementById('sap-turgor-val').innerText = `${sp.leaf_turgor.estimated_cell_turgor_mpa} MPa (Pp ${sp.leaf_turgor.patch_pressure_pp_kpa} kPa)`;
+                    }
+                    if (sp.economics) {
+                        document.getElementById('sap-roi-val').innerText = `+${(sp.economics.net_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {
