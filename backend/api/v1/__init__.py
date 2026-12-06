@@ -43,6 +43,7 @@ from backend.api.v1.endpoints.pyrolysis_biochar import (
     router as pyrolysis_biochar_router,
 )
 from backend.api.v1.endpoints.rovers import router as rovers_router
+from backend.api.v1.endpoints.sap_flow import router as sap_flow_router
 from backend.api.v1.endpoints.scenarios import router as scenarios_router
 from backend.api.v1.endpoints.simulation import router as simulation_router
 from backend.api.v1.endpoints.smart_glazing import router as smart_glazing_router
@@ -109,6 +110,7 @@ api_v1_router.include_router(harvest_robot_router)
 api_v1_router.include_router(smart_glazing_router)
 api_v1_router.include_router(vermicompost_router)
 api_v1_router.include_router(wireless_dock_router)
+api_v1_router.include_router(sap_flow_router)
 
 __all__ = ["api_v1_router"]
 

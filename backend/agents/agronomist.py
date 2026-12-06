@@ -990,6 +990,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses sealed IP67 inductive charging pads: eliminates exposed copper contacts in humid/muddy greenhouses.",
             )
 
+        # Sap Flow & Leaf Turgor Plant-Based Irrigation check
+        if any(k in action_type for k in ("sap_flow", "leaf_turgor_irrigation")):
+            if context.get("turgor_loss_risk", False):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="plant_water_status",
+                    vote_choice="APPROVE",
+                    weight=max(weight, 4.0),
+                    confidence=0.98,
+                    rationale="PLANT-BASED IRRIGATION OVERRIDE: Leaf turgor patch Pp >= 70 kPa confirms cellular wilting onset. Trigger precision drip pulse immediately.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="plant_water_status",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses Granier sap flow & leaf turgor telemetry: avoids over-irrigation when plant turgor is optimal.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

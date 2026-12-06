@@ -951,6 +951,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses autonomous inductive dock: enables 24/7 lights-out rover/drone charging without manual battery swaps.",
             )
 
+        # Sap Flow & Leaf Turgor Precision Irrigation Endorsement
+        if any(k in action_type for k in ("sap_flow", "leaf_turgor_irrigation")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="water_precision_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses plant-based sap flow irrigation: cuts excess pumping electricity and fertilizer leaching.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1066,6 +1076,18 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_sap_flow_irrigation_roi(
+        self,
+        water_saved_m3_day: float = 4.2,
+    ) -> dict[str, Any]:
+        """Calculates daily water and pumping savings from plant-based sap-flow control."""
+        savings_vnd = water_saved_m3_day * 18500.0
+        return {
+            "water_saved_m3_day": water_saved_m3_day,
+            "net_daily_savings_vnd": round(savings_vnd, 0),
+            "is_profitable": savings_vnd > 0,
         }
 
     def evaluate_wireless_dock_roi(
