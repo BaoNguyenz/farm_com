@@ -755,3 +755,13 @@ flowchart LR
   - Chặn $>150\text{ kW}_{\text{th}}$ bức xạ hồng ngoại và tiết kiệm nước bay hơi pad-fan.
 - [x] **Task 44.3: Tác Tử, API RESTful & HUD Kính Thông Minh (`backend/agents/`, `backend/api/v1/endpoints/smart_glazing.py`, `backend/static/index.html`)**
   - 674/674 Unit & Integration tests vượt qua thành công 100% (`tests/test_electrochromic_glazing.py`, `tests/test_glazing_energy_balance.py`, `tests/test_smart_glazing_api.py`).
+
+---
+
+## 📌 Phase 45: Nuôi Trùn Quế Vermicomposting & Dịch Trùn Humic (Vermicompost Bioreactor & Vermiwash)
+- [x] **Task 45.1: Ổn Định Tỷ Lệ C:N & Sinh Khối Trùn Quế (`backend/core/vermicompost_reactor.py`)**
+  - Chuyển hóa 300 kg phế phẩm hữu cơ thành phân trùn C:N $\le 15$ và sinh khối trùn làm đạm cá.
+- [x] **Task 45.2: Pha Loãng An Toàn Dịch Trùn Vermiwash (`backend/core/vermiwash_leachate.py`)**
+  - Kiểm soát độ dẫn điện EC $\le 1.2\text{ mS/cm}$ khi phun lá.
+- [x] **Task 45.3: Tác Tử, API RESTful & HUD Trùn Quế (`backend/agents/`, `backend/api/v1/endpoints/vermicompost.py`, `backend/static/index.html`)**
+  - 681/681 Unit & Integration tests vượt qua thành công 100% (`tests/test_vermicompost_reactor.py`, `tests/test_vermiwash_leachate.py`, `tests/test_vermicompost_api.py`).

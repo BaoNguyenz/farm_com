@@ -1398,6 +1398,38 @@
                 </div>
             </div>
 
+            <!-- Vermicomposting & Vermiwash Bio-Fertilizer HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-worm text-amber-400"></i> Nuôi Trùn Quế Vermicompost & Dịch Trùn Humic
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold" id="vermi-status-badge">VERMICOMPOST ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Phân Trùn Quế Thành Phẩm:</span>
+                        <span class="text-base font-bold text-amber-300 font-mono" id="vermi-cast-val">156.0 kg (C:N 13.4)</span>
+                        <span class="text-[9px] text-slate-500 block" id="vermi-cast-sub">Chu kỳ 35 ngày (22°C, 75% ẩm)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Sinh Khối Trùn Thịt Tăng Thêm:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="vermi-worm-val">+13.5 kg trùn</span>
+                        <span class="text-[9px] text-slate-500 block" id="vermi-worm-sub">Thức ăn đạm cho cá Aquaponics</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Dịch Trùn Vermiwash (Pha 1:10):</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="vermi-wash-val">450 L (EC 0.62)</span>
+                        <span class="text-[9px] text-slate-500 block" id="vermi-wash-sub">Humic 18.5 g/L + Auxin tự nhiên</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Phân & Trùn Thương Phẩm:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="vermi-roi-val">+2.4 Triệu VNĐ/mẻ</span>
+                        <span class="text-[9px] text-slate-500 block" id="vermi-roi-sub">Tuần hoàn 100% phế phẩm hữu cơ</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2437,6 +2469,22 @@
                     }
                     if (gl.economics) {
                         document.getElementById('glz-roi-val').innerText = `+${(gl.economics.total_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
+                    }
+                }
+
+                // Vermicompost Telemetry
+                const vermiRes = await fetch('/api/v1/vermicompost/telemetry');
+                if (vermiRes.ok) {
+                    const vm = await vermiRes.json();
+                    if (vm.reactor) {
+                        document.getElementById('vermi-cast-val').innerText = `${vm.reactor.vermicast_yield_kg} kg (C:N ${vm.reactor.final_cn_ratio})`;
+                        document.getElementById('vermi-worm-val').innerText = `+${vm.reactor.earthworm_biomass_gain_kg} kg trùn`;
+                    }
+                    if (vm.vermiwash) {
+                        document.getElementById('vermi-wash-val').innerText = `${vm.vermiwash.diluted_spray_liters} L (EC ${vm.vermiwash.diluted_ec_ms_cm})`;
+                    }
+                    if (vm.economics) {
+                        document.getElementById('vermi-roi-val').innerText = `+${(vm.economics.total_batch_value_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
                     }
                 }
             } catch (err) {
