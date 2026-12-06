@@ -795,3 +795,13 @@ flowchart LR
   - Phân biệt tiếng nhai của ấu trùng đục thân với rung lắc gió nền qua SNR.
 - [x] **Task 48.3: Tác Tử, API RESTful & HUD Âm Học Cây Trồng (`backend/agents/`, `backend/api/v1/endpoints/acoustic_sensing.py`, `backend/static/index.html`)**
   - 704/704 Unit & Integration tests vượt qua thành công 100% (`tests/test_acoustic_cavitation.py`, `tests/test_vibro_pest_detector.py`, `tests/test_acoustic_sensing_api.py`).
+
+---
+
+## 📌 Phase 49: Hộ Chiếu Nông Sản Số EUDR & Hợp Đồng Thông Minh SLA (EUDR Digital Passport & Smart SLA)
+- [x] **Task 49.1: Kiểm Định Không Phá Rừng EUDR 2020 (`backend/core/eudr_geolocation.py`)**
+  - Xác thực vùng trồng không phá rừng sau mốc 31/12/2020 theo quy định EU.
+- [x] **Task 49.2: Thanh Toán Ký Quỹ Hợp Đồng Thông Minh SLA (`backend/core/cold_chain_sla.py`)**
+  - Tự động giải ngân thưởng +10% Grade AAA hoặc khấu trừ phạt đứt gãy chuỗi lạnh.
+- [x] **Task 49.3: Mã QR GS1 Digital Link & Tác Tử, API RESTful, HUD (`backend/core/digital_passport_qr.py`, `backend/api/v1/endpoints/eudr_passport.py`, `backend/static/index.html`)**
+  - 713/713 Unit & Integration tests vượt qua thành công 100% (`tests/test_eudr_geolocation.py`, `tests/test_cold_chain_sla.py`, `tests/test_digital_passport_qr.py`, `tests/test_eudr_passport_api.py`).
