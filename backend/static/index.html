@@ -1366,6 +1366,38 @@
                 </div>
             </div>
 
+            <!-- Electrochromic Smart Glazing HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-window-maximize text-sky-400"></i> Kính Thông Minh Quang Sắc Điện Hóa WO3
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-bold" id="glz-status-badge">SMART GLAZING ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Điều Tiết PAR & SHGC Mái:</span>
+                        <span class="text-base font-bold text-sky-300 font-mono" id="glz-par-val">858 µmol | SHGC 0.24</span>
+                        <span class="text-[9px] text-slate-500 block" id="glz-par-sub">Chống ức chế quang hợp trưa</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chặn Bức Xạ Nhiệt Hồng Ngoại:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="glz-heat-val">157.4 kWth</span>
+                        <span class="text-[9px] text-slate-500 block" id="glz-heat-sub">Mái kính 400 m²</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Điện & Nước Làm Mát:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="glz-save-val">246 kWh | 521 L</span>
+                        <span class="text-[9px] text-slate-500 block" id="glz-save-sub">Giảm tải quạt pad-fan</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Chi Phí Làm Mát:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="glz-roi-val">+764k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="glz-roi-sub">Điện chuyển mạch chỉ 600 Wh</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2389,6 +2421,22 @@
                     }
                     if (rb.economics) {
                         document.getElementById('rob-roi-val').innerText = `+${(rb.economics.net_harvest_savings_vnd / 1000000).toFixed(1)} Triệu VNĐ/ngày`;
+                    }
+                }
+
+                // Smart Glazing Telemetry
+                const glzRes = await fetch('/api/v1/smart-glazing/telemetry');
+                if (glzRes.ok) {
+                    const gl = await glzRes.json();
+                    if (gl.optical) {
+                        document.getElementById('glz-par-val').innerText = `${gl.optical.interior_par_umol_m2_s} µmol | SHGC ${gl.optical.shgc_solar_heat_gain_coeff}`;
+                    }
+                    if (gl.energy_balance) {
+                        document.getElementById('glz-heat-val').innerText = `${gl.energy_balance.solar_heat_blocked_kw} kWth`;
+                        document.getElementById('glz-save-val').innerText = `${gl.energy_balance.cooling_electricity_saved_kwh_day} kWh | ${gl.energy_balance.evaporative_water_saved_l_day} L`;
+                    }
+                    if (gl.economics) {
+                        document.getElementById('glz-roi-val').innerText = `+${(gl.economics.total_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {

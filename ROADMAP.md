@@ -745,3 +745,13 @@ flowchart LR
   - Đánh giá độ chín theo không gian màu $a^*$ và độ ngọt Brix trước khi cắt cuống.
 - [x] **Task 43.3: Đóng Hộp Tại Vườn & Tác Tử, API RESTful, HUD (`backend/core/field_pack_logistics.py`, `backend/api/v1/endpoints/harvest_robot.py`, `backend/static/index.html`)**
   - 667/667 Unit & Integration tests vượt qua thành công 100% (`tests/test_soft_gripper_kinematics.py`, `tests/test_ripeness_vision_3d.py`, `tests/test_field_pack_logistics.py`, `tests/test_harvest_robot_api.py`).
+
+---
+
+## 📌 Phase 44: Kính Thông Minh Quang Sắc Điện Hóa WO3 (Electrochromic Smart Greenhouse Glazing)
+- [x] **Task 44.1: Điều Tiết Truyền Qua PAR & SHGC (`backend/core/electrochromic_glazing.py`)**
+  - Chuyển đổi trạng thái nhuộm màu điện hóa $WO_3$ ngăn chặn ức chế quang hợp giữa trưa.
+- [x] **Task 44.2: Cân Bằng Nhiệt Bức Xạ & Tiết Kiệm Làm Mát (`backend/core/glazing_energy_balance.py`)**
+  - Chặn $>150\text{ kW}_{\text{th}}$ bức xạ hồng ngoại và tiết kiệm nước bay hơi pad-fan.
+- [x] **Task 44.3: Tác Tử, API RESTful & HUD Kính Thông Minh (`backend/agents/`, `backend/api/v1/endpoints/smart_glazing.py`, `backend/static/index.html`)**
+  - 674/674 Unit & Integration tests vượt qua thành công 100% (`tests/test_electrochromic_glazing.py`, `tests/test_glazing_energy_balance.py`, `tests/test_smart_glazing_api.py`).
