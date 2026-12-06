@@ -45,6 +45,7 @@ from backend.api.v1.endpoints.pyrolysis_biochar import (
 from backend.api.v1.endpoints.rovers import router as rovers_router
 from backend.api.v1.endpoints.scenarios import router as scenarios_router
 from backend.api.v1.endpoints.simulation import router as simulation_router
+from backend.api.v1.endpoints.smart_glazing import router as smart_glazing_router
 from backend.api.v1.endpoints.soil_microbiome import router as soil_microbiome_router
 from backend.api.v1.endpoints.solar_dryer import router as solar_dryer_router
 from backend.api.v1.endpoints.subsurface_fertigation import (
@@ -103,6 +104,7 @@ api_v1_router.include_router(microalgae_pbr_router)
 api_v1_router.include_router(supercritical_extraction_router)
 api_v1_router.include_router(pyrolysis_biochar_router)
 api_v1_router.include_router(harvest_robot_router)
+api_v1_router.include_router(smart_glazing_router)
 
 __all__ = ["api_v1_router"]
 

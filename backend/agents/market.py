@@ -921,6 +921,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses soft-gripper harvest fleet: cuts manual picking labor by 70% and maximizes Grade AAA field-pack yield.",
             )
 
+        # Electrochromic Smart Glazing Cooling Savings Endorsement
+        if any(k in action_type for k in ("smart_glazing", "electrochromic_tint")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="glazing_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses electrochromic glazing: slashes daytime greenhouse chiller electricity and evaporative water costs.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1036,6 +1046,21 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_smart_glazing_roi(
+        self,
+        cooling_kwh_saved_day: float,
+        water_saved_l_day: float,
+    ) -> dict[str, Any]:
+        """Calculates daily cooling electricity and water savings from electrochromic glazing."""
+        elec_vnd = cooling_kwh_saved_day * self.TARIFF_RATES["peak"]
+        water_vnd = (water_saved_l_day / 1000.0) * 15000.0
+        total_vnd = elec_vnd + water_vnd
+        return {
+            "cooling_kwh_saved_day": cooling_kwh_saved_day,
+            "total_daily_savings_vnd": round(total_vnd, 0),
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_harvest_robot_roi(

@@ -948,6 +948,17 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses soft-gripper 3D harvesting: picks only >=85% ripe berries with zero mechanical bruising.",
             )
 
+        # Electrochromic Smart Glazing check
+        if any(k in action_type for k in ("smart_glazing", "electrochromic_tint")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="canopy_microclimate",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses electrochromic NIR-blocking glazing: prevents midday berry sunscald while transmitting full morning PAR.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
