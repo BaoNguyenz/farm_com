@@ -1494,6 +1494,38 @@
                 </div>
             </div>
 
+            <!-- Acoustic Xylem Cavitation & Vibro-Pest Detection HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-wave-square text-violet-400"></i> Siêu Âm Mạch Gỗ Xylem & Rung Chấn Sâu Đục Thân
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20 font-bold" id="aco-status-badge">ACOUSTIC VIBRO MONITORING</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Phát Xạ Siêu Âm Bọt Khí (100-300kHz):</span>
+                        <span class="text-base font-bold text-violet-300 font-mono" id="aco-cav-val">12 xung/h (5.4% PLC)</span>
+                        <span class="text-[9px] text-slate-500 block" id="aco-cav-sub">Mạch dẫn nhựa nguyên vẹn</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Rung Chấn Nhai Thân (1.2-3.5kHz):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="aco-vib-val">SNR 3.0 dB (Sạch Sâu)</span>
+                        <span class="text-[9px] text-slate-500 block" id="aco-vib-sub">Lọc nhiễu gió nền -65 dB</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Cảm Biến Piezo Thân Cây:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="aco-piezo-val">Không Tắc Mạch</span>
+                        <span class="text-[9px] text-slate-500 block" id="aco-piezo-sub">Giám sát liên tục 24/7</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Bảo Vệ Vườn Khỏi Chết Nhánh:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="aco-roi-val">+5.4 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block" id="aco-roi-sub">120 gốc cây giống chủ lực</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2580,6 +2612,21 @@
                     }
                     if (sp.economics) {
                         document.getElementById('sap-roi-val').innerText = `+${(sp.economics.net_daily_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
+                    }
+                }
+
+                // Acoustic Cavitation & Vibro-Pest Telemetry
+                const acoRes = await fetch('/api/v1/acoustic-sensing/telemetry');
+                if (acoRes.ok) {
+                    const ac = await acoRes.json();
+                    if (ac.cavitation) {
+                        document.getElementById('aco-cav-val').innerText = `${ac.cavitation.ultrasonic_events_per_hour} xung/h (${ac.cavitation.estimated_plc_pct}% PLC)`;
+                    }
+                    if (ac.vibro_pest) {
+                        document.getElementById('aco-vib-val').innerText = `SNR ${ac.vibro_pest.snr_db} dB`;
+                    }
+                    if (ac.economics) {
+                        document.getElementById('aco-roi-val').innerText = `+${(ac.economics.avoided_mortality_value_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

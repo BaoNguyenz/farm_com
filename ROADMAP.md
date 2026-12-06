@@ -785,3 +785,13 @@ flowchart LR
   - Phát hiện tức thời điểm mất trương tế bào trước khi héo rũ vật lý.
 - [x] **Task 47.3: Tác Tử, API RESTful & HUD Dòng Nhựa (`backend/agents/`, `backend/api/v1/endpoints/sap_flow.py`, `backend/static/index.html`)**
   - 696/696 Unit & Integration tests vượt qua thành công 100% (`tests/test_sap_flow_granier.py`, `tests/test_leaf_turgor_patch.py`, `tests/test_sap_flow_api.py`).
+
+---
+
+## 📌 Phase 48: Siêu Âm Mạch Gỗ Xylem & Rung Chấn Sâu Đục Thân (Acoustic Cavitation & Vibro-Pest Sensing)
+- [x] **Task 48.1: Phát Xạ Siêu Âm Bọt Khí Mạch Gỗ 100-300 kHz (`backend/core/acoustic_cavitation.py`)**
+  - Định lượng tỷ lệ mất độ dẫn thủy lực (%PLC) do tắc mạch khí khi hạn hán.
+- [x] **Task 48.2: Nhận Diện Rung Chấn Sâu Đục Thân 1.2-3.5 kHz (`backend/core/vibro_pest_detector.py`)**
+  - Phân biệt tiếng nhai của ấu trùng đục thân với rung lắc gió nền qua SNR.
+- [x] **Task 48.3: Tác Tử, API RESTful & HUD Âm Học Cây Trồng (`backend/agents/`, `backend/api/v1/endpoints/acoustic_sensing.py`, `backend/static/index.html`)**
+  - 704/704 Unit & Integration tests vượt qua thành công 100% (`tests/test_acoustic_cavitation.py`, `tests/test_vibro_pest_detector.py`, `tests/test_acoustic_sensing_api.py`).
