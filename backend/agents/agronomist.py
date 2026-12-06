@@ -1030,6 +1030,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses acoustic xylem & vibro-pest monitoring: detects embolism and concealed borers before visible dieback.",
             )
 
+        # EUDR Deforestation-Free & Digital Product Passport check
+        if any(k in action_type for k in ("eudr_passport", "eu_export_clearance")):
+            if not context.get("eudr_compliant", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="eudr_compliance",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.99,
+                    rationale="EUDR COMPLIANCE VETO: Plot shows post-2020 deforestation risk. EU export clearance blocked under Regulation (EU) 2023/1115.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="eudr_compliance",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses EU export: EUDR 2020 deforestation-free polygon verified and GS1 Digital Passport SHA-256 sealed.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

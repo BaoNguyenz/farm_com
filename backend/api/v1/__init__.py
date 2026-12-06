@@ -26,6 +26,7 @@ from backend.api.v1.endpoints.drone import router as drone_router
 from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
 from backend.api.v1.endpoints.enose_ripening import router as enose_ripening_router
 from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
+from backend.api.v1.endpoints.eudr_passport import router as eudr_passport_router
 from backend.api.v1.endpoints.farm import router as farm_router
 from backend.api.v1.endpoints.fertigation import router as fertigation_router
 from backend.api.v1.endpoints.geothermal import router as geothermal_router
@@ -115,6 +116,7 @@ api_v1_router.include_router(vermicompost_router)
 api_v1_router.include_router(wireless_dock_router)
 api_v1_router.include_router(sap_flow_router)
 api_v1_router.include_router(acoustic_sensing_router)
+api_v1_router.include_router(eudr_passport_router)
 
 __all__ = ["api_v1_router"]
 

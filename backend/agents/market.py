@@ -971,6 +971,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses vibro-acoustic borer detection: saves high-value perennial vines from silent stem-borer mortality.",
             )
 
+        # EUDR Digital Passport & Smart SLA Escrow Endorsement
+        if any(k in action_type for k in ("eudr_passport", "eu_export_clearance")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="eu_export_economics",
+                vote_choice="APPROVE",
+                confidence=0.98,
+                rationale="Market agent endorses EUDR Digital Passport & SLA escrow: unlocks EU premium market access and +10% Grade AAA escrow bonus.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1086,6 +1096,18 @@ class MarketAgent(BaseFarmAgent):
             "net_revenue_usd": round(net_revenue_usd, 2),
             "net_revenue_vnd": round(net_revenue_vnd, 0),
             "is_lucrative": net_revenue_vnd > 0,
+        }
+
+    def evaluate_eudr_export_roi(
+        self,
+        final_escrow_payout_vnd: float,
+        bonus_vnd: float,
+    ) -> dict[str, Any]:
+        """Summarizes EU export escrow settlement and EUDR premium."""
+        return {
+            "final_escrow_payout_vnd": round(final_escrow_payout_vnd, 0),
+            "grade_aaa_bonus_vnd": round(bonus_vnd, 0),
+            "is_profitable": final_escrow_payout_vnd > 0 and bonus_vnd >= 0,
         }
 
     def evaluate_acoustic_sensing_roi(
