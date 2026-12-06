@@ -765,3 +765,13 @@ flowchart LR
   - Kiểm soát độ dẫn điện EC $\le 1.2\text{ mS/cm}$ khi phun lá.
 - [x] **Task 45.3: Tác Tử, API RESTful & HUD Trùn Quế (`backend/agents/`, `backend/api/v1/endpoints/vermicompost.py`, `backend/static/index.html`)**
   - 681/681 Unit & Integration tests vượt qua thành công 100% (`tests/test_vermicompost_reactor.py`, `tests/test_vermiwash_leachate.py`, `tests/test_vermicompost_api.py`).
+
+---
+
+## 📌 Phase 46: Trạm Sạc Không Dây Cảm Ứng 85 kHz (Inductive Wireless Fleet Dock)
+- [x] **Task 46.1: Truyền Điện Cảm Ứng Cộng Hưởng & Lệch Cuộn Dây (`backend/core/inductive_charging.py`)**
+  - Đạt hiệu suất $>84\%$ ở khe hở 4 cm với chuẩn chống nước IP67.
+- [x] **Task 46.2: Điều Phối Hàng Đợi Sạc Đội Xe Robot & Drone (`backend/core/fleet_dock_scheduler.py`)**
+  - Tối ưu thời gian quay vòng sạc LiFePO4 90% SoC cho 4 thiết bị tự hành.
+- [x] **Task 46.3: Tác Tử, API RESTful & HUD Trạm Sạc Không Dây (`backend/agents/`, `backend/api/v1/endpoints/wireless_dock.py`, `backend/static/index.html`)**
+  - 688/688 Unit & Integration tests vượt qua thành công 100% (`tests/test_inductive_charging.py`, `tests/test_fleet_dock_scheduler.py`, `tests/test_wireless_dock_api.py`).

@@ -1430,6 +1430,38 @@
                 </div>
             </div>
 
+            <!-- Wireless Inductive Fleet Dock HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-charging-station text-cyan-400"></i> Trạm Sạc Không Dây Cảm Ứng 85 kHz (Robot & Drone)
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold" id="dock-status-badge">WIRELESS DOCK ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Hiệu Suất Cảm Ứng Cộng Hưởng:</span>
+                        <span class="text-base font-bold text-cyan-300 font-mono" id="dock-eff-val">84.8% (551 W)</span>
+                        <span class="text-[9px] text-slate-500 block" id="dock-eff-sub">Hệ số ghép cuộn k = 0.235</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Điều Phối Hàng Đợi Đội Xe:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="dock-turn-val">4 Xe | 76.2 phút</span>
+                        <span class="text-[9px] text-slate-500 block" id="dock-turn-sub">Sạc đạt 90% SoC (2 bệ sạc IP67)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nhiệt Độ Cuộn Dây & Khe Hở:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="dock-temp-val">41.8°C (4.0 cm)</span>
+                        <span class="text-[9px] text-slate-500 block" id="dock-temp-sub">Không tiếp điểm hở chống ẩm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Thay Pin Thủ Công:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="dock-roi-val">+179k VNĐ/ngày</span>
+                        <span class="text-[9px] text-slate-500 block" id="dock-roi-sub">Vận hành tự động 24/7</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2485,6 +2517,22 @@
                     }
                     if (vm.economics) {
                         document.getElementById('vermi-roi-val').innerText = `+${(vm.economics.total_batch_value_vnd / 1000000).toFixed(1)} Triệu VNĐ/mẻ`;
+                    }
+                }
+
+                // Wireless Dock Telemetry
+                const dockRes = await fetch('/api/v1/wireless-dock/telemetry');
+                if (dockRes.ok) {
+                    const dk = await dockRes.json();
+                    if (dk.inductive_transfer) {
+                        document.getElementById('dock-eff-val').innerText = `${dk.inductive_transfer.transfer_efficiency_pct}% (${dk.inductive_transfer.delivered_power_w} W)`;
+                        document.getElementById('dock-temp-val').innerText = `${dk.inductive_transfer.pad_temp_c}°C (${dk.inductive_transfer.air_gap_cm} cm)`;
+                    }
+                    if (dk.dock_schedule) {
+                        document.getElementById('dock-turn-val').innerText = `${dk.dock_schedule.queued_units} Xe | ${dk.dock_schedule.fleet_turnaround_min} phút`;
+                    }
+                    if (dk.economics) {
+                        document.getElementById('dock-roi-val').innerText = `+${(dk.economics.net_daily_dock_savings_vnd / 1000).toFixed(0)}k VNĐ/ngày`;
                     }
                 }
             } catch (err) {
