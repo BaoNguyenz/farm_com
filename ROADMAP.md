@@ -875,3 +875,13 @@ flowchart LR
   - Đạt tỷ lệ diệt tuyến trùng $\ge 95\%$ thay thế hoàn toàn thuốc xông hơi hóa học.
 - [x] **Task 56.3: Tác Tử, API RESTful & HUD Thanh Trùng Vi Sóng (`backend/agents/`, `backend/api/v1/endpoints/microwave_soil.py`, `backend/static/index.html`)**
   - 769/769 Unit & Integration tests vượt qua thành công 100% (`tests/test_microwave_soil_sterilizer.py`, `tests/test_nematode_thermal_kill.py`, `tests/test_microwave_soil_api.py`).
+
+---
+
+## 📌 Phase 57: Màng Chấm Lượng Tử Chuyển Phổ & Tối Ưu PAR Tán Lá (Quantum-Dot Film & Photonic PAR Optimizer)
+- [x] **Task 57.1: Chuyển Đổi Phổ UV/Xanh Sang Đỏ Sâu 660nm (`backend/core/quantum_dot_film.py`)**
+  - Màng chấm lượng tử CuInS2/ZnS nâng hiệu suất lượng tử và tăng bức xạ quang hợp PAR thực thu.
+- [x] **Task 57.2: Tối Ưu Tích Phân Ánh Sáng Ngày DLI & Đèn LED (`backend/core/photonic_par_optimizer.py`)**
+  - Tự động giảm công suất đèn LED bổ sung >50% mà vẫn đạt DLI mục tiêu và tránh ức chế quang hợp.
+- [x] **Task 57.3: Tác Tử, API RESTful & HUD Quang Tử Lượng Tử (`backend/agents/`, `backend/api/v1/endpoints/quantum_photonics.py`, `backend/static/index.html`)**
+  - 777/777 Unit & Integration tests vượt qua thành công 100% (`tests/test_quantum_dot_film.py`, `tests/test_photonic_par_optimizer.py`, `tests/test_quantum_photonics_api.py`).

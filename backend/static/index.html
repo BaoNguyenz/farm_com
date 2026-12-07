@@ -1782,6 +1782,38 @@
                 </div>
             </div>
 
+            <!-- Quantum-Dot Spectrum-Shifting Film & Photonic PAR HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-sun text-fuchsia-400"></i> Màng Chấm Lượng Tử Chuyển Phổ 660nm & Tối Ưu DLI
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-fuchsia-500/10 text-fuchsia-300 border border-fuchsia-500/20 font-bold" id="qd-status-badge">QUANTUM PHOTONICS ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Phổ Đỏ 660nm Chuyển Đổi:</span>
+                        <span class="text-base font-bold text-fuchsia-300 font-mono" id="qd-red-val">117.1 &mu;mol</span>
+                        <span class="text-[9px] text-slate-500 block">Hiệu suất lượng tử 82.0%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tích Phân Ánh Sáng Ngày (DLI):</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="qd-dli-val">26.2 mol/m&sup2;/d</span>
+                        <span class="text-[9px] text-slate-500 block">Chống ức chế quang hợp PPFD</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Điện Đèn LED Bổ Sung:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="qd-led-val">-55.8%</span>
+                        <span class="text-[9px] text-slate-500 block">Tăng PAR thực thu +22.5%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lợi Ích Quang Hợp & Điện Năng:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="qd-roi-val">+9.1 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Tăng độ ngọt Brix trái</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3008,6 +3040,22 @@
                     }
                     if (mw.economics) {
                         document.getElementById('mw-roi-val').innerText = `+${(mw.economics.total_microwave_savings_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Quantum Photonics Telemetry
+                const qdRes = await fetch('/api/v1/quantum-photonics/telemetry');
+                if (qdRes.ok) {
+                    const qp = await qdRes.json();
+                    if (qp.quantum_dot_film) {
+                        document.getElementById('qd-red-val').innerText = `${qp.quantum_dot_film.converted_red_660nm_umol} µmol`;
+                    }
+                    if (qp.photonic_par) {
+                        document.getElementById('qd-dli-val').innerText = `${qp.photonic_par.projected_dli_mol_m2_d} mol/m²/d`;
+                        document.getElementById('qd-led-val').innerText = `-${qp.photonic_par.led_energy_saved_pct}%`;
+                    }
+                    if (qp.economics) {
+                        document.getElementById('qd-roi-val').innerText = `+${(qp.economics.total_photonics_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
