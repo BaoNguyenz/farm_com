@@ -835,3 +835,13 @@ flowchart LR
   - Giải ngược định luật Beer-Lambert dải $0.1 - 1.0\text{ THz}$ theo dõi độ dày nước mô lá (RWC) phát hiện hạn sớm.
 - [x] **Task 52.3: Tác Tử, API RESTful & HUD Laser-Terahertz (`backend/agents/`, `backend/api/v1/endpoints/laser_terahertz.py`, `backend/static/index.html`)**
   - 737/737 Unit & Integration tests vượt qua thành công 100% (`tests/test_laser_weeding.py`, `tests/test_terahertz_hydration.py`, `tests/test_laser_terahertz_api.py`).
+
+---
+
+## 📌 Phase 53: Tưới Bọt Khí Nano Oxy Siêu Mịn & Cứu Ngạt Vùng Rễ (Nanobubble O2 & Root Hypoxia Rescue)
+- [x] **Task 53.1: Tạo Bọt Khí Nano Oxy Siêu Bão Hòa (`backend/core/nanobubble_oxygen.py`)**
+  - Tạo bọt khí $\le 200\text{ nm}$ thế zeta âm ổn định, nâng nồng độ oxy hòa tan (DO) lên $> 25\text{ mg/L}$.
+- [x] **Task 53.2: Phục Hồi Oxy Vùng Rễ & Ức Chế Nấm Pythium (`backend/core/root_hypoxia_rescue.py`)**
+  - Khôi phục hô hấp hiếu khí ATP và triệt tiêu nấm thối rễ yếm khí không cần thuốc trừ nấm.
+- [x] **Task 53.3: Tác Tử, API RESTful & HUD Nanobubble O2 (`backend/agents/`, `backend/api/v1/endpoints/nanobubble_oxy.py`, `backend/static/index.html`)**
+  - 745/745 Unit & Integration tests vượt qua thành công 100% (`tests/test_nanobubble_oxygen.py`, `tests/test_root_hypoxia_rescue.py`, `tests/test_nanobubble_oxy_api.py`).
