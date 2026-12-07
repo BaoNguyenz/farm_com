@@ -845,3 +845,13 @@ flowchart LR
   - Khôi phục hô hấp hiếu khí ATP và triệt tiêu nấm thối rễ yếm khí không cần thuốc trừ nấm.
 - [x] **Task 53.3: Tác Tử, API RESTful & HUD Nanobubble O2 (`backend/agents/`, `backend/api/v1/endpoints/nanobubble_oxy.py`, `backend/static/index.html`)**
   - 745/745 Unit & Integration tests vượt qua thành công 100% (`tests/test_nanobubble_oxygen.py`, `tests/test_root_hypoxia_rescue.py`, `tests/test_nanobubble_oxy_api.py`).
+
+---
+
+## 📌 Phase 54: Mạng Cảm Biến Không Pin TENG Tán Lá (Leaf-Sway Triboelectric Nanogenerator Mesh)
+- [x] **Task 54.1: Thu Hoạch Điện Ma Sát Tán Lá & Giọt Sương (`backend/core/canopy_teng.py`)**
+  - Biến đổi rung động gió nhẹ và hạt phun sương thành vi năng lượng tĩnh điện PTFE/Kapton.
+- [x] **Task 54.2: Quản Lý Siêu Tụ 1.5F & Chu Kỳ Phát LoRaWAN (`backend/core/supercap_sensor_node.py`)**
+  - Cấp nguồn hoàn toàn không pin Lithium cho mạng cảm biến vi khí hậu tán lá.
+- [x] **Task 54.3: Tác Tử, API RESTful & HUD Mạng Cảm Biến TENG (`backend/agents/`, `backend/api/v1/endpoints/teng_mesh.py`, `backend/static/index.html`)**
+  - 753/753 Unit & Integration tests vượt qua thành công 100% (`tests/test_canopy_teng.py`, `tests/test_supercap_sensor_node.py`, `tests/test_teng_mesh_api.py`).
