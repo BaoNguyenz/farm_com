@@ -1011,6 +1011,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses laser weeding & THz hydration: eliminates manual weeding labor and certifies zero-herbicide organic export.",
             )
 
+        # O2 Nanobubble Irrigation Endorsement
+        if any(k in action_type for k in ("nanobubble_oxy", "root_hypoxia_rescue")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="nanobubble_oxygen_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses O2 nanobubble fertigation: avoids Pythium crop loss and accelerates nutrient uptake yield.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1183,6 +1193,22 @@ class MarketAgent(BaseFarmAgent):
             "weeds_ablated_count": weeds_ablated_count,
             "weeding_labor_saved_vnd": round(labor_saved_vnd, 0),
             "is_profitable": labor_saved_vnd > 0,
+        }
+
+    def evaluate_nanobubble_oxy_roi(
+        self,
+        pythium_suppression_pct: float = 82.0,
+        root_respiration_gain_pct: float = 35.0,
+    ) -> dict[str, Any]:
+        """Calculates avoided root-rot loss and yield boost from O2 nanobubbles."""
+        root_rot_saved_vnd = max(0.0, pythium_suppression_pct) * 65_000.0
+        yield_gain_vnd = max(0.0, root_respiration_gain_pct) * 140_000.0
+        total_vnd = round(root_rot_saved_vnd + yield_gain_vnd, 0)
+        return {
+            "root_rot_saved_vnd": round(root_rot_saved_vnd, 0),
+            "yield_gain_vnd": round(yield_gain_vnd, 0),
+            "total_nanobubble_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

@@ -1110,6 +1110,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses laser meristem ablation & THz hydration sensing: zero-herbicide weed control and non-contact leaf RWC tracking.",
             )
 
+        # Ultrafine O2 Nanobubble Irrigation & Root Hypoxia Rescue check
+        if any(k in action_type for k in ("nanobubble_oxy", "root_hypoxia_rescue")):
+            if not context.get("hypoxia_resolved", True) or float(context.get("recovered_root_do_mg_l", 14.0)) < 6.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="root_zone_oxygenation",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.4),
+                    confidence=0.97,
+                    rationale="ROOT HYPOXIA VETO: Post-irrigation rhizosphere DO < 6.0 mg/L leaves roots vulnerable to Pythium root rot.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="root_zone_oxygenation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses O2 nanobubble irrigation: restores aerobic rhizosphere respiration and suppresses anaerobic oomycetes.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
