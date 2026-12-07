@@ -1150,6 +1150,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses battery-free TENG canopy mesh: eliminates lithium battery waste in greenhouse soil.",
             )
 
+        # Cryogenic Germplasm Seed Vault check
+        if any(k in action_type for k in ("cryo_vault", "germplasm_cryo")):
+            if not context.get("vitrification_stable", True) or not context.get("cryo_viable", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="germplasm_conservation",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.99,
+                    rationale="CRYO VAULT VETO: LN2 warming (> -150C) or excess seed moisture risks irreversible germplasm loss.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="germplasm_conservation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.98,
+                rationale="Agronomist endorses LN2 vitrification vault: secures rare heirloom genetics at > 90% post-thaw viability.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

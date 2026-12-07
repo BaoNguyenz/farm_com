@@ -22,6 +22,7 @@ from backend.api.v1.endpoints.constructed_wetland import (
     router as constructed_wetland_router,
 )
 from backend.api.v1.endpoints.council import router as council_router
+from backend.api.v1.endpoints.cryo_vault import router as cryo_vault_router
 from backend.api.v1.endpoints.drone import router as drone_router
 from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
 from backend.api.v1.endpoints.enose_ripening import router as enose_ripening_router
@@ -127,6 +128,7 @@ api_v1_router.include_router(mhd_irrigation_router)
 api_v1_router.include_router(laser_terahertz_router)
 api_v1_router.include_router(nanobubble_oxy_router)
 api_v1_router.include_router(teng_mesh_router)
+api_v1_router.include_router(cryo_vault_router)
 
 __all__ = ["api_v1_router"]
 

@@ -1031,6 +1031,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses battery-free TENG sensor mesh: cuts IoT battery replacement labor and hazardous waste disposal.",
             )
 
+        # Cryogenic Germplasm Seed Vault Endorsement
+        if any(k in action_type for k in ("cryo_vault", "germplasm_cryo")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="heirloom_ip_protection",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses cryo germplasm vault: protects proprietary F1/heirloom cultivars and breeding IP.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1232,6 +1242,19 @@ class MarketAgent(BaseFarmAgent):
             "active_leaf_patches": active_leaf_patches,
             "annual_battery_saved_vnd": round(battery_saved_vnd, 0),
             "is_profitable": battery_saved_vnd > 0,
+        }
+
+    def evaluate_cryo_vault_roi(
+        self,
+        stored_accessions: int = 48,
+        post_thaw_viability_pct: float = 95.3,
+    ) -> dict[str, Any]:
+        """Quantifies preserved heirloom breeding IP value in LN2 cryo vault."""
+        preserved_ip_vnd = stored_accessions * (post_thaw_viability_pct / 100.0) * 1_800_000.0
+        return {
+            "stored_accessions": stored_accessions,
+            "preserved_ip_value_vnd": round(preserved_ip_vnd, 0),
+            "is_profitable": preserved_ip_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(
