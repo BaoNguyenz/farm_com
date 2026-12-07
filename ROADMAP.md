@@ -825,3 +825,13 @@ flowchart LR
   - Giảm sức căng bề mặt nước tưới và tăng tốc độ kéo dài rễ mầm an toàn dưới 600 mT.
 - [x] **Task 51.3: Tác Tử, API RESTful & HUD Tưới Từ Thủy Động (`backend/agents/`, `backend/api/v1/endpoints/mhd_irrigation.py`, `backend/static/index.html`)**
   - 729/729 Unit & Integration tests vượt qua thành công 100% (`tests/test_mhd_descaling.py`, `tests/test_magnetic_biostim.py`, `tests/test_mhd_irrigation_api.py`).
+
+---
+
+## 📌 Phase 52: Diệt Cỏ Laser 450nm & Quang Phổ Terahertz Thủy Phần Lá (Laser Weeding & Terahertz Leaf Hydration)
+- [x] **Task 52.1: Hủy Đỉnh Sinh Trưởng Cỏ Dại Bằng Laser (`backend/core/laser_weeding.py`)**
+  - Chiếu chùm tia quang học công suất chính xác với khóa liên động an toàn cách thân cây trồng $\ge 12\text{ mm}$.
+- [x] **Task 52.2: Quang Phổ Terahertz Đo Thủy Phần Lá Không Tiếp Xúc (`backend/core/terahertz_hydration.py`)**
+  - Giải ngược định luật Beer-Lambert dải $0.1 - 1.0\text{ THz}$ theo dõi độ dày nước mô lá (RWC) phát hiện hạn sớm.
+- [x] **Task 52.3: Tác Tử, API RESTful & HUD Laser-Terahertz (`backend/agents/`, `backend/api/v1/endpoints/laser_terahertz.py`, `backend/static/index.html`)**
+  - 737/737 Unit & Integration tests vượt qua thành công 100% (`tests/test_laser_weeding.py`, `tests/test_terahertz_hydration.py`, `tests/test_laser_terahertz_api.py`).
