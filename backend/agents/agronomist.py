@@ -1170,6 +1170,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses LN2 vitrification vault: secures rare heirloom genetics at > 90% post-thaw viability.",
             )
 
+        # Microwave Soil Dielectric Sterilization check
+        if any(k in action_type for k in ("microwave_soil", "dielectric_sterilize")):
+            if not context.get("humus_preserved", True) or float(context.get("target_soil_temp_c", 74.9)) > 88.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="soil_pasteurization",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.5),
+                    confidence=0.98,
+                    rationale="MICROWAVE SOIL VETO: Soil temperature > 88C causes organic humus pyrolysis and kills beneficial mycorrhizal spores.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="soil_pasteurization",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses 2.45 GHz dielectric pasteurization: eliminates Meloidogyne nematodes without chemical fumigants.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

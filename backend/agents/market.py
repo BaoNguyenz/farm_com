@@ -1041,6 +1041,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses cryo germplasm vault: protects proprietary F1/heirloom cultivars and breeding IP.",
             )
 
+        # Microwave Soil Sterilization Endorsement
+        if any(k in action_type for k in ("microwave_soil", "dielectric_sterilize")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="fumigant_free_soil_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses microwave soil pasteurization: replaces banned methyl-bromide fumigants and cuts pre-plant downtime.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1255,6 +1265,22 @@ class MarketAgent(BaseFarmAgent):
             "stored_accessions": stored_accessions,
             "preserved_ip_value_vnd": round(preserved_ip_vnd, 0),
             "is_profitable": preserved_ip_vnd > 0,
+        }
+
+    def evaluate_microwave_soil_roi(
+        self,
+        nematode_kill_pct: float = 99.0,
+        weed_seed_inactivation_pct: float = 82.0,
+    ) -> dict[str, Any]:
+        """Calculates avoided fumigant & nematicide cost from microwave pasteurization."""
+        fumigant_saved_vnd = (nematode_kill_pct / 100.0) * 6_500_000.0
+        weed_bank_saved_vnd = (weed_seed_inactivation_pct / 100.0) * 2_400_000.0
+        total_vnd = round(fumigant_saved_vnd + weed_bank_saved_vnd, 0)
+        return {
+            "fumigant_saved_vnd": round(fumigant_saved_vnd, 0),
+            "weed_bank_saved_vnd": round(weed_bank_saved_vnd, 0),
+            "total_microwave_savings_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

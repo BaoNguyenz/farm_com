@@ -41,6 +41,7 @@ from backend.api.v1.endpoints.laser_terahertz import router as laser_terahertz_r
 from backend.api.v1.endpoints.mhd_irrigation import router as mhd_irrigation_router
 from backend.api.v1.endpoints.microalgae_pbr import router as microalgae_pbr_router
 from backend.api.v1.endpoints.microgrid import router as microgrid_router
+from backend.api.v1.endpoints.microwave_soil import router as microwave_soil_router
 from backend.api.v1.endpoints.nanobubble_oxy import router as nanobubble_oxy_router
 from backend.api.v1.endpoints.ozone_sanitation import router as ozone_sanitation_router
 from backend.api.v1.endpoints.pest_traps import router as pest_traps_router
@@ -129,6 +130,7 @@ api_v1_router.include_router(laser_terahertz_router)
 api_v1_router.include_router(nanobubble_oxy_router)
 api_v1_router.include_router(teng_mesh_router)
 api_v1_router.include_router(cryo_vault_router)
+api_v1_router.include_router(microwave_soil_router)
 
 __all__ = ["api_v1_router"]
 
