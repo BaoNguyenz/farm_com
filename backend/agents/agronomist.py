@@ -1130,6 +1130,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses O2 nanobubble irrigation: restores aerobic rhizosphere respiration and suppresses anaerobic oomycetes.",
             )
 
+        # Leaf-Sway TENG & Battery-Free Canopy Sensor Mesh check
+        if any(k in action_type for k in ("teng_mesh", "canopy_teng")):
+            if not context.get("mesh_online", True) or float(context.get("wind_speed_m_s", 2.8)) > 15.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="canopy_sensor_mesh",
+                    vote_choice="REJECT",
+                    weight=max(weight, 2.8),
+                    confidence=0.94,
+                    rationale="TENG MESH VETO: Node brown-out or excessive wind (> 15 m/s) requires shunt protection and duty-cycle throttling.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="canopy_sensor_mesh",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses battery-free TENG canopy mesh: eliminates lithium battery waste in greenhouse soil.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

@@ -63,6 +63,7 @@ from backend.api.v1.endpoints.subsurface_fertigation import (
 from backend.api.v1.endpoints.supercritical_extraction import (
     router as supercritical_extraction_router,
 )
+from backend.api.v1.endpoints.teng_mesh import router as teng_mesh_router
 from backend.api.v1.endpoints.tissue_culture import router as tissue_culture_router
 from backend.api.v1.endpoints.traceability import router as traceability_router
 from backend.api.v1.endpoints.vermicompost import router as vermicompost_router
@@ -125,6 +126,7 @@ api_v1_router.include_router(plasma_agri_router)
 api_v1_router.include_router(mhd_irrigation_router)
 api_v1_router.include_router(laser_terahertz_router)
 api_v1_router.include_router(nanobubble_oxy_router)
+api_v1_router.include_router(teng_mesh_router)
 
 __all__ = ["api_v1_router"]
 

@@ -1021,6 +1021,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses O2 nanobubble fertigation: avoids Pythium crop loss and accelerates nutrient uptake yield.",
             )
 
+        # Canopy TENG Mesh Endorsement
+        if any(k in action_type for k in ("teng_mesh", "canopy_teng")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="zero_battery_iot_savings",
+                vote_choice="APPROVE",
+                confidence=0.94,
+                rationale="Market agent endorses battery-free TENG sensor mesh: cuts IoT battery replacement labor and hazardous waste disposal.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1209,6 +1219,19 @@ class MarketAgent(BaseFarmAgent):
             "yield_gain_vnd": round(yield_gain_vnd, 0),
             "total_nanobubble_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_teng_mesh_roi(
+        self,
+        active_leaf_patches: int = 24,
+        mesh_online: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates annual IoT battery & maintenance savings from TENG nodes."""
+        battery_saved_vnd = active_leaf_patches * 185_000.0 if mesh_online else 0.0
+        return {
+            "active_leaf_patches": active_leaf_patches,
+            "annual_battery_saved_vnd": round(battery_saved_vnd, 0),
+            "is_profitable": battery_saved_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(
