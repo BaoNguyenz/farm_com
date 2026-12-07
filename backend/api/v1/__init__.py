@@ -41,6 +41,7 @@ from backend.api.v1.endpoints.microgrid import router as microgrid_router
 from backend.api.v1.endpoints.ozone_sanitation import router as ozone_sanitation_router
 from backend.api.v1.endpoints.pest_traps import router as pest_traps_router
 from backend.api.v1.endpoints.plant_mfc import router as plant_mfc_router
+from backend.api.v1.endpoints.plasma_agri import router as plasma_agri_router
 from backend.api.v1.endpoints.pollination import router as pollination_router
 from backend.api.v1.endpoints.postharvest import router as postharvest_router
 from backend.api.v1.endpoints.pyrolysis_biochar import (
@@ -117,6 +118,7 @@ api_v1_router.include_router(wireless_dock_router)
 api_v1_router.include_router(sap_flow_router)
 api_v1_router.include_router(acoustic_sensing_router)
 api_v1_router.include_router(eudr_passport_router)
+api_v1_router.include_router(plasma_agri_router)
 
 __all__ = ["api_v1_router"]
 

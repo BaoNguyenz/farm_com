@@ -1050,6 +1050,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses EU export: EUDR 2020 deforestation-free polygon verified and GS1 Digital Passport SHA-256 sealed.",
             )
 
+        # Plasma-Activated Water (PAW) & Cold Atmospheric Plasma Seed Priming check
+        if any(k in action_type for k in ("plasma_agri", "paw_foliar_spray")):
+            if not context.get("safe_for_foliar_spray", True) or not context.get("embryo_thermal_safe", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="plasma_agriculture",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.5),
+                    confidence=0.98,
+                    rationale="PLASMA AGRI VETO: Excessive PAW RONS acidity/H2O2 or CAP gas temperature > 40C risks foliar burn or embryo damage.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="plasma_agriculture",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses PAW & CAP seed priming: chemical-free pathogen sanitation and boosted germination vigor.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

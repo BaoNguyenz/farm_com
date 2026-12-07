@@ -981,6 +981,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses EUDR Digital Passport & SLA escrow: unlocks EU premium market access and +10% Grade AAA escrow bonus.",
             )
 
+        # Plasma Agriculture & Chemical-Free Sanitation Endorsement
+        if any(k in action_type for k in ("plasma_agri", "paw_foliar_spray")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="plasma_agri_economics",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses PAW & CAP seed priming: eliminates synthetic fungicide cost and increases seedling stand uniformity.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1108,6 +1118,22 @@ class MarketAgent(BaseFarmAgent):
             "final_escrow_payout_vnd": round(final_escrow_payout_vnd, 0),
             "grade_aaa_bonus_vnd": round(bonus_vnd, 0),
             "is_profitable": final_escrow_payout_vnd > 0 and bonus_vnd >= 0,
+        }
+
+    def evaluate_plasma_agri_roi(
+        self,
+        germination_boost_pct: float = 16.2,
+        pathogen_log_reduction: float = 3.5,
+    ) -> dict[str, Any]:
+        """Calculates fungicide & seed-loss savings from PAW + CAP priming."""
+        fungicide_saved_vnd = max(0.0, pathogen_log_reduction) * 1_200_000.0
+        seed_vigor_gain_vnd = max(0.0, germination_boost_pct) * 280_000.0
+        total_savings_vnd = round(fungicide_saved_vnd + seed_vigor_gain_vnd, 0)
+        return {
+            "fungicide_saved_vnd": round(fungicide_saved_vnd, 0),
+            "seed_vigor_gain_vnd": round(seed_vigor_gain_vnd, 0),
+            "total_plasma_savings_vnd": total_savings_vnd,
+            "is_profitable": total_savings_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(
