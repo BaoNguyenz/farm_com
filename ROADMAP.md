@@ -865,3 +865,13 @@ flowchart LR
   - Kiểm soát độ ẩm hạt 5-8% và tốc độ làm lạnh nhanh đạt >90% khả năng nảy mầm sau giải đông.
 - [x] **Task 55.3: Tác Tử, API RESTful & HUD Ngân Hàng Nguồn Gen (`backend/agents/`, `backend/api/v1/endpoints/cryo_vault.py`, `backend/static/index.html`)**
   - 761/761 Unit & Integration tests vượt qua thành công 100% (`tests/test_cryo_seed_vault.py`, `tests/test_germplasm_viability.py`, `tests/test_cryo_vault_api.py`).
+
+---
+
+## 📌 Phase 56: Thanh Trùng Đất Vi Sóng 2.45 GHz & Diệt Tuyến Trùng (Microwave Soil Sterilization)
+- [x] **Task 56.1: Gia Nhiệt Điện Môi Đất 2.45 GHz (`backend/core/microwave_soil_sterilizer.py`)**
+  - Kiểm soát độ sâu xuyên thấu và nhiệt độ $65 - 88^\circ\text{C}$ không làm cháy mùn hữu cơ.
+- [x] **Task 56.2: Tiêu Diệt Tuyến Trùng Meloidogyne & Hạt Cỏ Dại (`backend/core/nematode_thermal_kill.py`)**
+  - Đạt tỷ lệ diệt tuyến trùng $\ge 95\%$ thay thế hoàn toàn thuốc xông hơi hóa học.
+- [x] **Task 56.3: Tác Tử, API RESTful & HUD Thanh Trùng Vi Sóng (`backend/agents/`, `backend/api/v1/endpoints/microwave_soil.py`, `backend/static/index.html`)**
+  - 769/769 Unit & Integration tests vượt qua thành công 100% (`tests/test_microwave_soil_sterilizer.py`, `tests/test_nematode_thermal_kill.py`, `tests/test_microwave_soil_api.py`).

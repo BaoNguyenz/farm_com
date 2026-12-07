@@ -1750,6 +1750,38 @@
                 </div>
             </div>
 
+            <!-- Microwave 2.45 GHz Soil Sterilization HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-fire-flame-curved text-orange-400"></i> Thanh Trùng Đất Vi Sóng 2.45 GHz & Diệt Tuyến Trùng
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-300 border border-orange-500/20 font-bold" id="mw-status-badge">MICROWAVE SOIL READY</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nhiệt Độ Thanh Trùng Đất (10cm):</span>
+                        <span class="text-base font-bold text-orange-300 font-mono" id="mw-temp-val">74.9 &deg;C</span>
+                        <span class="text-[9px] text-slate-500 block">Bảo toàn mùn hữu cơ &le; 88&deg;C</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Diệt Tuyến Trùng Hại Rễ:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="mw-nem-val">99.9%</span>
+                        <span class="text-[9px] text-slate-500 block">Thay thế hoàn toàn thuốc xông hơi</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Triệt Tiêu Hạt Cỏ Dại Trong Đất:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="mw-weed-val">82.0%</span>
+                        <span class="text-[9px] text-slate-500 block">Độ sâu xuyên thấu 10.5 cm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Thuốc Xông Hơi Đất:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="mw-roi-val">+8.5 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Trồng ngay sau khi nguội</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -2960,6 +2992,22 @@
                     }
                     if (cr.economics) {
                         document.getElementById('cryo-roi-val').innerText = `${(cr.economics.preserved_ip_value_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Microwave Soil Sterilization Telemetry
+                const mwRes = await fetch('/api/v1/microwave-soil/telemetry');
+                if (mwRes.ok) {
+                    const mw = await mwRes.json();
+                    if (mw.microwave_sterilizer) {
+                        document.getElementById('mw-temp-val').innerText = `${mw.microwave_sterilizer.target_soil_temp_c} °C`;
+                    }
+                    if (mw.nematode_thermal_kill) {
+                        document.getElementById('mw-nem-val').innerText = `${mw.nematode_thermal_kill.nematode_kill_pct}%`;
+                        document.getElementById('mw-weed-val').innerText = `${mw.nematode_thermal_kill.weed_seed_inactivation_pct}%`;
+                    }
+                    if (mw.economics) {
+                        document.getElementById('mw-roi-val').innerText = `+${(mw.economics.total_microwave_savings_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
