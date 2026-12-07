@@ -815,3 +815,13 @@ flowchart LR
   - Giảm góc tiếp xúc bề mặt vỏ hạt, tăng tỷ lệ nảy mầm và diệt bào tử nấm bề mặt ở nhiệt độ $\le 40^\circ\text{C}$.
 - [x] **Task 50.3: Tác Tử, API RESTful & HUD Nông Nghiệp Plasma (`backend/agents/`, `backend/api/v1/endpoints/plasma_agri.py`, `backend/static/index.html`)**
   - 721/721 Unit & Integration tests vượt qua thành công 100% (`tests/test_paw_generator.py`, `tests/test_plasma_seed_primer.py`, `tests/test_plasma_agri_api.py`).
+
+---
+
+## 📌 Phase 51: Khử Cặn Từ Thủy Động (MHD) & Từ Hóa Nước Tưới (MHD Descaling & Magnetic Bio-Stimulation)
+- [x] **Task 51.1: Chuyển Hóa Tinh Thể Aragonite Chống Cặn CaCO3 (`backend/core/mhd_descaling.py`)**
+  - Ứng dụng lực Lorentz $F = q(\mathbf{v} \times \mathbf{B})$ loại bỏ tẩy rửa axit béc nhỏ giọt.
+- [x] **Task 51.2: Từ Hóa Nước Tưới Kích Thích Rễ (`backend/core/magnetic_biostim.py`)**
+  - Giảm sức căng bề mặt nước tưới và tăng tốc độ kéo dài rễ mầm an toàn dưới 600 mT.
+- [x] **Task 51.3: Tác Tử, API RESTful & HUD Tưới Từ Thủy Động (`backend/agents/`, `backend/api/v1/endpoints/mhd_irrigation.py`, `backend/static/index.html`)**
+  - 729/729 Unit & Integration tests vượt qua thành công 100% (`tests/test_mhd_descaling.py`, `tests/test_magnetic_biostim.py`, `tests/test_mhd_irrigation_api.py`).
