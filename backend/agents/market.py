@@ -1051,6 +1051,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses microwave soil pasteurization: replaces banned methyl-bromide fumigants and cuts pre-plant downtime.",
             )
 
+        # Quantum-Dot Film & Photonic PAR Endorsement
+        if any(k in action_type for k in ("quantum_photonics", "quantum_dot_film")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="photonic_energy_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses QD spectrum-shifting glazing: cuts supplemental LED electricity draw and increases fruit brix yield.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1280,6 +1290,22 @@ class MarketAgent(BaseFarmAgent):
             "fumigant_saved_vnd": round(fumigant_saved_vnd, 0),
             "weed_bank_saved_vnd": round(weed_bank_saved_vnd, 0),
             "total_microwave_savings_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_quantum_photonics_roi(
+        self,
+        led_energy_saved_pct: float = 55.8,
+        par_gain_pct: float = 22.5,
+    ) -> dict[str, Any]:
+        """Calculates LED electricity savings and photosynthetic yield value from QD film."""
+        led_kwh_saved_vnd = max(0.0, led_energy_saved_pct) * 75_000.0
+        yield_bonus_vnd = max(0.0, par_gain_pct) * 220_000.0
+        total_vnd = round(led_kwh_saved_vnd + yield_bonus_vnd, 0)
+        return {
+            "led_kwh_saved_vnd": round(led_kwh_saved_vnd, 0),
+            "yield_bonus_vnd": round(yield_bonus_vnd, 0),
+            "total_photonics_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

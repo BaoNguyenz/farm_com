@@ -52,6 +52,9 @@ from backend.api.v1.endpoints.postharvest import router as postharvest_router
 from backend.api.v1.endpoints.pyrolysis_biochar import (
     router as pyrolysis_biochar_router,
 )
+from backend.api.v1.endpoints.quantum_photonics import (
+    router as quantum_photonics_router,
+)
 from backend.api.v1.endpoints.rovers import router as rovers_router
 from backend.api.v1.endpoints.sap_flow import router as sap_flow_router
 from backend.api.v1.endpoints.scenarios import router as scenarios_router
@@ -131,6 +134,7 @@ api_v1_router.include_router(nanobubble_oxy_router)
 api_v1_router.include_router(teng_mesh_router)
 api_v1_router.include_router(cryo_vault_router)
 api_v1_router.include_router(microwave_soil_router)
+api_v1_router.include_router(quantum_photonics_router)
 
 __all__ = ["api_v1_router"]
 

@@ -1190,6 +1190,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses 2.45 GHz dielectric pasteurization: eliminates Meloidogyne nematodes without chemical fumigants.",
             )
 
+        # Quantum-Dot Film & Photonic PAR check
+        if any(k in action_type for k in ("quantum_photonics", "quantum_dot_film")):
+            if not context.get("photoinhibition_safe", True) or not context.get("film_stable", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="canopy_photonics",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.0),
+                    confidence=0.96,
+                    rationale="PHOTONIC VETO: Canopy PPFD > 1100 umol/m2/s risks photoinhibition or degraded QD film requires replacement.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="canopy_photonics",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses QD spectrum-shifting film & DLI optimizer: boosts 660nm photosynthetic efficiency without photoinhibition.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
