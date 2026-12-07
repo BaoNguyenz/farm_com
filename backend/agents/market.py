@@ -991,6 +991,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses PAW & CAP seed priming: eliminates synthetic fungicide cost and increases seedling stand uniformity.",
             )
 
+        # MHD Descaling & Magnetic Bio-Stimulation Endorsement
+        if any(k in action_type for k in ("mhd_irrigation", "magnetic_biostim")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="mhd_irrigation_economics",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses MHD descaling: eliminates acid-flush maintenance cost and extends drip lateral lifespan.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1134,6 +1144,22 @@ class MarketAgent(BaseFarmAgent):
             "seed_vigor_gain_vnd": round(seed_vigor_gain_vnd, 0),
             "total_plasma_savings_vnd": total_savings_vnd,
             "is_profitable": total_savings_vnd > 0,
+        }
+
+    def evaluate_mhd_irrigation_roi(
+        self,
+        clog_reduction_pct: float = 82.9,
+        water_uptake_gain_pct: float = 11.5,
+    ) -> dict[str, Any]:
+        """Calculates emitter replacement savings and yield boost from MHD irrigation."""
+        acid_flush_saved_vnd = max(0.0, clog_reduction_pct) * 45_000.0
+        uptake_yield_gain_vnd = max(0.0, water_uptake_gain_pct) * 320_000.0
+        total_mhd_savings_vnd = round(acid_flush_saved_vnd + uptake_yield_gain_vnd, 0)
+        return {
+            "acid_flush_saved_vnd": round(acid_flush_saved_vnd, 0),
+            "uptake_yield_gain_vnd": round(uptake_yield_gain_vnd, 0),
+            "total_mhd_savings_vnd": total_mhd_savings_vnd,
+            "is_profitable": total_mhd_savings_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

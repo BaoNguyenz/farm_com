@@ -1070,6 +1070,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses PAW & CAP seed priming: chemical-free pathogen sanitation and boosted germination vigor.",
             )
 
+        # Magneto-Hydrodynamic (MHD) Descaling & Magnetic Bio-Stimulation check
+        if any(k in action_type for k in ("mhd_irrigation", "magnetic_biostim")):
+            if not context.get("bio_safe", True) or float(context.get("flow_velocity_m_s", 1.8)) < 0.5:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="mhd_irrigation",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.2),
+                    confidence=0.96,
+                    rationale="MHD IRRIGATION VETO: Excessive magnetic flux (> 600 mT) or stagnant pipe flow (< 0.5 m/s) degrades conditioning efficacy.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="mhd_irrigation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.95,
+                rationale="Agronomist endorses MHD descaling & magnetized irrigation: prevents calcite emitter clogging and enhances root water uptake.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
