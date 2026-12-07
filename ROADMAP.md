@@ -805,3 +805,13 @@ flowchart LR
   - Tự động giải ngân thưởng +10% Grade AAA hoặc khấu trừ phạt đứt gãy chuỗi lạnh.
 - [x] **Task 49.3: Mã QR GS1 Digital Link & Tác Tử, API RESTful, HUD (`backend/core/digital_passport_qr.py`, `backend/api/v1/endpoints/eudr_passport.py`, `backend/static/index.html`)**
   - 713/713 Unit & Integration tests vượt qua thành công 100% (`tests/test_eudr_geolocation.py`, `tests/test_cold_chain_sla.py`, `tests/test_digital_passport_qr.py`, `tests/test_eudr_passport_api.py`).
+
+---
+
+## 📌 Phase 50: Nước Hoạt Hóa Plasma (PAW) & Xử Lý Hạt Giống Plasma Lạnh (Plasma-Activated Water & CAP Seed Priming)
+- [x] **Task 50.1: Máy Tạo Nước Hoạt Hóa Plasma DBD (`backend/core/paw_generator.py`)**
+  - Tổng hợp RONS ($\mathrm{H_2O_2}$, $\mathrm{NO_3^-}$, $\mathrm{NO_2^-}$) và ORP khử khuẩn không hóa chất.
+- [x] **Task 50.2: Xử Lý Hạt Giống Plasma Lạnh CAP (`backend/core/plasma_seed_primer.py`)**
+  - Giảm góc tiếp xúc bề mặt vỏ hạt, tăng tỷ lệ nảy mầm và diệt bào tử nấm bề mặt ở nhiệt độ $\le 40^\circ\text{C}$.
+- [x] **Task 50.3: Tác Tử, API RESTful & HUD Nông Nghiệp Plasma (`backend/agents/`, `backend/api/v1/endpoints/plasma_agri.py`, `backend/static/index.html`)**
+  - 721/721 Unit & Integration tests vượt qua thành công 100% (`tests/test_paw_generator.py`, `tests/test_plasma_seed_primer.py`, `tests/test_plasma_agri_api.py`).
