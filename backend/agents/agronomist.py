@@ -1090,6 +1090,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses MHD descaling & magnetized irrigation: prevents calcite emitter clogging and enhances root water uptake.",
             )
 
+        # Autonomous Laser Weeding & Terahertz Leaf Hydration check
+        if any(k in action_type for k in ("laser_weeding", "laser_terahertz")):
+            if not context.get("crop_safe", True) or float(context.get("crop_clearance_mm", 24.0)) < 12.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="precision_laser_weeding",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.8),
+                    confidence=0.99,
+                    rationale="LASER SAFETY VETO: Weed target is < 12mm from crop stem. Optical interlock prevents thermal stem injury.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="precision_laser_weeding",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses laser meristem ablation & THz hydration sensing: zero-herbicide weed control and non-contact leaf RWC tracking.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

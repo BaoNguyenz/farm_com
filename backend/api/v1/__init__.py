@@ -36,6 +36,7 @@ from backend.api.v1.endpoints.harvest_robot import router as harvest_robot_route
 from backend.api.v1.endpoints.hydrocooling_vrp import router as hydrocooling_vrp_router
 from backend.api.v1.endpoints.hyperspectral import router as hyperspectral_router
 from backend.api.v1.endpoints.iot import router as iot_router
+from backend.api.v1.endpoints.laser_terahertz import router as laser_terahertz_router
 from backend.api.v1.endpoints.mhd_irrigation import router as mhd_irrigation_router
 from backend.api.v1.endpoints.microalgae_pbr import router as microalgae_pbr_router
 from backend.api.v1.endpoints.microgrid import router as microgrid_router
@@ -121,6 +122,7 @@ api_v1_router.include_router(acoustic_sensing_router)
 api_v1_router.include_router(eudr_passport_router)
 api_v1_router.include_router(plasma_agri_router)
 api_v1_router.include_router(mhd_irrigation_router)
+api_v1_router.include_router(laser_terahertz_router)
 
 __all__ = ["api_v1_router"]
 

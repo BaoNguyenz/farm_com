@@ -1001,6 +1001,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses MHD descaling: eliminates acid-flush maintenance cost and extends drip lateral lifespan.",
             )
 
+        # Laser Weeding & Terahertz Hydration Endorsement
+        if any(k in action_type for k in ("laser_weeding", "laser_terahertz")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="herbicide_free_premium",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses laser weeding & THz hydration: eliminates manual weeding labor and certifies zero-herbicide organic export.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1160,6 +1170,19 @@ class MarketAgent(BaseFarmAgent):
             "uptake_yield_gain_vnd": round(uptake_yield_gain_vnd, 0),
             "total_mhd_savings_vnd": total_mhd_savings_vnd,
             "is_profitable": total_mhd_savings_vnd > 0,
+        }
+
+    def evaluate_laser_terahertz_roi(
+        self,
+        ablation_efficiency_pct: float = 99.2,
+        weeds_ablated_count: int = 1250,
+    ) -> dict[str, Any]:
+        """Calculates manual labor & herbicide cost avoided via autonomous laser weeding."""
+        labor_saved_vnd = weeds_ablated_count * (ablation_efficiency_pct / 100.0) * 4_500.0
+        return {
+            "weeds_ablated_count": weeds_ablated_count,
+            "weeding_labor_saved_vnd": round(labor_saved_vnd, 0),
+            "is_profitable": labor_saved_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(
