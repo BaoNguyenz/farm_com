@@ -1091,6 +1091,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses piezo rain & hail shield: avoids catastrophic greenhouse glass replacement and harvests storm backup power.",
             )
 
+        # Passive Radiative Cooling & Dew Condenser Endorsement
+        if any(k in action_type for k in ("radiative_cooling", "dew_condenser")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="zero_energy_cooling_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses passive radiative sky cooling: cuts daytime HVAC electricity draw and harvests zero-energy irrigation dew.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1381,6 +1391,22 @@ class MarketAgent(BaseFarmAgent):
             "storm_power_value_vnd": round(storm_kwh_vnd, 0),
             "glazing_protected_vnd": round(glazing_protected_vnd, 0),
             "total_piezo_weather_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_radiative_cooling_roi(
+        self,
+        net_cooling_power_w_m2: float = 74.0,
+        total_harvested_liters: float = 90.0,
+    ) -> dict[str, Any]:
+        """Calculates HVAC electricity savings and pure dew water value."""
+        hvac_saved_vnd = max(0.0, net_cooling_power_w_m2) * 82_000.0
+        dew_water_vnd = max(0.0, total_harvested_liters) * 15_000.0
+        total_vnd = round(hvac_saved_vnd + dew_water_vnd, 0)
+        return {
+            "hvac_saved_vnd": round(hvac_saved_vnd, 0),
+            "dew_water_vnd": round(dew_water_vnd, 0),
+            "total_radiative_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

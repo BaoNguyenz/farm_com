@@ -62,6 +62,9 @@ from backend.api.v1.endpoints.pyrolysis_biochar import (
 from backend.api.v1.endpoints.quantum_photonics import (
     router as quantum_photonics_router,
 )
+from backend.api.v1.endpoints.radiative_cooling import (
+    router as radiative_cooling_router,
+)
 from backend.api.v1.endpoints.rovers import router as rovers_router
 from backend.api.v1.endpoints.sap_flow import router as sap_flow_router
 from backend.api.v1.endpoints.scenarios import router as scenarios_router
@@ -145,6 +148,7 @@ api_v1_router.include_router(quantum_photonics_router)
 api_v1_router.include_router(mycelium_network_router)
 api_v1_router.include_router(electro_desalination_router)
 api_v1_router.include_router(piezo_weather_router)
+api_v1_router.include_router(radiative_cooling_router)
 
 __all__ = ["api_v1_router"]
 

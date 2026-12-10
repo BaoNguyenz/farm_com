@@ -1270,6 +1270,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses piezo rain harvester & hail shield: harvests storm energy while safeguarding greenhouse roof.",
             )
 
+        # Passive Radiative Cooling & Dew Condenser check
+        if any(k in action_type for k in ("radiative_cooling", "dew_condenser")):
+            if not context.get("sub_ambient_achieved", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="passive_thermal_management",
+                    vote_choice="REJECT",
+                    weight=max(weight, 2.8),
+                    confidence=0.94,
+                    rationale="RADIATIVE COOLING VETO: Fouled emitter reflectance or overcast sky prevents sub-ambient cooling; engage evaporative pad backup.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="passive_thermal_management",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses 8-13 um radiative cooling & dew harvesting: lowers greenhouse heat load and condenses pure irrigation dew.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
