@@ -1081,6 +1081,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses electro-osmotic desalination: reclaims saline plots without costly freshwater flood-leaching.",
             )
 
+        # Piezoelectric Rain & Hail Shield Endorsement
+        if any(k in action_type for k in ("piezo_weather", "hail_shield")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="storm_resilience_economics",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses piezo rain & hail shield: avoids catastrophic greenhouse glass replacement and harvests storm backup power.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1355,6 +1365,22 @@ class MarketAgent(BaseFarmAgent):
             "freshwater_saved_vnd": round(water_saved_vnd, 0),
             "yield_reclaimed_vnd": round(yield_reclaimed_vnd, 0),
             "total_desalination_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_piezo_weather_roi(
+        self,
+        harvested_power_w: float = 8.7,
+        glazing_intact: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates storm backup power value and avoided hail glazing loss."""
+        storm_kwh_vnd = max(0.0, harvested_power_w) * 120_000.0
+        glazing_protected_vnd = 15_000_000.0 if glazing_intact else 0.0
+        total_vnd = round(storm_kwh_vnd + glazing_protected_vnd, 0)
+        return {
+            "storm_power_value_vnd": round(storm_kwh_vnd, 0),
+            "glazing_protected_vnd": round(glazing_protected_vnd, 0),
+            "total_piezo_weather_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

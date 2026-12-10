@@ -1250,6 +1250,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses electro-osmotic desalination: lowers root-zone EC <= 2.2 dS/m while saving > 60% leaching freshwater.",
             )
 
+        # Piezoelectric Rain & Hail Kinetic Shield check
+        if any(k in action_type for k in ("piezo_weather", "hail_shield")):
+            if not context.get("glazing_intact", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="storm_glazing_protection",
+                    vote_choice="REJECT",
+                    weight=max(weight, 4.0),
+                    confidence=0.99,
+                    rationale="HAIL GLAZING VETO: Unshielded hailstone impact > 18 J risks shattering greenhouse roof glass.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="storm_glazing_protection",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses piezo rain harvester & hail shield: harvests storm energy while safeguarding greenhouse roof.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
