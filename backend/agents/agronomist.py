@@ -1210,6 +1210,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses QD spectrum-shifting film & DLI optimizer: boosts 660nm photosynthetic efficiency without photoinhibition.",
             )
 
+        # Mycelium Electrophysiology & Mycorrhizal Barter check
+        if any(k in action_type for k in ("mycelium_network", "mycorrhizal_barter")):
+            if not context.get("network_healthy", True) or not context.get("symbiosis_active", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="mycorrhizal_symbiosis",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.2),
+                    confidence=0.96,
+                    rationale="MYCELIUM SYMBIOSIS VETO: Excess synthetic phosphorus or fragmented hyphae suppresses AMF nutrient barter.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="mycorrhizal_symbiosis",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses AMF mycelium network: sustains biological P-for-C barter and early hyphal stress signaling.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

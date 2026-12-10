@@ -1061,6 +1061,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses QD spectrum-shifting glazing: cuts supplemental LED electricity draw and increases fruit brix yield.",
             )
 
+        # Mycelium Network & AMF P-Barter Endorsement
+        if any(k in action_type for k in ("mycelium_network", "mycorrhizal_barter")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="phosphate_fertilizer_savings",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses mycorrhizal P barter: cuts synthetic phosphate input cost by > 45%.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1307,6 +1317,19 @@ class MarketAgent(BaseFarmAgent):
             "yield_bonus_vnd": round(yield_bonus_vnd, 0),
             "total_photonics_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_mycelium_network_roi(
+        self,
+        synthetic_p_reduction_pct: float = 51.0,
+        network_healthy: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates synthetic phosphate fertilizer cost avoided via AMF barter."""
+        p_saved_vnd = max(0.0, synthetic_p_reduction_pct) * 95_000.0 if network_healthy else 0.0
+        return {
+            "synthetic_p_reduction_pct": synthetic_p_reduction_pct,
+            "phosphate_saved_vnd": round(p_saved_vnd, 0),
+            "is_profitable": p_saved_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(
