@@ -1101,6 +1101,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses passive radiative sky cooling: cuts daytime HVAC electricity draw and harvests zero-energy irrigation dew.",
             )
 
+        # Biophoton & PAM PSII Yield Endorsement
+        if any(k in action_type for k in ("biophoton_pam", "chlorophyll_pam")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="photosynthetic_yield_protection",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses biophoton & PAM PSII monitoring: prevents photo-oxidative chlorosis yield loss before visible symptoms.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1408,6 +1418,19 @@ class MarketAgent(BaseFarmAgent):
             "dew_water_vnd": round(dew_water_vnd, 0),
             "total_radiative_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_biophoton_pam_roi(
+        self,
+        fv_fm_ratio: float = 0.811,
+        chloroplast_safe: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates avoided photo-oxidative yield loss via early UPE+PAM intervention."""
+        yield_protected_vnd = round(fv_fm_ratio * 11_500_000.0, 0) if chloroplast_safe else 0.0
+        return {
+            "fv_fm_ratio": fv_fm_ratio,
+            "yield_protected_vnd": yield_protected_vnd,
+            "is_profitable": yield_protected_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

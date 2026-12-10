@@ -1290,6 +1290,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses 8-13 um radiative cooling & dew harvesting: lowers greenhouse heat load and condenses pure irrigation dew.",
             )
 
+        # Biophoton Emission & PAM Chlorophyll Fluorescence check
+        if any(k in action_type for k in ("biophoton_pam", "chlorophyll_pam")):
+            if not context.get("chloroplast_safe", True) or float(context.get("fv_fm_ratio", 0.811)) < 0.75:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="photosynthetic_ros_guard",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.6),
+                    confidence=0.98,
+                    rationale="BIOPHOTON ROS VETO: Elevated UPE flux or Fv/Fm < 0.75 indicates PSII photodamage; deploy shade screen and antioxidant spray.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="photosynthetic_ros_guard",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses biophoton & PAM PSII telemetry: confirms chloroplast homeostasis and optimal Fv/Fm quantum efficiency.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

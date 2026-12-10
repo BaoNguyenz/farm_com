@@ -15,6 +15,7 @@ from backend.api.v1.endpoints.atmospheric_water import (
 from backend.api.v1.endpoints.audit import router as audit_router
 from backend.api.v1.endpoints.biocontrol import router as biocontrol_router
 from backend.api.v1.endpoints.biogas_cogen import router as biogas_cogen_router
+from backend.api.v1.endpoints.biophoton_pam import router as biophoton_pam_router
 from backend.api.v1.endpoints.carbon import router as carbon_router
 from backend.api.v1.endpoints.carbon_mrv import router as carbon_mrv_router
 from backend.api.v1.endpoints.cold_chain import router as cold_chain_router
@@ -149,6 +150,7 @@ api_v1_router.include_router(mycelium_network_router)
 api_v1_router.include_router(electro_desalination_router)
 api_v1_router.include_router(piezo_weather_router)
 api_v1_router.include_router(radiative_cooling_router)
+api_v1_router.include_router(biophoton_pam_router)
 
 __all__ = ["api_v1_router"]
 
