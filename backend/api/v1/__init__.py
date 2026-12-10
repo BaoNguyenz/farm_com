@@ -25,6 +25,9 @@ from backend.api.v1.endpoints.council import router as council_router
 from backend.api.v1.endpoints.cryo_vault import router as cryo_vault_router
 from backend.api.v1.endpoints.drone import router as drone_router
 from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
+from backend.api.v1.endpoints.electro_desalination import (
+    router as electro_desalination_router,
+)
 from backend.api.v1.endpoints.enose_ripening import router as enose_ripening_router
 from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
 from backend.api.v1.endpoints.eudr_passport import router as eudr_passport_router
@@ -139,6 +142,7 @@ api_v1_router.include_router(cryo_vault_router)
 api_v1_router.include_router(microwave_soil_router)
 api_v1_router.include_router(quantum_photonics_router)
 api_v1_router.include_router(mycelium_network_router)
+api_v1_router.include_router(electro_desalination_router)
 
 __all__ = ["api_v1_router"]
 

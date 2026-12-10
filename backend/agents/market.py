@@ -1071,6 +1071,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses mycorrhizal P barter: cuts synthetic phosphate input cost by > 45%.",
             )
 
+        # Electro-Osmotic Desalination Endorsement
+        if any(k in action_type for k in ("electro_desalination", "electro_osmosis")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="saline_land_reclamation_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses electro-osmotic desalination: reclaims saline plots without costly freshwater flood-leaching.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1330,6 +1340,22 @@ class MarketAgent(BaseFarmAgent):
             "synthetic_p_reduction_pct": synthetic_p_reduction_pct,
             "phosphate_saved_vnd": round(p_saved_vnd, 0),
             "is_profitable": p_saved_vnd > 0,
+        }
+
+    def evaluate_electro_desalination_roi(
+        self,
+        freshwater_saved_pct: float = 67.2,
+        desalination_safe: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates freshwater & salinity yield-recovery ROI."""
+        water_saved_vnd = max(0.0, freshwater_saved_pct) * 58_000.0
+        yield_reclaimed_vnd = 4_200_000.0 if desalination_safe else 0.0
+        total_vnd = round(water_saved_vnd + yield_reclaimed_vnd, 0)
+        return {
+            "freshwater_saved_vnd": round(water_saved_vnd, 0),
+            "yield_reclaimed_vnd": round(yield_reclaimed_vnd, 0),
+            "total_desalination_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

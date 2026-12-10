@@ -1230,6 +1230,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses AMF mycelium network: sustains biological P-for-C barter and early hyphal stress signaling.",
             )
 
+        # Electro-Osmotic Soil Desalination & SAR Remediation check
+        if any(k in action_type for k in ("electro_desalination", "electro_osmosis")):
+            if not context.get("desalination_safe", True) or float(context.get("voltage_gradient_v_cm", 1.4)) > 2.2:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="salinity_remediation",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.3),
+                    confidence=0.97,
+                    rationale="ELECTRO-OSMOSIS VETO: Voltage gradient > 2.2 V/cm risks soil electrolysis pH extremes or residual salinity.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="salinity_remediation",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses electro-osmotic desalination: lowers root-zone EC <= 2.2 dS/m while saving > 60% leaching freshwater.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
