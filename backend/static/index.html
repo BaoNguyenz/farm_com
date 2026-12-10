@@ -1846,6 +1846,38 @@
                 </div>
             </div>
 
+            <!-- Electro-Osmotic Soil Desalination & SAR Remediation HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-water text-indigo-400"></i> Khử Mặn Đất Điện Thẩm Thấu (Electro-Osmosis) & Kiểm Soát SAR
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-bold" id="eo-status-badge">ELECTRO DESALINATION SAFE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Độ Mặn EC Sau Khử Điện Thẩm Thấu:</span>
+                        <span class="text-base font-bold text-indigo-300 font-mono" id="eo-ec-val">1.66 dS/m</span>
+                        <span class="text-[9px] text-slate-500 block">Giảm từ 4.8 dS/m @ 1.4 V/cm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chỉ Số Hấp Phụ Natri (SAR):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="eo-sar-val">4.24</span>
+                        <span class="text-[9px] text-slate-500 block">Đất kết tụ thoáng khí tốt</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Nước Ngọt Thau Rửa:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="eo-water-val">67.2%</span>
+                        <span class="text-[9px] text-slate-500 block">Không cần ngập xả tràn</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Cải Tạo Đất Nhiễm Mặn:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="eo-roi-val">+8.1 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Phục hồi năng suất vùng rễ</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3104,6 +3136,22 @@
                     }
                     if (mc.economics) {
                         document.getElementById('myc-roi-val').innerText = `+${(mc.economics.phosphate_saved_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Electro-Osmotic Desalination Telemetry
+                const eoRes = await fetch('/api/v1/electro-desalination/telemetry');
+                if (eoRes.ok) {
+                    const eo = await eoRes.json();
+                    if (eo.electro_osmosis) {
+                        document.getElementById('eo-ec-val').innerText = `${eo.electro_osmosis.post_treatment_ec_ds_m} dS/m`;
+                        document.getElementById('eo-water-val').innerText = `${eo.electro_osmosis.freshwater_saved_pct}%`;
+                    }
+                    if (eo.sodium_sar) {
+                        document.getElementById('eo-sar-val').innerText = eo.sodium_sar.sar_index.toFixed(2);
+                    }
+                    if (eo.economics) {
+                        document.getElementById('eo-roi-val').innerText = `+${(eo.economics.total_desalination_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

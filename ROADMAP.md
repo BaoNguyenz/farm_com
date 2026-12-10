@@ -895,3 +895,13 @@ flowchart LR
   - Tối ưu ngưỡng lân đất $\le 45\text{ ppm}$ để duy trì cộng sinh nấm rễ, cắt giảm $> 45\%$ phân lân vô cơ.
 - [x] **Task 58.3: Tác Tử, API RESTful & HUD Mạng Sợi Nấm (`backend/agents/`, `backend/api/v1/endpoints/mycelium_network.py`, `backend/static/index.html`)**
   - 785/785 Unit & Integration tests vượt qua thành công 100% (`tests/test_mycelium_electrophysiology.py`, `tests/test_phosphorus_mycorrhizal_barter.py`, `tests/test_mycelium_network_api.py`).
+
+---
+
+## 📌 Phase 59: Khử Mặn Đất Điện Thẩm Thấu & Kiểm Soát SAR (Electro-Osmotic Soil Desalination)
+- [x] **Task 59.1: Di Chuyển Ion Muối Na+/Cl- Bằng Điện Trường DC (`backend/core/electro_osmosis_desalination.py`)**
+  - Giảm độ mặn EC vùng rễ xuống $\le 2.2\text{ dS/m}$ và tiết kiệm $> 60\%$ nước ngọt thau rửa.
+- [x] **Task 59.2: Kiểm Soát Tỷ Lệ Hấp Phụ Natri (SAR) & Bón Thạch Cao (`backend/core/sodium_sar_remediation.py`)**
+  - Duy trì cấu trúc đất kết tụ thoáng khí và phục hồi tốc độ thấm nước.
+- [x] **Task 59.3: Tác Tử, API RESTful & HUD Khử Mặn Điện Thẩm Thấu (`backend/agents/`, `backend/api/v1/endpoints/electro_desalination.py`, `backend/static/index.html`)**
+  - 793/793 Unit & Integration tests vượt qua thành công 100% (`tests/test_electro_osmosis_desalination.py`, `tests/test_sodium_sar_remediation.py`, `tests/test_electro_desalination_api.py`).
