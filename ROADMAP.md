@@ -925,3 +925,13 @@ flowchart LR
   - Thu nước sương tinh khiết ban đêm khi bề mặt tấm bức xạ hạ xuống dưới điểm sương.
 - [x] **Task 61.3: Tác Tử, API RESTful & HUD Làm Mát Bức Xạ (`backend/agents/`, `backend/api/v1/endpoints/radiative_cooling.py`, `backend/static/index.html`)**
   - 809/809 Unit & Integration tests vượt qua thành công 100% (`tests/test_radiative_sky_cooling.py`, `tests/test_subambient_dew_condenser.py`, `tests/test_radiative_cooling_api.py`).
+
+---
+
+## 📌 Phase 62: Phát Xạ Quang Tử Sinh Học & Huỳnh Quang Diệp Lục PAM (Biophoton UPE & Chlorophyll PAM)
+- [x] **Task 62.1: Đếm Quang Tử Sinh Học Siêu Yếu UPE (`backend/core/biophoton_emission.py`)**
+  - Phát hiện sớm stress oxy hóa màng tế bào qua phát xạ quang tử 450-750 nm.
+- [x] **Task 62.2: Hiệu Suất Lượng Tử PSII (Fv/Fm) & Lá Chắn ROS (`backend/core/chlorophyll_pam_yield.py`, `backend/core/photooxidative_ros_guard.py`)**
+  - Giám sát Fv/Fm, NPQ và tự động đóng rèm che / phun chất chống oxy hóa bảo vệ lục lạp.
+- [x] **Task 62.3: Tác Tử, API RESTful & HUD Quang Tử Sinh Học (`backend/agents/`, `backend/api/v1/endpoints/biophoton_pam.py`, `backend/static/index.html`)**
+  - 819/819 Unit & Integration tests vượt qua thành công 100% (`tests/test_biophoton_emission.py`, `tests/test_chlorophyll_pam_yield.py`, `tests/test_photooxidative_ros_guard.py`, `tests/test_biophoton_pam_api.py`).
