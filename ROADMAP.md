@@ -915,3 +915,13 @@ flowchart LR
   - Đo động năng mưa đá tức thời và kích hoạt lưới bảo vệ mái kính khi đường kính $\ge 12\text{ mm}$.
 - [x] **Task 60.3: Tác Tử, API RESTful & HUD Thời Tiết Áp Điện (`backend/agents/`, `backend/api/v1/endpoints/piezo_weather.py`, `backend/static/index.html`)**
   - 801/801 Unit & Integration tests vượt qua thành công 100% (`tests/test_piezo_rain_harvester.py`, `tests/test_hail_kinetic_shield.py`, `tests/test_piezo_weather_api.py`).
+
+---
+
+## 📌 Phase 61: Làm Mát Bức Xạ Vũ Trụ 8-13 µm & Ngưng Tụ Sương Thụ Động (Radiative Sky Cooling & Dew)
+- [x] **Task 61.1: Làm Mát Bức Xạ Ngày Đêm Cửa Sổ Khí Quyển 8-13 µm (`backend/core/radiative_sky_cooling.py`)**
+  - Phản xạ 96.5% bức xạ mặt trời và phát xạ nhiệt trực tiếp ra không gian sâu đạt nhiệt độ dưới môi trường.
+- [x] **Task 61.2: Ngưng Tụ Sương Tinh Khiết Không Điện Năng (`backend/core/subambient_dew_condenser.py`)**
+  - Thu nước sương tinh khiết ban đêm khi bề mặt tấm bức xạ hạ xuống dưới điểm sương.
+- [x] **Task 61.3: Tác Tử, API RESTful & HUD Làm Mát Bức Xạ (`backend/agents/`, `backend/api/v1/endpoints/radiative_cooling.py`, `backend/static/index.html`)**
+  - 809/809 Unit & Integration tests vượt qua thành công 100% (`tests/test_radiative_sky_cooling.py`, `tests/test_subambient_dew_condenser.py`, `tests/test_radiative_cooling_api.py`).

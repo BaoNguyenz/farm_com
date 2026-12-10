@@ -439,7 +439,7 @@ class AgronomistAgent(BaseFarmAgent):
             )
 
         # Evaporative cooling approval
-        if "fogging" in action_type or "cooling" in action_type:
+        if ("fogging" in action_type or "cooling" in action_type) and "radiative_cooling" not in action_type:
             return DebateVote(
                 agent_id=self.agent_id,
                 topic=domain,
