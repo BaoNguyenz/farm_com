@@ -905,3 +905,13 @@ flowchart LR
   - Duy trì cấu trúc đất kết tụ thoáng khí và phục hồi tốc độ thấm nước.
 - [x] **Task 59.3: Tác Tử, API RESTful & HUD Khử Mặn Điện Thẩm Thấu (`backend/agents/`, `backend/api/v1/endpoints/electro_desalination.py`, `backend/static/index.html`)**
   - 793/793 Unit & Integration tests vượt qua thành công 100% (`tests/test_electro_osmosis_desalination.py`, `tests/test_sodium_sar_remediation.py`, `tests/test_electro_desalination_api.py`).
+
+---
+
+## 📌 Phase 60: Thu Điện Mưa Rào Áp Điện PVDF & Khiên Chắn Mưa Đá (Piezoelectric Rain & Hail Shield)
+- [x] **Task 60.1: Thu Hoạch Động Năng Hạt Mưa Bằng Màng PVDF (`backend/core/piezo_rain_harvester.py`)**
+  - Biến đổi động năng hạt mưa bão thành nguồn điện dự phòng khi bức xạ mặt trời suy giảm.
+- [x] **Task 60.2: Cảm Nhận Va Đập Mưa Đá & Bung Lưới Bảo Vệ (`backend/core/hail_kinetic_shield.py`)**
+  - Đo động năng mưa đá tức thời và kích hoạt lưới bảo vệ mái kính khi đường kính $\ge 12\text{ mm}$.
+- [x] **Task 60.3: Tác Tử, API RESTful & HUD Thời Tiết Áp Điện (`backend/agents/`, `backend/api/v1/endpoints/piezo_weather.py`, `backend/static/index.html`)**
+  - 801/801 Unit & Integration tests vượt qua thành công 100% (`tests/test_piezo_rain_harvester.py`, `tests/test_hail_kinetic_shield.py`, `tests/test_piezo_weather_api.py`).
