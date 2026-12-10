@@ -885,3 +885,13 @@ flowchart LR
   - Tự động giảm công suất đèn LED bổ sung >50% mà vẫn đạt DLI mục tiêu và tránh ức chế quang hợp.
 - [x] **Task 57.3: Tác Tử, API RESTful & HUD Quang Tử Lượng Tử (`backend/agents/`, `backend/api/v1/endpoints/quantum_photonics.py`, `backend/static/index.html`)**
   - 777/777 Unit & Integration tests vượt qua thành công 100% (`tests/test_quantum_dot_film.py`, `tests/test_photonic_par_optimizer.py`, `tests/test_quantum_photonics_api.py`).
+
+---
+
+## 📌 Phase 58: Mạng Sợi Nấm Cộng Sinh & Điện Sinh Học Rễ (Mycelium Electrophysiology & Barter)
+- [x] **Task 58.1: Giải Mã Xung Điện Thế Mạng Sợi Nấm (`backend/core/mycelium_electrophysiology.py`)**
+  - Theo dõi tín hiệu điện sinh học 0.5-5.0 mV cảnh báo sớm stress vùng rễ.
+- [x] **Task 58.2: Trao Đổi Lân-Carbon Cộng Sinh AMF (`backend/core/phosphorus_mycorrhizal_barter.py`)**
+  - Tối ưu ngưỡng lân đất $\le 45\text{ ppm}$ để duy trì cộng sinh nấm rễ, cắt giảm $> 45\%$ phân lân vô cơ.
+- [x] **Task 58.3: Tác Tử, API RESTful & HUD Mạng Sợi Nấm (`backend/agents/`, `backend/api/v1/endpoints/mycelium_network.py`, `backend/static/index.html`)**
+  - 785/785 Unit & Integration tests vượt qua thành công 100% (`tests/test_mycelium_electrophysiology.py`, `tests/test_phosphorus_mycorrhizal_barter.py`, `tests/test_mycelium_network_api.py`).

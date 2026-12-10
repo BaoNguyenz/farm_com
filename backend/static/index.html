@@ -1814,6 +1814,38 @@
                 </div>
             </div>
 
+            <!-- Mycelium Hyphal Electrophysiology & Nutrient Barter HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-diagram-project text-emerald-400"></i> Mạng Sợi Nấm Cộng Sinh & Điện Sinh Học Rễ (Mycelium Mesh)
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold" id="myc-status-badge">MYCELIUM NETWORK HARMONIOUS</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chỉ Số Kết Nối Mạng Sợi Nấm:</span>
+                        <span class="text-base font-bold text-emerald-300 font-mono" id="myc-conn-val">0.84</span>
+                        <span class="text-[9px] text-slate-500 block">Xung điện thế hoạt động 1.6 mV</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lân Sinh Học AMF Cung Cấp:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="myc-p-val">44.1 mg/ngày</span>
+                        <span class="text-[9px] text-slate-500 block">Trao đổi carbon-phosphorus tự nhiên</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Cắt Giảm Phân Lân Hóa Học:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="myc-cut-val">-51.0%</span>
+                        <span class="text-[9px] text-slate-500 block">Duy trì P đất &le; 45 ppm</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Phân Lân Vô Cơ:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="myc-roi-val">+4.8 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Canh tác tái sinh bền vững</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3056,6 +3088,22 @@
                     }
                     if (qp.economics) {
                         document.getElementById('qd-roi-val').innerText = `+${(qp.economics.total_photonics_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Mycelium Network Telemetry
+                const mycRes = await fetch('/api/v1/mycelium-network/telemetry');
+                if (mycRes.ok) {
+                    const mc = await mycRes.json();
+                    if (mc.hyphal_signaling) {
+                        document.getElementById('myc-conn-val').innerText = mc.hyphal_signaling.hyphal_connectivity_idx.toFixed(2);
+                    }
+                    if (mc.mycorrhizal_barter) {
+                        document.getElementById('myc-p-val').innerText = `${mc.mycorrhizal_barter.amf_phosphorus_delivered_mg_day} mg/ngày`;
+                        document.getElementById('myc-cut-val').innerText = `-${mc.mycorrhizal_barter.synthetic_p_reduction_pct}%`;
+                    }
+                    if (mc.economics) {
+                        document.getElementById('myc-roi-val').innerText = `+${(mc.economics.phosphate_saved_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
