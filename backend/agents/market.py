@@ -1121,6 +1121,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses electrostatic fog harp & ionizer: harvests free highland water and cuts airborne fungicide sprays.",
             )
 
+        # Phage Biocontrol & Quorum Quenching Endorsement
+        if any(k in action_type for k in ("phage_biocontrol", "bacteriophage_lytic")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="antibiotic_free_export_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses bacteriophage & quorum-quenching biocontrol: prevents bacterial wilt loss with zero antibiotic residues.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1456,6 +1466,22 @@ class MarketAgent(BaseFarmAgent):
             "fog_water_value_vnd": round(fog_water_vnd, 0),
             "fungicide_saved_vnd": round(fungicide_saved_vnd, 0),
             "total_fog_ionizer_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_phage_biocontrol_roi(
+        self,
+        wilt_bacteria_reduction_pct: float = 98.5,
+        biofilm_disruption_pct: float = 91.2,
+    ) -> dict[str, Any]:
+        """Calculates avoided bacterial wilt crop loss and antibiotic savings."""
+        wilt_saved_vnd = max(0.0, wilt_bacteria_reduction_pct) * 85_000.0
+        biofilm_bonus_vnd = max(0.0, biofilm_disruption_pct) * 35_000.0
+        total_vnd = round(wilt_saved_vnd + biofilm_bonus_vnd, 0)
+        return {
+            "wilt_loss_avoided_vnd": round(wilt_saved_vnd, 0),
+            "biofilm_bonus_vnd": round(biofilm_bonus_vnd, 0),
+            "total_phage_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

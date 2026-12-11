@@ -1330,6 +1330,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses electrostatic fog mesh & corona ionizer: harvests pure fog water and precipitates Botrytis spores safely.",
             )
 
+        # Bacteriophage & Quorum-Sensing Biocontrol check
+        if any(k in action_type for k in ("phage_biocontrol", "bacteriophage_lytic")):
+            if not context.get("cocktail_effective", True) or float(context.get("moi_ratio", 30.0)) < 10.0:
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="antibiotic_free_biocontrol",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.3),
+                    confidence=0.97,
+                    rationale="PHAGE MOI VETO: Phage-to-pathogen MOI < 10 risks bacterial wilt escape and resistance; boost cocktail titer.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="antibiotic_free_biocontrol",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses lytic bacteriophage & AHL lactonase: clears Ralstonia wilt while sparing 99.4% beneficial flora.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
