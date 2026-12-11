@@ -496,7 +496,7 @@ class AgronomistAgent(BaseFarmAgent):
             )
 
         # Macro-biologic biological control endorsement
-        if any(k in action_type for k in ("biocontrol", "macro_biologic", "predator_release")):
+        if any(k in action_type for k in ("biocontrol", "macro_biologic", "predator_release")) and "phage_biocontrol" not in action_type:
             return DebateVote(
                 agent_id=self.agent_id,
                 topic=domain,

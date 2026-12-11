@@ -945,3 +945,13 @@ flowchart LR
   - Kết tủa $> 70\%$ bào tử nấm trong nhà màng với mức ozone phụ $\le 45\text{ ppb}$.
 - [x] **Task 63.3: Tác Tử, API RESTful & HUD Sương Mù Tĩnh Điện (`backend/agents/`, `backend/api/v1/endpoints/electrostatic_fog.py`, `backend/static/index.html`)**
   - 827/827 Unit & Integration tests vượt qua thành công 100% (`tests/test_electrostatic_fog_mesh.py`, `tests/test_corona_pm_ionizer.py`, `tests/test_electrostatic_fog_api.py`).
+
+---
+
+## 📌 Phase 64: Kiểm Soát Héo Xanh Bằng Thể Thực Khuẩn & Ngắt Tín Hiệu Quorum (Bacteriophage & Quorum-Quenching)
+- [x] **Task 64.1: Ly Giải Đặc Hiệu Vi Khuẩn Ralstonia Bằng Thể Thực Khuẩn (`backend/core/bacteriophage_lytic.py`)**
+  - Tối ưu tỷ lệ MOI $\ge 10$ tiêu diệt $> 95\%$ vi khuẩn héo xanh mà vẫn bảo toàn $99.4\%$ vi sinh vật có lợi.
+- [x] **Task 64.2: Phá Vỡ Màng Sinh Học Biofilm Bằng Enzyme AHL Lactonase (`backend/core/quorum_sensing_blocker.py`)**
+  - Cắt tín hiệu AHL làm tê liệt gen độc lực vi khuẩn không cần dùng kháng sinh.
+- [x] **Task 64.3: Tác Tử, API RESTful & HUD Thể Thực Khuẩn (`backend/agents/`, `backend/api/v1/endpoints/phage_biocontrol.py`, `backend/static/index.html`)**
+  - 835/835 Unit & Integration tests vượt qua thành công 100% (`tests/test_bacteriophage_lytic.py`, `tests/test_quorum_sensing_blocker.py`, `tests/test_phage_biocontrol_api.py`).
