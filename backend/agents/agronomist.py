@@ -1370,6 +1370,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses struvite & ammonium-sulfate loop: recovers slow-release P and N with zero runoff discharge.",
             )
 
+        # PCM Thermal Battery & Nighttime Frost Guard check
+        if any(k in action_type for k in ("pcm_thermal", "frost_guard")):
+            if not context.get("chilling_injury_prevented", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="passive_thermal_battery",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.6),
+                    confidence=0.98,
+                    rationale="PCM FROST VETO: Depleted latent heat reserve leaves night indoor temperature < 14C; engage backup thermal loop.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="passive_thermal_battery",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses 24C PCM thermal battery: shaves daytime heat peaks and prevents nighttime chilling injury passively.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

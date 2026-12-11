@@ -1141,6 +1141,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses struvite & NH3 stripping: converts digestate waste into high-margin slow-release NPK fertilizer.",
             )
 
+        # PCM Thermal Battery & Diurnal Shift Endorsement
+        if any(k in action_type for k in ("pcm_thermal", "frost_guard")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="diurnal_hvac_savings_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses PCM thermal battery: cuts daytime cooling and nighttime heating electricity bills without fossil fuel.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1508,6 +1518,22 @@ class MarketAgent(BaseFarmAgent):
             "monthly_p_saved_vnd": round(monthly_p_vnd, 0),
             "monthly_n_saved_vnd": round(monthly_n_vnd, 0),
             "total_struvite_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_pcm_thermal_roi(
+        self,
+        grid_electricity_saved_kwh: float = 27.3,
+        chilling_injury_prevented: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates monthly HVAC kWh savings and avoided chilling yield loss."""
+        monthly_kwh_vnd = max(0.0, grid_electricity_saved_kwh) * 30.0 * 3_200.0
+        frost_avoided_vnd = 5_500_000.0 if chilling_injury_prevented else 0.0
+        total_vnd = round(monthly_kwh_vnd + frost_avoided_vnd, 0)
+        return {
+            "monthly_hvac_saved_vnd": round(monthly_kwh_vnd, 0),
+            "frost_avoided_vnd": round(frost_avoided_vnd, 0),
+            "total_pcm_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

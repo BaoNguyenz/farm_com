@@ -54,6 +54,7 @@ from backend.api.v1.endpoints.mycelium_network import (
 )
 from backend.api.v1.endpoints.nanobubble_oxy import router as nanobubble_oxy_router
 from backend.api.v1.endpoints.ozone_sanitation import router as ozone_sanitation_router
+from backend.api.v1.endpoints.pcm_thermal import router as pcm_thermal_router
 from backend.api.v1.endpoints.pest_traps import router as pest_traps_router
 from backend.api.v1.endpoints.phage_biocontrol import router as phage_biocontrol_router
 from backend.api.v1.endpoints.piezo_weather import router as piezo_weather_router
@@ -161,6 +162,7 @@ api_v1_router.include_router(biophoton_pam_router)
 api_v1_router.include_router(electrostatic_fog_router)
 api_v1_router.include_router(phage_biocontrol_router)
 api_v1_router.include_router(struvite_recovery_router)
+api_v1_router.include_router(pcm_thermal_router)
 
 __all__ = ["api_v1_router"]
 
