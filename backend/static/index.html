@@ -2038,6 +2038,38 @@
                 </div>
             </div>
 
+            <!-- Struvite Phosphorus Recovery & Ammonia Stripping HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-recycle text-teal-400"></i> Thu Hồi Lân Struvite & Tách Amoniac Tuần Hoàn NPK
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20 font-bold" id="strv-status-badge">STRUVITE NPK LOOP ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Kết Tinh Phân Lân Struvite:</span>
+                        <span class="text-base font-bold text-teal-300 font-mono" id="strv-kg-val">11.0 kg/ngày</span>
+                        <span class="text-[9px] text-slate-500 block">Thu hồi 84.5% phốt pho dịch thải</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Thu Hồi Amoni Sunfat (NH4)2SO4:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="strv-nh3-val">84.0 kg/ngày</span>
+                        <span class="text-[9px] text-slate-500 block">Màng sợi rỗng PTFE @ 42&deg;C</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giảm Phú Dưỡng Nguồn Nước:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="strv-off-val">90.7%</span>
+                        <span class="text-[9px] text-slate-500 block">Tuần hoàn khép kín không xả thải</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Phân Bón NPK/Tháng:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="strv-roi-val">+15.2 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Thay thế phân hóa học nhập khẩu</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3393,6 +3425,24 @@
                     }
                     if (ph.economics) {
                         document.getElementById('phage-roi-val').innerText = `+${(ph.economics.total_phage_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Struvite Recovery Telemetry
+                const strvRes = await fetch('/api/v1/struvite-recovery/telemetry');
+                if (strvRes.ok) {
+                    const st = await strvRes.json();
+                    if (st.struvite_crystallizer) {
+                        document.getElementById('strv-kg-val').innerText = `${st.struvite_crystallizer.struvite_harvest_kg_day} kg/ngày`;
+                    }
+                    if (st.ammonia_stripping) {
+                        document.getElementById('strv-nh3-val').innerText = `${st.ammonia_stripping.ammonium_sulfate_kg_day} kg/ngày`;
+                    }
+                    if (st.circular_npk) {
+                        document.getElementById('strv-off-val').innerText = `${st.circular_npk.eutrophication_offset_pct}%`;
+                    }
+                    if (st.economics) {
+                        document.getElementById('strv-roi-val').innerText = `+${(st.economics.total_struvite_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

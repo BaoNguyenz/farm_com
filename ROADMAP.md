@@ -955,3 +955,13 @@ flowchart LR
   - Cắt tín hiệu AHL làm tê liệt gen độc lực vi khuẩn không cần dùng kháng sinh.
 - [x] **Task 64.3: Tác Tử, API RESTful & HUD Thể Thực Khuẩn (`backend/agents/`, `backend/api/v1/endpoints/phage_biocontrol.py`, `backend/static/index.html`)**
   - 835/835 Unit & Integration tests vượt qua thành công 100% (`tests/test_bacteriophage_lytic.py`, `tests/test_quorum_sensing_blocker.py`, `tests/test_phage_biocontrol_api.py`).
+
+---
+
+## 📌 Phase 65: Thu Hồi Lân Struvite & Tách Amoniac Tuần Hoàn NPK (Struvite & Ammonia Loop)
+- [x] **Task 65.1: Kết Tinh Phân Lân Chậm Tan Struvite (`backend/core/struvite_crystallizer.py`)**
+  - Kết tủa $\text{MgNH}_4\text{PO}_4\cdot 6\text{H}_2\text{O}$ ở pH 8.6 và tỷ lệ Mg:P 1.3 thu hồi $> 80\%$ phốt pho từ dịch thải biogas.
+- [x] **Task 65.2: Tách Khí Amoniac Bằng Màng Sợi Rỗng & Cân Bằng NPK (`backend/core/ammonia_stripping_loop.py`, `backend/core/circular_npk_ledger.py`)**
+  - Thu hồi phân đạm $(\text{NH}_4)_2\text{SO}_4$ và giảm $> 80\%$ nguy cơ phú dưỡng nguồn nước.
+- [x] **Task 65.3: Tác Tử, API RESTful & HUD Tuần Hoàn NPK (`backend/agents/`, `backend/api/v1/endpoints/struvite_recovery.py`, `backend/static/index.html`)**
+  - 845/845 Unit & Integration tests vượt qua thành công 100% (`tests/test_struvite_crystallizer.py`, `tests/test_ammonia_stripping_loop.py`, `tests/test_circular_npk_ledger.py`, `tests/test_struvite_recovery_api.py`).
