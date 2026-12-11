@@ -935,3 +935,13 @@ flowchart LR
   - Giám sát Fv/Fm, NPQ và tự động đóng rèm che / phun chất chống oxy hóa bảo vệ lục lạp.
 - [x] **Task 62.3: Tác Tử, API RESTful & HUD Quang Tử Sinh Học (`backend/agents/`, `backend/api/v1/endpoints/biophoton_pam.py`, `backend/static/index.html`)**
   - 819/819 Unit & Integration tests vượt qua thành công 100% (`tests/test_biophoton_emission.py`, `tests/test_chlorophyll_pam_yield.py`, `tests/test_photooxidative_ros_guard.py`, `tests/test_biophoton_pam_api.py`).
+
+---
+
+## 📌 Phase 63: Lưới Thu Sương Mù Tĩnh Điện 20 kV & Lọc Bào Tử Corona (Electrostatic Fog & Ionizer)
+- [x] **Task 63.1: Thu Sương Mù Tĩnh Điện Coulomb (`backend/core/electrostatic_fog_mesh.py`)**
+  - Tích điện giọt sương 20 kV tăng hiệu suất thu nước cao nguyên lên $> 70\%$.
+- [x] **Task 63.2: Lọc Bào Tử Nấm Không Khí Corona (`backend/core/corona_pm_ionizer.py`)**
+  - Kết tủa $> 70\%$ bào tử nấm trong nhà màng với mức ozone phụ $\le 45\text{ ppb}$.
+- [x] **Task 63.3: Tác Tử, API RESTful & HUD Sương Mù Tĩnh Điện (`backend/agents/`, `backend/api/v1/endpoints/electrostatic_fog.py`, `backend/static/index.html`)**
+  - 827/827 Unit & Integration tests vượt qua thành công 100% (`tests/test_electrostatic_fog_mesh.py`, `tests/test_corona_pm_ionizer.py`, `tests/test_electrostatic_fog_api.py`).
