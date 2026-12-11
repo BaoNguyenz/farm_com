@@ -965,3 +965,13 @@ flowchart LR
   - Thu hồi phân đạm $(\text{NH}_4)_2\text{SO}_4$ và giảm $> 80\%$ nguy cơ phú dưỡng nguồn nước.
 - [x] **Task 65.3: Tác Tử, API RESTful & HUD Tuần Hoàn NPK (`backend/agents/`, `backend/api/v1/endpoints/struvite_recovery.py`, `backend/static/index.html`)**
   - 845/845 Unit & Integration tests vượt qua thành công 100% (`tests/test_struvite_crystallizer.py`, `tests/test_ammonia_stripping_loop.py`, `tests/test_circular_npk_ledger.py`, `tests/test_struvite_recovery_api.py`).
+
+---
+
+## 📌 Phase 66: Pin Nhiệt Chuyển Pha PCM 24°C & Chống Sương Giá Đêm (PCM Thermal Battery)
+- [x] **Task 66.1: Tích Trữ Nhiệt Ẩn Chuyển Pha PCM 24°C (`backend/core/pcm_thermal_battery.py`)**
+  - Hấp thụ nhiệt dư ban ngày ($195\text{ kJ/kg}$) để cắt đỉnh nóng nhà màng không cần chạy điều hòa.
+- [x] **Task 66.2: Bảo Vệ Sương Giá Đêm & Dịch Chuyển Tải Nhiệt Ngày-Đêm (`backend/core/nighttime_frost_guard.py`, `backend/core/diurnal_heat_shifter.py`)**
+  - Giải phóng nhiệt ẩn giữ nhiệt độ đêm $\ge 14^\circ\text{C}$ trong $12\text{ giờ}$ và tiết kiệm $> 20\text{ kWh/ngày}$ điện lưới.
+- [x] **Task 66.3: Tác Tử, API RESTful & HUD Pin Nhiệt PCM (`backend/agents/`, `backend/api/v1/endpoints/pcm_thermal.py`, `backend/static/index.html`)**
+  - 855/855 Unit & Integration tests vượt qua thành công 100% (`tests/test_pcm_thermal_battery.py`, `tests/test_nighttime_frost_guard.py`, `tests/test_diurnal_heat_shifter.py`, `tests/test_pcm_thermal_api.py`).
