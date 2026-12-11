@@ -1111,6 +1111,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses biophoton & PAM PSII monitoring: prevents photo-oxidative chlorosis yield loss before visible symptoms.",
             )
 
+        # Electrostatic Fog & Corona Ionizer Endorsement
+        if any(k in action_type for k in ("electrostatic_fog", "corona_ionizer")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="zero_pump_fog_water_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses electrostatic fog harp & ionizer: harvests free highland water and cuts airborne fungicide sprays.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1431,6 +1441,22 @@ class MarketAgent(BaseFarmAgent):
             "fv_fm_ratio": fv_fm_ratio,
             "yield_protected_vnd": yield_protected_vnd,
             "is_profitable": yield_protected_vnd > 0,
+        }
+
+    def evaluate_electrostatic_fog_roi(
+        self,
+        harvested_water_l_m2_day: float = 90.8,
+        spore_clearance_pct: float = 70.4,
+    ) -> dict[str, Any]:
+        """Calculates free fog water value and airborne fungicide savings."""
+        fog_water_vnd = max(0.0, harvested_water_l_m2_day) * 45_000.0
+        fungicide_saved_vnd = max(0.0, spore_clearance_pct) * 52_000.0
+        total_vnd = round(fog_water_vnd + fungicide_saved_vnd, 0)
+        return {
+            "fog_water_value_vnd": round(fog_water_vnd, 0),
+            "fungicide_saved_vnd": round(fungicide_saved_vnd, 0),
+            "total_fog_ionizer_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
         }
 
     def evaluate_acoustic_sensing_roi(

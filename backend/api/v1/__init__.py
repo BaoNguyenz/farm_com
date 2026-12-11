@@ -29,6 +29,9 @@ from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
 from backend.api.v1.endpoints.electro_desalination import (
     router as electro_desalination_router,
 )
+from backend.api.v1.endpoints.electrostatic_fog import (
+    router as electrostatic_fog_router,
+)
 from backend.api.v1.endpoints.enose_ripening import router as enose_ripening_router
 from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
 from backend.api.v1.endpoints.eudr_passport import router as eudr_passport_router
@@ -151,6 +154,7 @@ api_v1_router.include_router(electro_desalination_router)
 api_v1_router.include_router(piezo_weather_router)
 api_v1_router.include_router(radiative_cooling_router)
 api_v1_router.include_router(biophoton_pam_router)
+api_v1_router.include_router(electrostatic_fog_router)
 
 __all__ = ["api_v1_router"]
 
