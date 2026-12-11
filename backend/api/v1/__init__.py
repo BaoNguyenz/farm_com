@@ -77,6 +77,9 @@ from backend.api.v1.endpoints.simulation import router as simulation_router
 from backend.api.v1.endpoints.smart_glazing import router as smart_glazing_router
 from backend.api.v1.endpoints.soil_microbiome import router as soil_microbiome_router
 from backend.api.v1.endpoints.solar_dryer import router as solar_dryer_router
+from backend.api.v1.endpoints.struvite_recovery import (
+    router as struvite_recovery_router,
+)
 from backend.api.v1.endpoints.subsurface_fertigation import (
     router as subsurface_fertigation_router,
 )
@@ -157,6 +160,7 @@ api_v1_router.include_router(radiative_cooling_router)
 api_v1_router.include_router(biophoton_pam_router)
 api_v1_router.include_router(electrostatic_fog_router)
 api_v1_router.include_router(phage_biocontrol_router)
+api_v1_router.include_router(struvite_recovery_router)
 
 __all__ = ["api_v1_router"]
 

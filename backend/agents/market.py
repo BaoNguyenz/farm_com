@@ -1131,6 +1131,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses bacteriophage & quorum-quenching biocontrol: prevents bacterial wilt loss with zero antibiotic residues.",
             )
 
+        # Struvite & Ammonia Stripping Endorsement
+        if any(k in action_type for k in ("struvite_recovery", "circular_npk")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="circular_fertilizer_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses struvite & NH3 stripping: converts digestate waste into high-margin slow-release NPK fertilizer.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1482,6 +1492,22 @@ class MarketAgent(BaseFarmAgent):
             "wilt_loss_avoided_vnd": round(wilt_saved_vnd, 0),
             "biofilm_bonus_vnd": round(biofilm_bonus_vnd, 0),
             "total_phage_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_struvite_recovery_roi(
+        self,
+        mineral_p_replaced_kg_day: float = 1.38,
+        mineral_n_replaced_kg_day: float = 18.4,
+    ) -> dict[str, Any]:
+        """Calculates monthly synthetic NPK fertilizer savings from struvite & NH3."""
+        monthly_p_vnd = max(0.0, mineral_p_replaced_kg_day) * 30.0 * 48_000.0
+        monthly_n_vnd = max(0.0, mineral_n_replaced_kg_day) * 30.0 * 24_000.0
+        total_vnd = round(monthly_p_vnd + monthly_n_vnd, 0)
+        return {
+            "monthly_p_saved_vnd": round(monthly_p_vnd, 0),
+            "monthly_n_saved_vnd": round(monthly_n_vnd, 0),
+            "total_struvite_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

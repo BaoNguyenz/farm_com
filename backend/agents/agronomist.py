@@ -1350,6 +1350,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses lytic bacteriophage & AHL lactonase: clears Ralstonia wilt while sparing 99.4% beneficial flora.",
             )
 
+        # Struvite Phosphorus & Ammonia Stripping Nutrient Loop check
+        if any(k in action_type for k in ("struvite_recovery", "circular_npk")):
+            if not context.get("crystallizer_optimal", True) or not context.get("zero_discharge_compliant", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="circular_nutrient_recovery",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.1),
+                    confidence=0.95,
+                    rationale="STRUVITE RECOVERY VETO: Suboptimal pH/Mg:P or incomplete N+P capture risks watershed eutrophication.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="circular_nutrient_recovery",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses struvite & ammonium-sulfate loop: recovers slow-release P and N with zero runoff discharge.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
