@@ -43,6 +43,7 @@ from backend.api.v1.endpoints.greenhouse import router as greenhouse_router
 from backend.api.v1.endpoints.harvest_robot import router as harvest_robot_router
 from backend.api.v1.endpoints.hydrocooling_vrp import router as hydrocooling_vrp_router
 from backend.api.v1.endpoints.hyperspectral import router as hyperspectral_router
+from backend.api.v1.endpoints.inpipe_hydro import router as inpipe_hydro_router
 from backend.api.v1.endpoints.iot import router as iot_router
 from backend.api.v1.endpoints.laser_terahertz import router as laser_terahertz_router
 from backend.api.v1.endpoints.mhd_irrigation import router as mhd_irrigation_router
@@ -163,6 +164,7 @@ api_v1_router.include_router(electrostatic_fog_router)
 api_v1_router.include_router(phage_biocontrol_router)
 api_v1_router.include_router(struvite_recovery_router)
 api_v1_router.include_router(pcm_thermal_router)
+api_v1_router.include_router(inpipe_hydro_router)
 
 __all__ = ["api_v1_router"]
 

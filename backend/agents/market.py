@@ -1151,6 +1151,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses PCM thermal battery: cuts daytime cooling and nighttime heating electricity bills without fossil fuel.",
             )
 
+        # In-Pipe Micro-Hydro Endorsement
+        if any(k in action_type for k in ("inpipe_hydro", "micro_hydro")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="gravity_hydro_electricity_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses in-pipe micro-hydro turbine: monetizes excess highland elevation head as zero-emission electricity.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1534,6 +1544,22 @@ class MarketAgent(BaseFarmAgent):
             "monthly_hvac_saved_vnd": round(monthly_kwh_vnd, 0),
             "frost_avoided_vnd": round(frost_avoided_vnd, 0),
             "total_pcm_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_inpipe_hydro_roi(
+        self,
+        daily_energy_kwh: float = 18.0,
+        pipe_burst_safe: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates monthly electricity revenue from in-pipe micro-hydro."""
+        monthly_kwh_vnd = max(0.0, daily_energy_kwh) * 30.0 * 3_200.0
+        pipe_protected_vnd = 2_500_000.0 if pipe_burst_safe else 0.0
+        total_vnd = round(monthly_kwh_vnd + pipe_protected_vnd, 0)
+        return {
+            "monthly_hydro_revenue_vnd": round(monthly_kwh_vnd, 0),
+            "pipe_protected_vnd": round(pipe_protected_vnd, 0),
+            "total_inpipe_hydro_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

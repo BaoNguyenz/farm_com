@@ -1390,6 +1390,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses 24C PCM thermal battery: shaves daytime heat peaks and prevents nighttime chilling injury passively.",
             )
 
+        # In-Pipe Micro-Hydro & Water-Hammer Surge Guard check
+        if any(k in action_type for k in ("inpipe_hydro", "micro_hydro")):
+            if not context.get("downstream_pressure_ok", True) or not context.get("pipe_burst_safe", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="hydraulic_energy_recovery",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.4),
+                    confidence=0.98,
+                    rationale="IN-PIPE HYDRO VETO: Low downstream drip head (< 12m) or water-hammer surge > 10 bar risks emitter starvation or pipe burst.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="hydraulic_energy_recovery",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses in-pipe micro-hydro & soft-close surge guard: harvests gravity head cleanly while protecting drip uniformity.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
