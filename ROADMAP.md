@@ -985,3 +985,13 @@ flowchart LR
   - Điều khiển đóng van mềm $\ge 4.5\text{ s}$ giữ áp suất đỉnh đường ống HDPE $\le 10\text{ bar}$.
 - [x] **Task 67.3: Tác Tử, API RESTful & HUD Thủy Điện Trong Ống (`backend/agents/`, `backend/api/v1/endpoints/inpipe_hydro.py`, `backend/static/index.html`)**
   - 863/863 Unit & Integration tests vượt qua thành công 100% (`tests/test_inpipe_micro_hydro.py`, `tests/test_surge_water_hammer_guard.py`, `tests/test_inpipe_hydro_api.py`).
+
+---
+
+## 📌 Phase 68: Lên Men Tối Sinh Hydro Xanh & VFA (Dark-Fermentation Bio-Hydrogen & VFA)
+- [x] **Task 68.1: Lên Men Nhiệt Ưa Nóng 55°C Sinh Hydro Từ Bã Quả (`backend/core/dark_fermentation_h2.py`)**
+  - Chuyển hóa $120\text{ kg/ngày}$ phế phẩm nông sản thành $7.56\text{ Nm}^3/\text{ngày}$ khí sinh học giàu $\text{H}_2$.
+- [x] **Task 68.2: Đệm pH 5.5 & Tỷ Lệ Butyrate/Acetate Chống Methanogen (`backend/core/vfa_acidogenesis_guard.py`)**
+  - Ức chế vi khuẩn sinh mê-tan tiêu thụ $\text{H}_2$ để tối ưu hóa hiệu suất khí Hydro sạch.
+- [x] **Task 68.3: Tác Tử, API RESTful & HUD Lên Men Bio-H2 (`backend/agents/`, `backend/api/v1/endpoints/bio_hydrogen_ferm.py`, `backend/static/index.html`)**
+  - 871/871 Unit & Integration tests vượt qua thành công 100% (`tests/test_dark_fermentation_h2.py`, `tests/test_vfa_acidogenesis_guard.py`, `tests/test_bio_hydrogen_ferm_api.py`).
