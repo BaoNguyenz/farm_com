@@ -1191,6 +1191,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses capillary wick irrigation: eliminates electric pump kWh and maximizes water-use efficiency.",
             )
 
+        # PHA Bio-Mulch & Microplastic-Free Audit Endorsement
+        if any(k in action_type for k in ("biomulch_audit", "pha_biomulch")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="plastic_free_esg_premium",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses PHA bio-mulch: eliminates LDPE retrieval/disposal cost and unlocks EU plastic-free ESG certification.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1639,6 +1649,22 @@ class MarketAgent(BaseFarmAgent):
             "pump_kwh_saved_vnd": pump_kwh_saved_vnd,
             "water_saved_vnd": round(water_saved_vnd, 0),
             "total_capillary_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_biomulch_audit_roi(
+        self,
+        ldpe_plastic_avoided_kg_yr: float = 1980.0,
+        microplastic_free_certified: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates avoided LDPE plastic disposal cost and organic ESG premium."""
+        disposal_saved_vnd = max(0.0, ldpe_plastic_avoided_kg_yr) * 4_200.0
+        esg_premium_vnd = 4_800_000.0 if microplastic_free_certified else 0.0
+        total_vnd = round(disposal_saved_vnd + esg_premium_vnd, 0)
+        return {
+            "ldpe_disposal_saved_vnd": round(disposal_saved_vnd, 0),
+            "esg_premium_vnd": round(esg_premium_vnd, 0),
+            "total_biomulch_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

@@ -1470,6 +1470,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses zero-pump capillary wick irrigation: maintains -18.5 kPa matric tension with 97% water-use efficiency.",
             )
 
+        # PHA Bio-Mulch & Microplastic-Free Soil Audit check
+        if any(k in action_type for k in ("biomulch_audit", "pha_biomulch")):
+            if not context.get("microplastic_free_certified", True) or not context.get("en17033_compliant", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="soil_microplastic_free",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.5),
+                    confidence=0.98,
+                    rationale="MICROPLASTIC AUDIT VETO: Soil microplastic contamination or non-EN17033 mulch violates regenerative soil health.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="soil_microplastic_free",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses PHA bio-mulch & EN 17033 mineralization: suppresses > 90% weeds with zero LDPE microplastics.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

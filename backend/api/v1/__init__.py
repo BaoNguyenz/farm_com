@@ -18,6 +18,7 @@ from backend.api.v1.endpoints.bio_hydrogen_ferm import (
 )
 from backend.api.v1.endpoints.biocontrol import router as biocontrol_router
 from backend.api.v1.endpoints.biogas_cogen import router as biogas_cogen_router
+from backend.api.v1.endpoints.biomulch_audit import router as biomulch_audit_router
 from backend.api.v1.endpoints.biophoton_pam import router as biophoton_pam_router
 from backend.api.v1.endpoints.canopy_dendrometer import (
     router as canopy_dendrometer_router,
@@ -177,6 +178,7 @@ api_v1_router.include_router(inpipe_hydro_router)
 api_v1_router.include_router(bio_hydrogen_ferm_router)
 api_v1_router.include_router(canopy_dendrometer_router)
 api_v1_router.include_router(capillary_irrigation_router)
+api_v1_router.include_router(biomulch_audit_router)
 
 __all__ = ["api_v1_router"]
 
