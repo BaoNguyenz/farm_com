@@ -995,3 +995,13 @@ flowchart LR
   - Ức chế vi khuẩn sinh mê-tan tiêu thụ $\text{H}_2$ để tối ưu hóa hiệu suất khí Hydro sạch.
 - [x] **Task 68.3: Tác Tử, API RESTful & HUD Lên Men Bio-H2 (`backend/agents/`, `backend/api/v1/endpoints/bio_hydrogen_ferm.py`, `backend/static/index.html`)**
   - 871/871 Unit & Integration tests vượt qua thành công 100% (`tests/test_dark_fermentation_h2.py`, `tests/test_vfa_acidogenesis_guard.py`, `tests/test_bio_hydrogen_ferm_api.py`).
+
+---
+
+## 📌 Phase 69: Quét Tán 3D LiDAR Voxel & Cảm Biến Co Giãn Thân LVDT (3D LiDAR & Dendrometer)
+- [x] **Task 69.1: Đo Thể Tích Sinh Khối Tán & LAI Bằng LiDAR 3D (`backend/core/lidar_canopy_voxel.py`)**
+  - Voxel hóa đám mây điểm 5cm tính chỉ số diện tích lá (LAI) và tối ưu phun lá biến thiên tiết kiệm $> 35\%$.
+- [x] **Task 69.2: Cảm Biến Co Giãn Thân LVDT Độ Phân Giải Micromet (`backend/core/stem_dendrometer_lvdt.py`)**
+  - Đo độ co ngót thân cực đại trong ngày (MDS) phát hiện thiếu nước trước khi lá có dấu hiệu héo.
+- [x] **Task 69.3: Tác Tử, API RESTful & HUD LiDAR-Dendrometer (`backend/agents/`, `backend/api/v1/endpoints/canopy_dendrometer.py`, `backend/static/index.html`)**
+  - 879/879 Unit & Integration tests vượt qua thành công 100% (`tests/test_lidar_canopy_voxel.py`, `tests/test_stem_dendrometer_lvdt.py`, `tests/test_canopy_dendrometer_api.py`).

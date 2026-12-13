@@ -2166,6 +2166,38 @@
                 </div>
             </div>
 
+            <!-- 3D LiDAR Canopy Voxel & LVDT Stem Dendrometer HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-cubes text-cyan-400"></i> Quét Tán 3D LiDAR Voxel & Cảm Biến Co Giãn Thân LVDT
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold" id="dendro-status-badge">CANOPY DENDROMETER OPTIMAL</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Chỉ Số Diện Tích Lá 3D (LAI):</span>
+                        <span class="text-base font-bold text-cyan-300 font-mono" id="dendro-lai-val">3.26</span>
+                        <span class="text-[9px] text-slate-500 block">Thể tích sinh khối 1,850 m&sup3;/ha</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Co Ngót Thân Cực Đại (MDS):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="dendro-mds-val">85.0 &mu;m</span>
+                        <span class="text-[9px] text-slate-500 block">Tăng trưởng thân +45.0 &mu;m/ngày</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Phun Lá Biến Thiên:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="dendro-spray-val">-36.8%</span>
+                        <span class="text-[9px] text-slate-500 block">Theo mật độ Voxel 5cm thực tế</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lợi Ích Tiết Kiệm Phun & Sinh Trưởng:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="dendro-roi-val">+7.3 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Chống thiếu nước ở mức micromet</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3589,6 +3621,22 @@
                     }
                     if (dh.economics) {
                         document.getElementById('dfh2-roi-val').innerText = `+${(dh.economics.total_bio_h2_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // 3D LiDAR & LVDT Dendrometer Telemetry
+                const dendroRes = await fetch('/api/v1/canopy-dendrometer/telemetry');
+                if (dendroRes.ok) {
+                    const cd = await dendroRes.json();
+                    if (cd.lidar_canopy) {
+                        document.getElementById('dendro-lai-val').innerText = cd.lidar_canopy.leaf_area_index.toFixed(2);
+                        document.getElementById('dendro-spray-val').innerText = `-${cd.lidar_canopy.spray_volume_saved_pct}%`;
+                    }
+                    if (cd.stem_dendrometer) {
+                        document.getElementById('dendro-mds-val').innerText = `${cd.stem_dendrometer.max_daily_shrinkage_um} µm`;
+                    }
+                    if (cd.economics) {
+                        document.getElementById('dendro-roi-val').innerText = `+${(cd.economics.total_dendrometer_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
