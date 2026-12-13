@@ -2230,6 +2230,38 @@
                 </div>
             </div>
 
+            <!-- PHA Bio-Mulch Film & Microplastic-Free Soil Audit HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-leaf text-lime-400"></i> Màng Phủ Sinh Học PHA Phân Hủy Hoàn Toàn & Đất Không Vi Nhựa
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-lime-500/10 text-lime-300 border border-lime-500/20 font-bold" id="bm-status-badge">BIOMULCH MICROPLASTIC FREE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Ức Chế Cỏ Dại Màng Phủ PHA:</span>
+                        <span class="text-base font-bold text-lime-300 font-mono" id="bm-weed-val">94.9%</span>
+                        <span class="text-[9px] text-slate-500 block">Giữ ẩm đất & ấm rễ +2.1&deg;C</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Khoáng Hóa Sinh Học EN 17033:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="bm-min-val">98.5%</span>
+                        <span class="text-[9px] text-slate-500 block">Phân hủy hoàn toàn sau 180 ngày</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nhựa PE/LDPE Cắt Giảm/Năm:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="bm-ldpe-val">1,980 kg</span>
+                        <span class="text-[9px] text-slate-500 block">Vi nhựa đất 1.2 hạt/kg (Đạt chuẩn EU)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Thu Gom Nhựa & ESG:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="bm-roi-val">+13.1 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Chứng nhận đất sạch không vi nhựa</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3685,6 +3717,24 @@
                     }
                     if (wk.economics) {
                         document.getElementById('wick-roi-val').innerText = `+${(wk.economics.total_capillary_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // PHA Bio-Mulch & Microplastic-Free Telemetry
+                const bmRes = await fetch('/api/v1/biomulch-audit/telemetry');
+                if (bmRes.ok) {
+                    const bm = await bmRes.json();
+                    if (bm.pha_biomulch) {
+                        document.getElementById('bm-weed-val').innerText = `${bm.pha_biomulch.weed_suppression_pct}%`;
+                    }
+                    if (bm.biodegradation_rate) {
+                        document.getElementById('bm-min-val').innerText = `${bm.biodegradation_rate.mineralization_pct}%`;
+                    }
+                    if (bm.microplastic_audit) {
+                        document.getElementById('bm-ldpe-val').innerText = `${bm.microplastic_audit.ldpe_plastic_avoided_kg_yr.toLocaleString()} kg`;
+                    }
+                    if (bm.economics) {
+                        document.getElementById('bm-roi-val').innerText = `+${(bm.economics.total_biomulch_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

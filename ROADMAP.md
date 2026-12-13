@@ -1015,3 +1015,13 @@ flowchart LR
   - Giữ sức căng ẩm vùng rễ trong vùng nước dễ tiêu $-10\text{ đến }-35\text{ kPa}$ và cảnh báo xâm thực khí.
 - [x] **Task 70.3: Tác Tử, API RESTful & HUD Tưới Mao Dẫn (`backend/agents/`, `backend/api/v1/endpoints/capillary_irrigation.py`, `backend/static/index.html`)**
   - 887/887 Unit & Integration tests vượt qua thành công 100% (`tests/test_capillary_wick_irrigation.py`, `tests/test_matric_potential_tensiometer.py`, `tests/test_capillary_irrigation_api.py`).
+
+---
+
+## 📌 Phase 71: Màng Phủ Sinh Học PHA & Kiểm Định Đất Không Vi Nhựa (PHA Bio-Mulch & Microplastic-Free)
+- [x] **Task 71.1: Màng Phủ Sinh Học PHA Chống Cỏ & Giữ Ẩm (`backend/core/pha_biomulch_film.py`)**
+  - Ức chế $> 90\%$ cỏ dại và giữ ẩm đất thay thế màng phủ nhựa dầu mỏ LDPE.
+- [x] **Task 71.2: Khoáng Hóa EN 17033 & Chứng Nhận Đất Không Vi Nhựa (`backend/core/mulch_biodegradation_rate.py`, `backend/core/microplastic_free_audit.py`)**
+  - Phân hủy sinh học $\ge 90\%$ sau 180 ngày, cắt giảm $1,980\text{ kg/năm}$ rác thải nhựa LDPE.
+- [x] **Task 71.3: Tác Tử, API RESTful & HUD Màng Phủ Sinh Học (`backend/agents/`, `backend/api/v1/endpoints/biomulch_audit.py`, `backend/static/index.html`)**
+  - 897/897 Unit & Integration tests vượt qua thành công 100% (`tests/test_pha_biomulch_film.py`, `tests/test_mulch_biodegradation_rate.py`, `tests/test_microplastic_free_audit.py`, `tests/test_biomulch_audit_api.py`).
