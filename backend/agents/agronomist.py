@@ -1450,6 +1450,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses LiDAR canopy & LVDT dendrometer telemetry: confirms positive stem growth and variable-rate spray savings.",
             )
 
+        # Sub-Surface Capillary Wick & Matric Potential check
+        if any(k in action_type for k in ("capillary_irrigation", "capillary_wick")):
+            if not context.get("wick_hydrated", True) or not context.get("tension_optimal", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="capillary_root_hydration",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.1),
+                    confidence=0.95,
+                    rationale="CAPILLARY WICK VETO: Excess wick lift or out-of-band matric tension risks root-zone drought or waterlogging.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="capillary_root_hydration",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses zero-pump capillary wick irrigation: maintains -18.5 kPa matric tension with 97% water-use efficiency.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

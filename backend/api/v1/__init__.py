@@ -22,6 +22,9 @@ from backend.api.v1.endpoints.biophoton_pam import router as biophoton_pam_route
 from backend.api.v1.endpoints.canopy_dendrometer import (
     router as canopy_dendrometer_router,
 )
+from backend.api.v1.endpoints.capillary_irrigation import (
+    router as capillary_irrigation_router,
+)
 from backend.api.v1.endpoints.carbon import router as carbon_router
 from backend.api.v1.endpoints.carbon_mrv import router as carbon_mrv_router
 from backend.api.v1.endpoints.cold_chain import router as cold_chain_router
@@ -173,6 +176,7 @@ api_v1_router.include_router(pcm_thermal_router)
 api_v1_router.include_router(inpipe_hydro_router)
 api_v1_router.include_router(bio_hydrogen_ferm_router)
 api_v1_router.include_router(canopy_dendrometer_router)
+api_v1_router.include_router(capillary_irrigation_router)
 
 __all__ = ["api_v1_router"]
 

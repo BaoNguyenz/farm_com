@@ -1181,6 +1181,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses LiDAR variable-rate spraying & dendrometer scheduling: cuts foliar input cost and boosts fruit sizing.",
             )
 
+        # Capillary Wick Irrigation Endorsement
+        if any(k in action_type for k in ("capillary_irrigation", "capillary_wick")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="zero_pump_water_savings_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses capillary wick irrigation: eliminates electric pump kWh and maximizes water-use efficiency.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1613,6 +1623,22 @@ class MarketAgent(BaseFarmAgent):
             "spray_saved_vnd": round(spray_saved_vnd, 0),
             "turgor_yield_vnd": round(turgor_yield_vnd, 0),
             "total_dendrometer_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_capillary_irrigation_roi(
+        self,
+        water_use_efficiency_pct: float = 97.0,
+        tension_optimal: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates pumping electricity + water savings from passive capillary wicks."""
+        pump_kwh_saved_vnd = 2_400_000.0
+        water_saved_vnd = max(0.0, water_use_efficiency_pct - 65.0) * 85_000.0 if tension_optimal else 0.0
+        total_vnd = round(pump_kwh_saved_vnd + water_saved_vnd, 0)
+        return {
+            "pump_kwh_saved_vnd": pump_kwh_saved_vnd,
+            "water_saved_vnd": round(water_saved_vnd, 0),
+            "total_capillary_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 
