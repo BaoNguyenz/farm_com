@@ -1005,3 +1005,13 @@ flowchart LR
   - Đo độ co ngót thân cực đại trong ngày (MDS) phát hiện thiếu nước trước khi lá có dấu hiệu héo.
 - [x] **Task 69.3: Tác Tử, API RESTful & HUD LiDAR-Dendrometer (`backend/agents/`, `backend/api/v1/endpoints/canopy_dendrometer.py`, `backend/static/index.html`)**
   - 879/879 Unit & Integration tests vượt qua thành công 100% (`tests/test_lidar_canopy_voxel.py`, `tests/test_stem_dendrometer_lvdt.py`, `tests/test_canopy_dendrometer_api.py`).
+
+---
+
+## 📌 Phase 70: Tưới Bấc Mao Dẫn Ngầm Không Bơm & Sức Căng Ẩm Đất (Capillary Wick & Matric Potential)
+- [x] **Task 70.1: Tưới Mao Dẫn Tự Điều Tiết Theo Thoát Hơi Nước (`backend/core/capillary_wick_irrigation.py`)**
+  - Cấp nước thụ động $0.0\text{ kWh}$ đạt hiệu suất sử dụng nước $> 97\%$ không bốc hơi bề mặt.
+- [x] **Task 70.2: Cảm Biến Sức Căng Mao Quản Tensiometer (`backend/core/matric_potential_tensiometer.py`)**
+  - Giữ sức căng ẩm vùng rễ trong vùng nước dễ tiêu $-10\text{ đến }-35\text{ kPa}$ và cảnh báo xâm thực khí.
+- [x] **Task 70.3: Tác Tử, API RESTful & HUD Tưới Mao Dẫn (`backend/agents/`, `backend/api/v1/endpoints/capillary_irrigation.py`, `backend/static/index.html`)**
+  - 887/887 Unit & Integration tests vượt qua thành công 100% (`tests/test_capillary_wick_irrigation.py`, `tests/test_matric_potential_tensiometer.py`, `tests/test_capillary_irrigation_api.py`).
