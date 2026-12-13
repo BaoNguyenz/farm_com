@@ -975,3 +975,13 @@ flowchart LR
   - Giải phóng nhiệt ẩn giữ nhiệt độ đêm $\ge 14^\circ\text{C}$ trong $12\text{ giờ}$ và tiết kiệm $> 20\text{ kWh/ngày}$ điện lưới.
 - [x] **Task 66.3: Tác Tử, API RESTful & HUD Pin Nhiệt PCM (`backend/agents/`, `backend/api/v1/endpoints/pcm_thermal.py`, `backend/static/index.html`)**
   - 855/855 Unit & Integration tests vượt qua thành công 100% (`tests/test_pcm_thermal_battery.py`, `tests/test_nighttime_frost_guard.py`, `tests/test_diurnal_heat_shifter.py`, `tests/test_pcm_thermal_api.py`).
+
+---
+
+## 📌 Phase 67: Tua-Bin Thủy Điện Trong Ống & Chống Nước Va (In-Pipe Micro-Hydro & Surge Guard)
+- [x] **Task 67.1: Thu Hồi Điện Năng Cột Áp Dư Trong Ống Tưới (`backend/core/inpipe_micro_hydro.py`)**
+  - Thay thế van giảm áp cơ học bằng tua-bin xoáy thu hồi $> 1.5\text{ kW}$ điện sạch từ địa hình dốc.
+- [x] **Task 67.2: Bảo Vệ Xung Áp Nước Va Joukowsky (`backend/core/surge_water_hammer_guard.py`)**
+  - Điều khiển đóng van mềm $\ge 4.5\text{ s}$ giữ áp suất đỉnh đường ống HDPE $\le 10\text{ bar}$.
+- [x] **Task 67.3: Tác Tử, API RESTful & HUD Thủy Điện Trong Ống (`backend/agents/`, `backend/api/v1/endpoints/inpipe_hydro.py`, `backend/static/index.html`)**
+  - 863/863 Unit & Integration tests vượt qua thành công 100% (`tests/test_inpipe_micro_hydro.py`, `tests/test_surge_water_hammer_guard.py`, `tests/test_inpipe_hydro_api.py`).

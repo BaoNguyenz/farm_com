@@ -2102,6 +2102,38 @@
                 </div>
             </div>
 
+            <!-- In-Pipe Micro-Hydro Vortex Turbine & Surge Guard HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-water-ladder text-blue-400"></i> Tua-Bin Thủy Điện Trong Ống (In-Pipe Hydro) & Chống Nước Va
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-bold" id="ihyd-status-badge">INPIPE HYDRO ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Công Suất Tua-Bin Trong Ống:</span>
+                        <span class="text-base font-bold text-blue-300 font-mono" id="ihyd-pwr-val">1,801 W</span>
+                        <span class="text-[9px] text-slate-500 block">Cột áp dư 30 m @ 8.5 L/s</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Điện Năng Thu Hồi Mỗi Ngày:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="ihyd-kwh-val">18.0 kWh</span>
+                        <span class="text-[9px] text-slate-500 block">Thay thế van giảm áp cơ học</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Áp Suất Đỉnh Nước Va HDPE:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="ihyd-bar-val">5.61 bar</span>
+                        <span class="text-[9px] text-slate-500 block">Đóng van mềm 4.5s an toàn</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Doanh Thu Điện & Bảo Vệ Ống:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="ihyd-roi-val">+4.2 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Tận dụng địa hình dốc cao nguyên</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3493,6 +3525,22 @@
                     }
                     if (pc.economics) {
                         document.getElementById('pcm-roi-val').innerText = `+${(pc.economics.total_pcm_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // In-Pipe Micro-Hydro Telemetry
+                const ihydRes = await fetch('/api/v1/inpipe-hydro/telemetry');
+                if (ihydRes.ok) {
+                    const ih = await ihydRes.json();
+                    if (ih.inpipe_hydro) {
+                        document.getElementById('ihyd-pwr-val').innerText = `${ih.inpipe_hydro.recovered_power_w.toLocaleString()} W`;
+                        document.getElementById('ihyd-kwh-val').innerText = `${ih.inpipe_hydro.daily_energy_kwh} kWh`;
+                    }
+                    if (ih.surge_guard) {
+                        document.getElementById('ihyd-bar-val').innerText = `${ih.surge_guard.total_peak_pressure_bar} bar`;
+                    }
+                    if (ih.economics) {
+                        document.getElementById('ihyd-roi-val').innerText = `+${(ih.economics.total_inpipe_hydro_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
