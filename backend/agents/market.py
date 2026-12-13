@@ -1161,6 +1161,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses in-pipe micro-hydro turbine: monetizes excess highland elevation head as zero-emission electricity.",
             )
 
+        # Dark-Fermentation Bio-H2 Endorsement
+        if any(k in action_type for k in ("bio_hydrogen_ferm", "dark_fermentation")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="waste_bio_h2_revenue",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses dark-fermentation bio-H2: converts culled fruit waste into high-value hydrogen fuel.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1560,6 +1570,23 @@ class MarketAgent(BaseFarmAgent):
             "monthly_hydro_revenue_vnd": round(monthly_kwh_vnd, 0),
             "pipe_protected_vnd": round(pipe_protected_vnd, 0),
             "total_inpipe_hydro_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_bio_hydrogen_ferm_roi(
+        self,
+        h2_yield_m3_day: float = 7.56,
+        methanogens_suppressed: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates monthly green bio-H2 fuel value from fruit waste fermentation."""
+        # 1 Nm3 H2 ~ 0.0899 kg H2; green H2 ~ 150,000 VND/kg -> ~13,500 VND/Nm3
+        monthly_h2_vnd = max(0.0, h2_yield_m3_day) * 30.0 * 13_500.0 if methanogens_suppressed else 0.0
+        waste_disposal_saved_vnd = 1_800_000.0
+        total_vnd = round(monthly_h2_vnd + waste_disposal_saved_vnd, 0)
+        return {
+            "monthly_h2_value_vnd": round(monthly_h2_vnd, 0),
+            "waste_disposal_saved_vnd": waste_disposal_saved_vnd,
+            "total_bio_h2_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

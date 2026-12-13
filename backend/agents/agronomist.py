@@ -1410,6 +1410,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses in-pipe micro-hydro & soft-close surge guard: harvests gravity head cleanly while protecting drip uniformity.",
             )
 
+        # Dark-Fermentation Bio-Hydrogen & VFA Bioreactor check
+        if any(k in action_type for k in ("bio_hydrogen_ferm", "dark_fermentation")):
+            if not context.get("thermophilic_optimal", True) or not context.get("methanogens_suppressed", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="waste_to_bio_h2",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.1),
+                    confidence=0.95,
+                    rationale="DARK FERMENTATION VETO: Suboptimal temperature or methanogen takeover (pH > 6.2) consumes bio-H2 yield.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="waste_to_bio_h2",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses dark-fermentation bio-H2 & VFA control: upcycles fruit waste pulp into clean hydrogen and organic acids.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

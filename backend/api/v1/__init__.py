@@ -13,6 +13,9 @@ from backend.api.v1.endpoints.atmospheric_water import (
     router as atmospheric_water_router,
 )
 from backend.api.v1.endpoints.audit import router as audit_router
+from backend.api.v1.endpoints.bio_hydrogen_ferm import (
+    router as bio_hydrogen_ferm_router,
+)
 from backend.api.v1.endpoints.biocontrol import router as biocontrol_router
 from backend.api.v1.endpoints.biogas_cogen import router as biogas_cogen_router
 from backend.api.v1.endpoints.biophoton_pam import router as biophoton_pam_router
@@ -165,6 +168,7 @@ api_v1_router.include_router(phage_biocontrol_router)
 api_v1_router.include_router(struvite_recovery_router)
 api_v1_router.include_router(pcm_thermal_router)
 api_v1_router.include_router(inpipe_hydro_router)
+api_v1_router.include_router(bio_hydrogen_ferm_router)
 
 __all__ = ["api_v1_router"]
 
