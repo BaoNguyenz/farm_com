@@ -1430,6 +1430,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses dark-fermentation bio-H2 & VFA control: upcycles fruit waste pulp into clean hydrogen and organic acids.",
             )
 
+        # 3D LiDAR Canopy & LVDT Stem Dendrometer check
+        if any(k in action_type for k in ("canopy_dendrometer", "stem_dendrometer")):
+            if context.get("water_deficit_stress", False) or not context.get("canopy_vigorous", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="canopy_stem_physiology",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.2),
+                    confidence=0.96,
+                    rationale="DENDROMETER STRESS VETO: Stem MDS >= 180 um or sparse LiDAR LAI indicates acute daytime water deficit.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="canopy_stem_physiology",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses LiDAR canopy & LVDT dendrometer telemetry: confirms positive stem growth and variable-rate spray savings.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

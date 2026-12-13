@@ -1171,6 +1171,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses dark-fermentation bio-H2: converts culled fruit waste into high-value hydrogen fuel.",
             )
 
+        # 3D LiDAR Canopy & LVDT Dendrometer Endorsement
+        if any(k in action_type for k in ("canopy_dendrometer", "stem_dendrometer")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="variable_rate_spray_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses LiDAR variable-rate spraying & dendrometer scheduling: cuts foliar input cost and boosts fruit sizing.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1587,6 +1597,22 @@ class MarketAgent(BaseFarmAgent):
             "monthly_h2_value_vnd": round(monthly_h2_vnd, 0),
             "waste_disposal_saved_vnd": waste_disposal_saved_vnd,
             "total_bio_h2_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_canopy_dendrometer_roi(
+        self,
+        spray_volume_saved_pct: float = 36.8,
+        water_deficit_stress: bool = False,
+    ) -> dict[str, Any]:
+        """Calculates variable-rate spray savings and stem-turgor yield protection."""
+        spray_saved_vnd = max(0.0, spray_volume_saved_pct) * 95_000.0
+        turgor_yield_vnd = 3_800_000.0 if not water_deficit_stress else 0.0
+        total_vnd = round(spray_saved_vnd + turgor_yield_vnd, 0)
+        return {
+            "spray_saved_vnd": round(spray_saved_vnd, 0),
+            "turgor_yield_vnd": round(turgor_yield_vnd, 0),
+            "total_dendrometer_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 
