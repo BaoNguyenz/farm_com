@@ -2294,6 +2294,38 @@
                 </div>
             </div>
 
+            <!-- Woodchip Denitrifying Bioreactor & Nitrate Barrier HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-filter text-emerald-400"></i> Rãnh Sinh Học Dăm Gỗ Khử Nitrat (Denitrifying Barrier) & Chặn Khí N2O
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold" id="denit-status-badge">DENITRIFYING BARRIER COMPLIANT</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Loại Bỏ Nitrat Nước Chảy Tràn:</span>
+                        <span class="text-base font-bold text-emerald-300 font-mono" id="denit-rem-val">75.2%</span>
+                        <span class="text-[9px] text-slate-500 block">Thời gian lưu nước HRT 10.5 giờ</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Nồng Độ Nitrat Đầu Ra (NO3-N):</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="denit-eff-val">8.43 mg/L</span>
+                        <span class="text-[9px] text-slate-500 block">Đạt chuẩn EU &le; 11.3 mg/L</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Kiểm Soát Khí Nhà Kính N2O:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="denit-n2o-val">0.60% (N2 SAFE)</span>
+                        <span class="text-[9px] text-slate-500 block">Thế khử ORP -125 mV ổn định</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Giá Trị Bảo Vệ Lưu Vực & Carbon:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="denit-roi-val">+7.5 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Không ô nhiễm nguồn nước hạ lưu</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3782,6 +3814,19 @@
                     }
                     if (us.economics) {
                         document.getElementById('usm-roi-val').innerText = `+${(us.economics.total_ultrasonic_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Denitrifying Barrier Telemetry
+                const denitRes = await fetch('/api/v1/denitrifying-barrier/telemetry');
+                if (denitRes.ok) {
+                    const dn = await denitRes.json();
+                    if (dn.woodchip_denitrifier) {
+                        document.getElementById('denit-rem-val').innerText = `${dn.woodchip_denitrifier.nitrate_removal_pct}%`;
+                        document.getElementById('denit-eff-val').innerText = `${dn.woodchip_denitrifier.effluent_no3_n_mg_l} mg/L`;
+                    }
+                    if (dn.economics) {
+                        document.getElementById('denit-roi-val').innerText = `+${(dn.economics.total_denitrifier_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

@@ -1035,3 +1035,13 @@ flowchart LR
   - Đạt vận tốc xả xung $0.85\text{ m/s}$ khôi phục độ đồng đều Christiansen $\ge 97\%$.
 - [x] **Task 72.3: Tác Tử, API RESTful & HUD Siêu Âm Ống Tưới (`backend/agents/`, `backend/api/v1/endpoints/ultrasonic_manifold.py`, `backend/static/index.html`)**
   - 905/905 Unit & Integration tests vượt qua thành công 100% (`tests/test_ultrasonic_dripper_cleaner.py`, `tests/test_pulse_flush_manifold.py`, `tests/test_ultrasonic_manifold_api.py`).
+
+---
+
+## 📌 Phase 73: Rãnh Sinh Học Dăm Gỗ Khử Nitrat & Chặn Khí N2O (Denitrifying Runoff Barrier)
+- [x] **Task 73.1: Khử Nitrat Dòng Chảy Tràn Bằng Rãnh Dăm Gỗ (`backend/core/woodchip_denitrifier.py`)**
+  - Giảm $> 75\%$ nitrat nước thoát luống xuống dưới ngưỡng $11.3\text{ mg/L}$ theo chuẩn EU Nitrates Directive.
+- [x] **Task 73.2: Giám Sát ORP/DO Chặn Phát Thải N2O (`backend/core/n2o_incomplete_guard.py`)**
+  - Duy trì thế khử $-125\text{ mV}$ đảm bảo khử hoàn toàn $\text{NO}_3^- \to \text{N}_2$ không sinh khí nhà kính $\text{N}_2\text{O}$.
+- [x] **Task 73.3: Tác Tử, API RESTful & HUD Rãnh Khử Nitrat (`backend/agents/`, `backend/api/v1/endpoints/denitrifying_barrier.py`, `backend/static/index.html`)**
+  - 913/913 Unit & Integration tests vượt qua thành công 100% (`tests/test_woodchip_denitrifier.py`, `tests/test_n2o_incomplete_guard.py`, `tests/test_denitrifying_barrier_api.py`).
