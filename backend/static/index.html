@@ -2262,6 +2262,38 @@
                 </div>
             </div>
 
+            <!-- Ultrasonic Cavitation Biofilm Cleaner & Pulse-Flush HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-wave-square text-cyan-400"></i> Sục Rửa Màng Sinh Học Siêu Âm 40 kHz & Xả Xung Thủy Lực
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold" id="usm-status-badge">ULTRASONIC MANIFOLD CLEAN</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Bóc Tách Màng Nhầy Biofilm:</span>
+                        <span class="text-base font-bold text-cyan-300 font-mono" id="usm-bio-val">89.8%</span>
+                        <span class="text-[9px] text-slate-500 block">Sóng siêu âm 40 kHz không Clo</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Độ Đồng Đều Đầu Nhỏ Giọt (CU):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="usm-cu-val">97.1%</span>
+                        <span class="text-[9px] text-slate-500 block">Vận tốc xả xung 0.85 m/s</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">An Toàn Xâm Thực Ống HDPE:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="usm-safe-val">22.0 W/L (SAFE)</span>
+                        <span class="text-[9px] text-slate-500 block">Không ăn mòn đầu tưới</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Hóa Chất & Bảo Trì:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="usm-roi-val">+6.5 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Kéo dài tuổi thọ hệ thống nhỏ giọt</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3735,6 +3767,21 @@
                     }
                     if (bm.economics) {
                         document.getElementById('bm-roi-val').innerText = `+${(bm.economics.total_biomulch_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Ultrasonic Manifold Telemetry
+                const usmRes = await fetch('/api/v1/ultrasonic-manifold/telemetry');
+                if (usmRes.ok) {
+                    const us = await usmRes.json();
+                    if (us.ultrasonic_cleaner) {
+                        document.getElementById('usm-bio-val').innerText = `${us.ultrasonic_cleaner.biofilm_detachment_pct}%`;
+                    }
+                    if (us.pulse_flush) {
+                        document.getElementById('usm-cu-val').innerText = `${us.pulse_flush.christiansen_uniformity_pct}%`;
+                    }
+                    if (us.economics) {
+                        document.getElementById('usm-roi-val').innerText = `+${(us.economics.total_ultrasonic_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {

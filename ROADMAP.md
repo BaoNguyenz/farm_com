@@ -1025,3 +1025,13 @@ flowchart LR
   - Phân hủy sinh học $\ge 90\%$ sau 180 ngày, cắt giảm $1,980\text{ kg/năm}$ rác thải nhựa LDPE.
 - [x] **Task 71.3: Tác Tử, API RESTful & HUD Màng Phủ Sinh Học (`backend/agents/`, `backend/api/v1/endpoints/biomulch_audit.py`, `backend/static/index.html`)**
   - 897/897 Unit & Integration tests vượt qua thành công 100% (`tests/test_pha_biomulch_film.py`, `tests/test_mulch_biodegradation_rate.py`, `tests/test_microplastic_free_audit.py`, `tests/test_biomulch_audit_api.py`).
+
+---
+
+## 📌 Phase 72: Sục Rửa Biofilm Siêu Âm 40 kHz & Xả Xung Thủy Lực (Ultrasonic Dripper & Pulse Flush)
+- [x] **Task 72.1: Bóc Tách Màng Nhầy Biofilm Bằng Siêu Âm 40 kHz (`backend/core/ultrasonic_dripper_cleaner.py`)**
+  - Loại bỏ $> 89\%$ rong rêu và màng nhầy vi sinh trong ống nhỏ giọt không cần Clo/axit.
+- [x] **Task 72.2: Xả Xung Thủy Lực Khôi Phục Độ Đồng Đều CU (`backend/core/pulse_flush_manifold.py`)**
+  - Đạt vận tốc xả xung $0.85\text{ m/s}$ khôi phục độ đồng đều Christiansen $\ge 97\%$.
+- [x] **Task 72.3: Tác Tử, API RESTful & HUD Siêu Âm Ống Tưới (`backend/agents/`, `backend/api/v1/endpoints/ultrasonic_manifold.py`, `backend/static/index.html`)**
+  - 905/905 Unit & Integration tests vượt qua thành công 100% (`tests/test_ultrasonic_dripper_cleaner.py`, `tests/test_pulse_flush_manifold.py`, `tests/test_ultrasonic_manifold_api.py`).
