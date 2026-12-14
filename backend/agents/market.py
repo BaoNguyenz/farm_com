@@ -585,7 +585,9 @@ class MarketAgent(BaseFarmAgent):
                     ),
                 )
 
-        if any(k in action_type for k in ("irrigat", "pump", "water")):
+        if any(k in action_type for k in ("irrigat", "pump", "water")) and not any(
+            ex in action_type for ex in ("mhd_irrigation", "capillary_irrigation")
+        ):
             # Check if microgrid can self-power to bypass peak grid cost
             microgrid_clean = context.get("microgrid_clean_power", False) or context.get("battery_soc", 0.0) >= 0.40
             if microgrid_clean:
@@ -641,7 +643,7 @@ class MarketAgent(BaseFarmAgent):
             )
 
         # Solar RO Desalination economic evaluation & peak tariff avoidance
-        if any(k in action_type for k in ("desalination", "ro_membrane", "ro_pump")):
+        if any(k in action_type for k in ("desalination", "ro_membrane", "ro_pump")) and "electro_desalination" not in action_type:
             is_solar = context.get("is_solar_powered", False) or context.get("solar_available_kw", 0.0) >= 2.0
             if is_solar:
                 return DebateVote(

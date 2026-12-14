@@ -1055,3 +1055,13 @@ flowchart LR
   - Duy trì biên độ điểm sương $\ge +3.5^\circ\text{C}$ ngăn đọng sương trên lá và quả chín.
 - [x] **Task 74.3: Tác Tử, API RESTful & HUD Hút Ẩm Hấp Thụ (`backend/agents/`, `backend/api/v1/endpoints/desiccant_humidity.py`, `backend/static/index.html`)**
   - 921/921 Unit & Integration tests vượt qua thành công 100% (`tests/test_desiccant_dehumidifier.py`, `tests/test_botrytis_dew_lockout.py`, `tests/test_desiccant_humidity_api.py`).
+
+---
+
+## 📌 Phase 75: Cộng Hưởng Từ NMR Độ Ẩm Mao Quản & Chụp Cắt Lớp Điện Trở Đất ERT (NMR & ERT Soil Tomography)
+- [x] **Task 75.1: Tách Nước Tự Do Khả Dụng Bằng Cộng Hưởng Từ NMR (`backend/core/nmr_soil_moisture.py`)**
+  - Phân biệt nước liên kết sét ($T_2 < 10\text{ ms}$) và nước mao quản cây hấp thu được ($T_2 = 68\text{ ms}$) không bị nhiễu bởi độ mặn.
+- [x] **Task 75.2: Chụp Cắt Lớp Điện Trở Đất 3D ERT & Hợp Nhất Tưới Chính Xác (`backend/core/ert_root_tomography.py`, `backend/core/irrigation_precision_fusion.py`)**
+  - Bản đồ hóa độ dẫn điện khối vùng rễ và tối ưu lượng nước tưới tiết kiệm $> 35\%$ so với hẹn giờ cố định.
+- [x] **Task 75.3: Tác Tử, API RESTful & HUD Địa Vật Lý Đất (`backend/agents/`, `backend/api/v1/endpoints/nmr_ert_soil.py`, `backend/static/index.html`)**
+  - 931/931 Unit & Integration tests vượt qua thành công 100% (`tests/test_nmr_soil_moisture.py`, `tests/test_ert_root_tomography.py`, `tests/test_irrigation_precision_fusion.py`, `tests/test_nmr_ert_soil_api.py`).
