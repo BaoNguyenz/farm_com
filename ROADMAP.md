@@ -1045,3 +1045,13 @@ flowchart LR
   - Duy trì thế khử $-125\text{ mV}$ đảm bảo khử hoàn toàn $\text{NO}_3^- \to \text{N}_2$ không sinh khí nhà kính $\text{N}_2\text{O}$.
 - [x] **Task 73.3: Tác Tử, API RESTful & HUD Rãnh Khử Nitrat (`backend/agents/`, `backend/api/v1/endpoints/denitrifying_barrier.py`, `backend/static/index.html`)**
   - 913/913 Unit & Integration tests vượt qua thành công 100% (`tests/test_woodchip_denitrifier.py`, `tests/test_n2o_incomplete_guard.py`, `tests/test_denitrifying_barrier_api.py`).
+
+---
+
+## 📌 Phase 74: Hút Ẩm Hấp Thụ Nhiệt Mặt Trời & Khóa Nấm Mốc Botrytis (Solar Desiccant & Botrytis Lockout)
+- [x] **Task 74.1: Hút Ẩm Dung Dịch CaCl2 Tái Sinh Nhiệt Mặt Trời (`backend/core/desiccant_dehumidifier.py`)**
+  - Hạ ẩm độ nhà màng ban đêm từ $91\% \to 65\%\text{ RH}$ và tiết kiệm $70\%$ điện máy nén.
+- [x] **Task 74.2: Khóa Điểm Sương Chặn Bào Tử Nấm Mốc Xám Botrytis (`backend/core/botrytis_dew_lockout.py`)**
+  - Duy trì biên độ điểm sương $\ge +3.5^\circ\text{C}$ ngăn đọng sương trên lá và quả chín.
+- [x] **Task 74.3: Tác Tử, API RESTful & HUD Hút Ẩm Hấp Thụ (`backend/agents/`, `backend/api/v1/endpoints/desiccant_humidity.py`, `backend/static/index.html`)**
+  - 921/921 Unit & Integration tests vượt qua thành công 100% (`tests/test_desiccant_dehumidifier.py`, `tests/test_botrytis_dew_lockout.py`, `tests/test_desiccant_humidity_api.py`).

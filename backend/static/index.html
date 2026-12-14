@@ -2326,6 +2326,38 @@
                 </div>
             </div>
 
+            <!-- Solar-Thermal Liquid-Desiccant Dehumidifier & Botrytis Lockout HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-wind text-sky-400"></i> Hút Ẩm Hấp Thụ Nhiệt Mặt Trời (Desiccant) & Khóa Nấm Mốc Botrytis
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-bold" id="des-status-badge">DESICCANT BOTRYTIS LOCKED OUT</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Ẩm Độ Sau Hấp Thụ CaCl2:</span>
+                        <span class="text-base font-bold text-sky-300 font-mono" id="des-rh-val">65.0% RH</span>
+                        <span class="text-[9px] text-slate-500 block">Giảm từ 91.0% RH (Tái sinh 64&deg;C)</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Biên Độ Điểm Sương (Dew Margin):</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="des-mar-val">+6.7 &deg;C</span>
+                        <span class="text-[9px] text-slate-500 block">Chặn hoàn toàn đọng sương lá</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Điện Máy Hút Ẩm:</span>
+                        <span class="text-base font-bold text-cyan-400 font-mono" id="des-kwh-val">-70.0%</span>
+                        <span class="text-[9px] text-slate-500 block">Dùng nhiệt mặt trời tái sinh dung dịch</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lợi Ích Chống Thối Trái & Điện:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="des-roi-val">+10.8 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Không dùng thuốc trừ nấm hóa học</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3827,6 +3859,22 @@
                     }
                     if (dn.economics) {
                         document.getElementById('denit-roi-val').innerText = `+${(dn.economics.total_denitrifier_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Desiccant Humidity Telemetry
+                const desRes = await fetch('/api/v1/desiccant-humidity/telemetry');
+                if (desRes.ok) {
+                    const ds = await desRes.json();
+                    if (ds.desiccant_dehumidifier) {
+                        document.getElementById('des-rh-val').innerText = `${ds.desiccant_dehumidifier.outlet_rh_pct}% RH`;
+                        document.getElementById('des-kwh-val').innerText = `-${ds.desiccant_dehumidifier.compressor_kwh_saved_pct}%`;
+                    }
+                    if (ds.botrytis_lockout) {
+                        document.getElementById('des-mar-val').innerText = `+${ds.botrytis_lockout.dew_point_margin_c} °C`;
+                    }
+                    if (ds.economics) {
+                        document.getElementById('des-roi-val').innerText = `+${(ds.economics.total_desiccant_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
