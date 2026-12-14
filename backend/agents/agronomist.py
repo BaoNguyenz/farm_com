@@ -1550,6 +1550,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses solar liquid-desiccant dehumidification: locks out Botrytis dew condensation without fungicides.",
             )
 
+        # NMR Soil Relaxometry & ERT Root Tomography check
+        if any(k in action_type for k in ("nmr_ert_soil", "nmr_soil_moisture")):
+            if not context.get("prescription_safe", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="geophysical_root_telemetry",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.3),
+                    confidence=0.97,
+                    rationale="NMR-ERT VETO: ERT salinity plume (>= 2.2 dS/m) or low NMR mobile capillary water requires targeted leaching/irrigation.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="geophysical_root_telemetry",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses NMR+ERT root tomography: separates clay-bound water from capillary water and maps zero-salinity hydration.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

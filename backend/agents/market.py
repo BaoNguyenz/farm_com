@@ -1231,6 +1231,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses solar desiccant dehumidifier: cuts compressor kWh by 70% and prevents gray-mold berry rot.",
             )
 
+        # NMR + ERT Root Tomography Endorsement
+        if any(k in action_type for k in ("nmr_ert_soil", "nmr_soil_moisture")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="precision_water_fertilizer_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses NMR+ERT geophysical irrigation: cuts water and fertilizer leaching waste by > 35%.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1743,6 +1753,22 @@ class MarketAgent(BaseFarmAgent):
             "kwh_saved_vnd": round(kwh_saved_vnd, 0),
             "rot_avoided_vnd": round(rot_avoided_vnd, 0),
             "total_desiccant_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_nmr_ert_soil_roi(
+        self,
+        water_saved_vs_timer_pct: float = 37.0,
+        prescription_safe: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates water, pumping, and nutrient-leaching savings from NMR+ERT."""
+        water_saved_vnd = max(0.0, water_saved_vs_timer_pct) * 90_000.0
+        salinity_yield_vnd = 4_100_000.0 if prescription_safe else 0.0
+        total_vnd = round(water_saved_vnd + salinity_yield_vnd, 0)
+        return {
+            "water_saved_vnd": round(water_saved_vnd, 0),
+            "salinity_yield_vnd": round(salinity_yield_vnd, 0),
+            "total_nmr_ert_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

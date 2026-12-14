@@ -70,6 +70,7 @@ from backend.api.v1.endpoints.mycelium_network import (
     router as mycelium_network_router,
 )
 from backend.api.v1.endpoints.nanobubble_oxy import router as nanobubble_oxy_router
+from backend.api.v1.endpoints.nmr_ert_soil import router as nmr_ert_soil_router
 from backend.api.v1.endpoints.ozone_sanitation import router as ozone_sanitation_router
 from backend.api.v1.endpoints.pcm_thermal import router as pcm_thermal_router
 from backend.api.v1.endpoints.pest_traps import router as pest_traps_router
@@ -191,6 +192,7 @@ api_v1_router.include_router(biomulch_audit_router)
 api_v1_router.include_router(ultrasonic_manifold_router)
 api_v1_router.include_router(denitrifying_barrier_router)
 api_v1_router.include_router(desiccant_humidity_router)
+api_v1_router.include_router(nmr_ert_soil_router)
 
 __all__ = ["api_v1_router"]
 
