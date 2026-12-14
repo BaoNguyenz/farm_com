@@ -1221,6 +1221,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses woodchip nitrate barrier: avoids EU Nitrates Directive fines and qualifies farm for green water credits.",
             )
 
+        # Solar Desiccant & Botrytis Lockout Endorsement
+        if any(k in action_type for k in ("desiccant_humidity", "botrytis_lockout")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="fungicide_free_dehumidification_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses solar desiccant dehumidifier: cuts compressor kWh by 70% and prevents gray-mold berry rot.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1717,6 +1727,22 @@ class MarketAgent(BaseFarmAgent):
             "penalty_avoided_vnd": round(penalty_avoided_vnd, 0),
             "n2o_credit_vnd": round(n2o_credit_vnd, 0),
             "total_denitrifier_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_desiccant_humidity_roi(
+        self,
+        compressor_kwh_saved_pct: float = 70.0,
+        botrytis_locked_out: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates compressor kWh savings and avoided Botrytis fruit rot."""
+        kwh_saved_vnd = max(0.0, compressor_kwh_saved_pct) * 65_000.0
+        rot_avoided_vnd = 6_200_000.0 if botrytis_locked_out else 0.0
+        total_vnd = round(kwh_saved_vnd + rot_avoided_vnd, 0)
+        return {
+            "kwh_saved_vnd": round(kwh_saved_vnd, 0),
+            "rot_avoided_vnd": round(rot_avoided_vnd, 0),
+            "total_desiccant_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

@@ -37,6 +37,9 @@ from backend.api.v1.endpoints.cryo_vault import router as cryo_vault_router
 from backend.api.v1.endpoints.denitrifying_barrier import (
     router as denitrifying_barrier_router,
 )
+from backend.api.v1.endpoints.desiccant_humidity import (
+    router as desiccant_humidity_router,
+)
 from backend.api.v1.endpoints.drone import router as drone_router
 from backend.api.v1.endpoints.drone_swarm import router as drone_swarm_router
 from backend.api.v1.endpoints.electro_desalination import (
@@ -187,6 +190,7 @@ api_v1_router.include_router(capillary_irrigation_router)
 api_v1_router.include_router(biomulch_audit_router)
 api_v1_router.include_router(ultrasonic_manifold_router)
 api_v1_router.include_router(denitrifying_barrier_router)
+api_v1_router.include_router(desiccant_humidity_router)
 
 __all__ = ["api_v1_router"]
 

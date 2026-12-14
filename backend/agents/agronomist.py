@@ -1530,6 +1530,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses woodchip denitrifying barrier: reduces runoff nitrate below EU 50 mg/L limit without N2O off-gassing.",
             )
 
+        # Solar-Thermal Desiccant Dehumidifier & Botrytis Lockout check
+        if any(k in action_type for k in ("desiccant_humidity", "botrytis_lockout")):
+            if not context.get("humidity_controlled", True) or not context.get("botrytis_locked_out", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="fungal_dew_lockout",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.5),
+                    confidence=0.98,
+                    rationale="BOTRYTIS DEW VETO: Outlet RH > 75% or dew-point margin < 3.5C risks leaf condensation and gray mold outbreak.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="fungal_dew_lockout",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses solar liquid-desiccant dehumidification: locks out Botrytis dew condensation without fungicides.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
