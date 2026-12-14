@@ -1490,6 +1490,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses PHA bio-mulch & EN 17033 mineralization: suppresses > 90% weeds with zero LDPE microplastics.",
             )
 
+        # Ultrasonic Dripper Cleaner & Pulse-Flush Manifold check
+        if any(k in action_type for k in ("ultrasonic_manifold", "ultrasonic_cleaner")):
+            if not context.get("cavitation_safe", True) or not context.get("uniformity_restored", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="dripper_biofilm_maintenance",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.1),
+                    confidence=0.95,
+                    rationale="ULTRASONIC MANIFOLD VETO: Excess cavitation (> 35 W/L) or low scour velocity fails to restore CU >= 92%.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="dripper_biofilm_maintenance",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses 40 kHz ultrasonic & pulse-flush cleaning: restores 97% drip uniformity without chlorine/acid.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

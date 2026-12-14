@@ -1201,6 +1201,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses PHA bio-mulch: eliminates LDPE retrieval/disposal cost and unlocks EU plastic-free ESG certification.",
             )
 
+        # Ultrasonic Manifold & Pulse-Flush Endorsement
+        if any(k in action_type for k in ("ultrasonic_manifold", "ultrasonic_cleaner")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="drip_maintenance_savings_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses 40 kHz ultrasonic biofilm cleaning: eliminates chlorine/acid costs and extends dripper lifespan.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1665,6 +1675,22 @@ class MarketAgent(BaseFarmAgent):
             "ldpe_disposal_saved_vnd": round(disposal_saved_vnd, 0),
             "esg_premium_vnd": round(esg_premium_vnd, 0),
             "total_biomulch_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_ultrasonic_manifold_roi(
+        self,
+        biofilm_detachment_pct: float = 89.8,
+        christiansen_uniformity_pct: float = 97.1,
+    ) -> dict[str, Any]:
+        """Calculates avoided chlorine/acid chemical flush and dripper replacement savings."""
+        chem_saved_vnd = max(0.0, biofilm_detachment_pct) * 38_000.0
+        uniformity_yield_vnd = max(0.0, christiansen_uniformity_pct - 80.0) * 180_000.0
+        total_vnd = round(chem_saved_vnd + uniformity_yield_vnd, 0)
+        return {
+            "chem_saved_vnd": round(chem_saved_vnd, 0),
+            "uniformity_yield_vnd": round(uniformity_yield_vnd, 0),
+            "total_ultrasonic_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

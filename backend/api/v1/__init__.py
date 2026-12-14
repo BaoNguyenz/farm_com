@@ -101,6 +101,9 @@ from backend.api.v1.endpoints.supercritical_extraction import (
 from backend.api.v1.endpoints.teng_mesh import router as teng_mesh_router
 from backend.api.v1.endpoints.tissue_culture import router as tissue_culture_router
 from backend.api.v1.endpoints.traceability import router as traceability_router
+from backend.api.v1.endpoints.ultrasonic_manifold import (
+    router as ultrasonic_manifold_router,
+)
 from backend.api.v1.endpoints.vermicompost import router as vermicompost_router
 from backend.api.v1.endpoints.water_resilience import router as water_resilience_router
 from backend.api.v1.endpoints.wireless_dock import router as wireless_dock_router
@@ -179,6 +182,7 @@ api_v1_router.include_router(bio_hydrogen_ferm_router)
 api_v1_router.include_router(canopy_dendrometer_router)
 api_v1_router.include_router(capillary_irrigation_router)
 api_v1_router.include_router(biomulch_audit_router)
+api_v1_router.include_router(ultrasonic_manifold_router)
 
 __all__ = ["api_v1_router"]
 
