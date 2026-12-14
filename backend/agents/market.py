@@ -1211,6 +1211,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses 40 kHz ultrasonic biofilm cleaning: eliminates chlorine/acid costs and extends dripper lifespan.",
             )
 
+        # Woodchip Denitrifying Barrier Endorsement
+        if any(k in action_type for k in ("denitrifying_barrier", "woodchip_denitrifier")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="watershed_compliance_roi",
+                vote_choice="APPROVE",
+                confidence=0.95,
+                rationale="Market agent endorses woodchip nitrate barrier: avoids EU Nitrates Directive fines and qualifies farm for green water credits.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1691,6 +1701,22 @@ class MarketAgent(BaseFarmAgent):
             "chem_saved_vnd": round(chem_saved_vnd, 0),
             "uniformity_yield_vnd": round(uniformity_yield_vnd, 0),
             "total_ultrasonic_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_denitrifying_barrier_roi(
+        self,
+        nitrate_removal_pct: float = 75.2,
+        complete_n2_reduction: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates avoided environmental runoff penalties and green water credits."""
+        penalty_avoided_vnd = max(0.0, nitrate_removal_pct) * 62_000.0
+        n2o_credit_vnd = 2_800_000.0 if complete_n2_reduction else 0.0
+        total_vnd = round(penalty_avoided_vnd + n2o_credit_vnd, 0)
+        return {
+            "penalty_avoided_vnd": round(penalty_avoided_vnd, 0),
+            "n2o_credit_vnd": round(n2o_credit_vnd, 0),
+            "total_denitrifier_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

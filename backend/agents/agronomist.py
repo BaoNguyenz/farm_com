@@ -1510,6 +1510,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses 40 kHz ultrasonic & pulse-flush cleaning: restores 97% drip uniformity without chlorine/acid.",
             )
 
+        # Woodchip Denitrifying Bioreactor & Nitrate Runoff Barrier check
+        if any(k in action_type for k in ("denitrifying_barrier", "woodchip_denitrifier")):
+            if not context.get("eu_nitrate_compliant", True) or not context.get("complete_n2_reduction", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="watershed_nitrate_protection",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.4),
+                    confidence=0.97,
+                    rationale="DENITRIFIER VETO: Effluent NO3-N > 11.3 mg/L or incomplete denitrification risks N2O emission and nitrate runoff.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="watershed_nitrate_protection",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.96,
+                rationale="Agronomist endorses woodchip denitrifying barrier: reduces runoff nitrate below EU 50 mg/L limit without N2O off-gassing.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
