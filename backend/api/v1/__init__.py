@@ -13,6 +13,7 @@ from backend.api.v1.endpoints.atmospheric_water import (
     router as atmospheric_water_router,
 )
 from backend.api.v1.endpoints.audit import router as audit_router
+from backend.api.v1.endpoints.basalt_erw import router as basalt_erw_router
 from backend.api.v1.endpoints.bio_hydrogen_ferm import (
     router as bio_hydrogen_ferm_router,
 )
@@ -195,6 +196,7 @@ api_v1_router.include_router(denitrifying_barrier_router)
 api_v1_router.include_router(desiccant_humidity_router)
 api_v1_router.include_router(nmr_ert_soil_router)
 api_v1_router.include_router(fogponics_mist_router)
+api_v1_router.include_router(basalt_erw_router)
 
 __all__ = ["api_v1_router"]
 

@@ -1253,6 +1253,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses 1.7 MHz fogponics: slashes water & nutrient costs by 95% with rapid root growth.",
             )
 
+        # Enhanced Rock Weathering (ERW) Carbon Credit Endorsement
+        if any(k in action_type for k in ("basalt_erw", "rock_weathering")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="durable_cdr_carbon_credits",
+                vote_choice="APPROVE",
+                confidence=0.97,
+                rationale="Market agent endorses basalt ERW: generates 10,000-year durable bicarbonate CDR credits and cuts agricultural liming costs.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1797,6 +1807,24 @@ class MarketAgent(BaseFarmAgent):
             "water_saved_vnd": round(water_saved_vnd, 0),
             "nutrient_efficiency_vnd": round(nutrient_efficiency_vnd, 0),
             "total_fogponics_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_basalt_erw_roi(
+        self,
+        net_cdr_tco2_ha: float = 0.62,
+        silica_released_kg_ha: float = 1863.0,
+        heavy_metal_safe: bool = True,
+    ) -> dict[str, Any]:
+        """Calculates durable ERW CDR credit revenue and silicate fertilizer savings."""
+        # Durable ERW CDR ~ $140/tCO2 -> ~3.5M VND/tCO2
+        cdr_credit_vnd = max(0.0, net_cdr_tco2_ha) * 3_500_000.0 if heavy_metal_safe else 0.0
+        mineral_value_vnd = max(0.0, silica_released_kg_ha) * 2_100.0
+        total_vnd = round(cdr_credit_vnd + mineral_value_vnd, 0)
+        return {
+            "cdr_credit_vnd": round(cdr_credit_vnd, 0),
+            "mineral_value_vnd": round(mineral_value_vnd, 0),
+            "total_basalt_erw_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 

@@ -1590,6 +1590,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses 1.7 MHz dry-fog fogponics: achieves ~99% root oxygenation and 95% water savings.",
             )
 
+        # Enhanced Rock Weathering (ERW) Basalt Dust check
+        if any(k in action_type for k in ("basalt_erw", "rock_weathering")):
+            if not context.get("heavy_metal_safe", True) or not context.get("cdr_net_positive", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="enhanced_rock_weathering",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.6),
+                    confidence=0.98,
+                    rationale="BASALT ERW VETO: Excess quarry nickel (> 75 ppm) or negative net CDR violates soil safety and carbon integrity.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="enhanced_rock_weathering",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses basalt ERW: buffers acidic highland soil pH, supplies plant-available Si/Ca/Mg, and locks CO2 as HCO3-.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,
