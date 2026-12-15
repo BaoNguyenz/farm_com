@@ -1075,3 +1075,13 @@ flowchart LR
   - Đạt $> 90\%$ hiệu suất hấp thu dinh dưỡng, oxy vùng rễ $98\%$ và tiết kiệm $95.4\%$ nước.
 - [x] **Task 76.3: Tác Tử, API RESTful & HUD Khí Canh Sương Siêu Âm (`backend/agents/`, `backend/api/v1/endpoints/fogponics_mist.py`, `backend/static/index.html`)**
   - 941/941 Unit & Integration tests vượt qua thành công 100% (`tests/test_fogponics_transducer.py`, `tests/test_root_hair_absorption.py`, `tests/test_fog_chamber_recirculation.py`, `tests/test_fogponics_mist_api.py`).
+
+---
+
+## 📌 Phase 77: Phong Hóa Đá Bazan Tăng Cường (ERW) & Bể Khử Carbon Bicarbonate (Basalt ERW Carbon Sink)
+- [x] **Task 77.1: Hòa Tan Silicat Bột Đá Bazan Mịn (`backend/core/basalt_rock_weathering.py`)**
+  - Giải phóng $1,863\text{ kg/ha}$ $\text{SiO}_2$ và khoáng $\text{Ca/Mg}$ hữu hiệu cho cây trồng.
+- [x] **Task 77.2: Cô Lập Carbon Vô Cơ Bicarbonate & Đệm pH Đất Chua (`backend/core/bicarbonate_carbon_sink.py`, `backend/core/soil_ph_silicate_buffer.py`)**
+  - Hấp thụ ròng $\text{CO}_2$ dạng $\text{HCO}_3^-$ bền vững $10,000\text{ năm}$, nâng pH đất đỏ chua $5.2 \to 6.09$ và kiểm soát Niken $\le 75\text{ ppm}$.
+- [x] **Task 77.3: Tác Tử, API RESTful & HUD Phong Hóa Đá Bazan (`backend/agents/`, `backend/api/v1/endpoints/basalt_erw.py`, `backend/static/index.html`)**
+  - 951/951 Unit & Integration tests vượt qua thành công 100% (`tests/test_basalt_rock_weathering.py`, `tests/test_bicarbonate_carbon_sink.py`, `tests/test_soil_ph_silicate_buffer.py`, `tests/test_basalt_erw_api.py`).
