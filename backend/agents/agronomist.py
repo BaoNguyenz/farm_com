@@ -1570,6 +1570,26 @@ class AgronomistAgent(BaseFarmAgent):
                 rationale="Agronomist endorses NMR+ERT root tomography: separates clay-bound water from capillary water and maps zero-salinity hydration.",
             )
 
+        # 1.7 MHz Fogponics & Root-Hair Mist check
+        if any(k in action_type for k in ("fogponics_mist", "fogponics_transducer")):
+            if not context.get("dry_fog_optimal", True) or not context.get("root_hair_thriving", True):
+                return DebateVote(
+                    agent_id=self.agent_id,
+                    topic="ultrasonic_fogponics",
+                    vote_choice="REJECT",
+                    weight=max(weight, 3.2),
+                    confidence=0.96,
+                    rationale="FOGPONICS VETO: Sump overheat (> 26C) or coarse droplets (> 8 um) impair root-hair aerosol absorption.",
+                )
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="ultrasonic_fogponics",
+                vote_choice="APPROVE",
+                weight=weight,
+                confidence=0.97,
+                rationale="Agronomist endorses 1.7 MHz dry-fog fogponics: achieves ~99% root oxygenation and 95% water savings.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic=domain,

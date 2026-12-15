@@ -53,6 +53,7 @@ from backend.api.v1.endpoints.epidemiology import router as epidemiology_router
 from backend.api.v1.endpoints.eudr_passport import router as eudr_passport_router
 from backend.api.v1.endpoints.farm import router as farm_router
 from backend.api.v1.endpoints.fertigation import router as fertigation_router
+from backend.api.v1.endpoints.fogponics_mist import router as fogponics_mist_router
 from backend.api.v1.endpoints.geothermal import router as geothermal_router
 from backend.api.v1.endpoints.green_hydrogen import router as green_hydrogen_router
 from backend.api.v1.endpoints.greenhouse import router as greenhouse_router
@@ -193,6 +194,7 @@ api_v1_router.include_router(ultrasonic_manifold_router)
 api_v1_router.include_router(denitrifying_barrier_router)
 api_v1_router.include_router(desiccant_humidity_router)
 api_v1_router.include_router(nmr_ert_soil_router)
+api_v1_router.include_router(fogponics_mist_router)
 
 __all__ = ["api_v1_router"]
 

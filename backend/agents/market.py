@@ -1243,6 +1243,16 @@ class MarketAgent(BaseFarmAgent):
                 rationale="Market agent endorses NMR+ERT geophysical irrigation: cuts water and fertilizer leaching waste by > 35%.",
             )
 
+        # 1.7 MHz Fogponics Endorsement
+        if any(k in action_type for k in ("fogponics_mist", "fogponics_transducer")):
+            return DebateVote(
+                agent_id=self.agent_id,
+                topic="ultra_low_water_vertical_roi",
+                vote_choice="APPROVE",
+                confidence=0.96,
+                rationale="Market agent endorses 1.7 MHz fogponics: slashes water & nutrient costs by 95% with rapid root growth.",
+            )
+
         return DebateVote(
             agent_id=self.agent_id,
             topic="farm_operation",
@@ -1771,6 +1781,22 @@ class MarketAgent(BaseFarmAgent):
             "water_saved_vnd": round(water_saved_vnd, 0),
             "salinity_yield_vnd": round(salinity_yield_vnd, 0),
             "total_nmr_ert_roi_vnd": total_vnd,
+            "is_profitable": total_vnd > 0,
+        }
+
+    def evaluate_fogponics_mist_roi(
+        self,
+        water_saved_vs_soil_pct: float = 95.4,
+        ion_uptake_efficiency_pct: float = 91.0,
+    ) -> dict[str, Any]:
+        """Calculates ultra-low water & nutrient savings in closed-loop fogponics."""
+        water_saved_vnd = max(0.0, water_saved_vs_soil_pct) * 48_000.0
+        nutrient_efficiency_vnd = max(0.0, ion_uptake_efficiency_pct) * 55_000.0
+        total_vnd = round(water_saved_vnd + nutrient_efficiency_vnd, 0)
+        return {
+            "water_saved_vnd": round(water_saved_vnd, 0),
+            "nutrient_efficiency_vnd": round(nutrient_efficiency_vnd, 0),
+            "total_fogponics_roi_vnd": total_vnd,
             "is_profitable": total_vnd > 0,
         }
 
