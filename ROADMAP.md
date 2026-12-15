@@ -1065,3 +1065,13 @@ flowchart LR
   - Bản đồ hóa độ dẫn điện khối vùng rễ và tối ưu lượng nước tưới tiết kiệm $> 35\%$ so với hẹn giờ cố định.
 - [x] **Task 75.3: Tác Tử, API RESTful & HUD Địa Vật Lý Đất (`backend/agents/`, `backend/api/v1/endpoints/nmr_ert_soil.py`, `backend/static/index.html`)**
   - 931/931 Unit & Integration tests vượt qua thành công 100% (`tests/test_nmr_soil_moisture.py`, `tests/test_ert_root_tomography.py`, `tests/test_irrigation_precision_fusion.py`, `tests/test_nmr_ert_soil_api.py`).
+
+---
+
+## 📌 Phase 76: Khí Canh Sương Siêu Âm 1.7 MHz & Hấp Thu Lông Hút (Fogponics 1.7 MHz Mist)
+- [x] **Task 76.1: Phun Sương Khô Siêu Âm 1.7 MHz < 5 µm (`backend/core/fogponics_transducer.py`)**
+  - Tạo hạt sương dinh dưỡng $4.18\text{ }\mu\text{m}$ lơ lửng trong buồng rễ với kiểm soát nhiệt độ bể dung dịch.
+- [x] **Task 76.2: Hấp Thu Ion Lông Hút & Tuần Hoàn Kín (`backend/core/root_hair_absorption.py`, `backend/core/fog_chamber_recirculation.py`)**
+  - Đạt $> 90\%$ hiệu suất hấp thu dinh dưỡng, oxy vùng rễ $98\%$ và tiết kiệm $95.4\%$ nước.
+- [x] **Task 76.3: Tác Tử, API RESTful & HUD Khí Canh Sương Siêu Âm (`backend/agents/`, `backend/api/v1/endpoints/fogponics_mist.py`, `backend/static/index.html`)**
+  - 941/941 Unit & Integration tests vượt qua thành công 100% (`tests/test_fogponics_transducer.py`, `tests/test_root_hair_absorption.py`, `tests/test_fog_chamber_recirculation.py`, `tests/test_fogponics_mist_api.py`).

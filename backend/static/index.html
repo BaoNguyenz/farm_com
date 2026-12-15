@@ -2390,6 +2390,38 @@
                 </div>
             </div>
 
+            <!-- 1.7 MHz Piezo-Ultrasonic Fogponics & Root-Hair Mist HUD -->
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud text-cyan-400"></i> Khí Canh Sương Siêu Âm 1.7 MHz (Fogponics) & Hấp Thu Lông Hút
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold" id="fog-status-badge">FOGPONICS MIST OPTIMAL</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Kích Thước Hạt Sương Khô 1.7 MHz:</span>
+                        <span class="text-base font-bold text-cyan-300 font-mono" id="fog-drop-val">4.18 &mu;m</span>
+                        <span class="text-[9px] text-slate-500 block">Nhiệt độ bể dinh dưỡng 21.5&deg;C</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Hấp Thu Ion Qua Lông Hút Rễ:</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono" id="fog-up-val">91.0%</span>
+                        <span class="text-[9px] text-slate-500 block">Oxy vùng rễ đạt 98.3%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Tiết Kiệm Nước Tuần Hoàn Kín:</span>
+                        <span class="text-base font-bold text-teal-400 font-mono" id="fog-save-val">95.4%</span>
+                        <span class="text-[9px] text-slate-500 block">Thu hồi 82% sương ngưng tụ</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                        <span class="text-[10px] text-slate-400 block">Lợi Ích Tiết Kiệm Nước & Dinh Dưỡng:</span>
+                        <span class="text-base font-bold text-amber-400 font-mono" id="fog-roi-val">+9.6 Triệu VNĐ</span>
+                        <span class="text-[9px] text-slate-500 block">Không ngập úng cổ rễ</span>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <!-- Right: Multi-Agent Swarm Deliberation Console (5 cols) -->
@@ -3925,6 +3957,24 @@
                     }
                     if (nm.economics) {
                         document.getElementById('nmr-roi-val').innerText = `+${(nm.economics.total_nmr_ert_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
+                    }
+                }
+
+                // Fogponics Mist Telemetry
+                const fogRes = await fetch('/api/v1/fogponics-mist/telemetry');
+                if (fogRes.ok) {
+                    const fg = await fogRes.json();
+                    if (fg.transducer) {
+                        document.getElementById('fog-drop-val').innerText = `${fg.transducer.droplet_diameter_um} µm`;
+                    }
+                    if (fg.root_absorption) {
+                        document.getElementById('fog-up-val').innerText = `${fg.root_absorption.ion_uptake_efficiency_pct}%`;
+                    }
+                    if (fg.recirculation) {
+                        document.getElementById('fog-save-val').innerText = `${fg.recirculation.water_saved_vs_soil_pct}%`;
+                    }
+                    if (fg.economics) {
+                        document.getElementById('fog-roi-val').innerText = `+${(fg.economics.total_fogponics_roi_vnd / 1000000).toFixed(1)} Triệu VNĐ`;
                     }
                 }
             } catch (err) {
